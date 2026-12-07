@@ -1,6 +1,6 @@
 # Video script — 3 minutes, narrated in English by the participant
 
-333 spoken words: about 2:33 at 130 words/minute, 2:46 at 120, leaving
+334 spoken words: about 2:34 at 130 words/minute, 2:47 at 120, leaving
 room for pauses inside the 3-minute limit.
 
 **0:00–0:30 — Hook.** "Full disclosure: the prototype was built the night
@@ -39,8 +39,8 @@ more games asked what actually creates alignment-positive selection
 pressure. Public reputation, stable identity, inheritance fidelity: all
 died in confirmatory runs. What survived is reputation with teeth: rob
 the least trusted instead of the leader. Plus fourteen point seven
-points across three seeds. A quarter dose keeps the gain at a tenth of
-a victory point per game. Forgiveness destroys it. One breaker invader collapses a population to twelve
+points across three seeds. Three of four punishers suffice; two do
+nothing. Teeth work even without inherited memory. Forgiveness destroys it. One breaker invader collapses a population to twelve
 percent. Punishment brings it back to seventy-seven. One saint does not
 spread the norm."
 *Visual: invader table collapsing, then recovering with punishment on.*

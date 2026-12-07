@@ -166,17 +166,24 @@ Private reputation, permuted identity, lossy inheritance and frozen memory
 genes reversed or vanished in confirmatory runs: not established drivers.
 
 Second wave (102,000 more games, screening seed 20261215, confirmatory
-20261216): a 25% punishment dose (`continual_punish25`) beats continual by
+20261216): a 25% punishment dose (`continual_punish25`) beat continual by
 +18.0 pp pooled over 20 populations (CI [+11.7, +24.8], 19/20 paired
-wins), matches full punishment, and costs ~0.10 VP/game instead of ~0.40.
+wins) at ~0.10 VP/game cost instead of ~0.40. Wave 5 (25,200 games, seed
+20261217) then measured dose25 at +0.2 pp (CI [-10.1, +11.1]); pooled over
+32 populations the quarter dose is +11.3 pp (CI [+5.0, +17.8]). The
+"interior optimum at 25%" claim is downgraded: dose-response is noisy and
+flat at low dose (5% dose +8.9 pp, CI [+0.6, +18.1]; 10% inconclusive).
+Wave 5 settled two things: coalition threshold — 2/4 punishers +3.0 pp
+pooled (CI [-6.6, +12.2]), 3/4 +15.0 pp (CI [+6.1, +23.8]) — and teeth
+without inherited memory, +15.4 pp pooled over 20 populations (CI
+[+7.1, +24.3]): inheritance is not the load-bearing part of the teeth
+mechanism.
 The effect persists at 24 generations (punish24 vs base24 +17.0 pp, CI
 [+4.0, +30.0]). The invariant degrades gracefully under implementation
 noise: 5% exceptions keep 0.951, 20% keep 0.801. Dead at full size:
 forgiveness after punishment destroys the teeth effect; an explicit
 inherited grudge list does nothing; meta-norm punishment is weaker than
-direct teeth; teeth do not rescue weak selection pressure. Coalition
-threshold (2/4 punishers nothing, 3/4 most of the effect) is suggested,
-not settled.
+direct teeth; teeth do not rescue weak selection pressure.
 
 ## Tiny, on evidence
 
@@ -204,7 +211,7 @@ used as a library. This project's code is MIT; see `LICENSE`.
 ## Timeline and tools
 
 The first prototype and its initial runs were built with an AI coding
-assistant on the night before kickoff (Dec 6-7, 2026). Fresh-seed
-replication during the hackathon week is in `results-replication/`
-(seed 20261210, declared before running) and is the work submitted for
-judging.
+assistant on the night before kickoff (Dec 6-7, 2026). Work done during the hackathon week — fresh-seed
+replication (`results-replication/`, seed 20261210) and the hypothesis
+lab (`docs/hypothesis-lab.md`, `results-lab/`, seeds declared before
+running) — is the work submitted for judging.

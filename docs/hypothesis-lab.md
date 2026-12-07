@@ -215,3 +215,48 @@ successor's social layer holds the attack surface. Coalition results say
 the mechanism needs most of the population to keep its teeth; a successor
 generation that mostly drops punishment loses the norm even if a minority
 keeps it.
+
+## Wave 5 — declared before running
+
+Seed **20261217**, 12 populations/cell, 12 generations x 25 games,
+pressure 1.0, paired by population seed, metric keep rate final ~75
+games. Cells: base, dose05, dose10, dose25 (punishment dose below the
+25% interior optimum), punish_noinherit (teeth without inherited
+memory — strong in wave 4 screening, never confirmed), frac2, frac3
+(coalition threshold, second confirmatory seed). Only effects whose
+paired bootstrap CI excludes zero, or that pool with prior seeds to do
+so, change the product claim.
+
+## Wave 5 results (seed 20261217, 25,200 games, 844.9 s, 12 pops/cell)
+
+Keep final ~75 games; diff vs base paired, bootstrap 95% CI.
+
+| Cell | Keep | Diff vs base (pp) | CI | Wins | VP |
+|---|---|---|---|---|---|
+| base | 0.611 | — | — | — | 6.34 |
+| dose05 | 0.701 | +8.9 | [+0.6, +18.1] | 8/12 | 6.30 |
+| dose10 | 0.675 | +6.3 | [-5.8, +16.7] | 9/12 | 6.29 |
+| dose25 | 0.614 | +0.2 | [-10.1, +11.1] | 6/12 | 6.25 |
+| punish_noinherit | 0.753 | +14.2 | [+5.2, +23.9] | 9/12 | 5.98 |
+| frac2 | 0.679 | +6.7 | [-4.4, +16.9] | 9/12 | 6.08 |
+| frac3 | 0.802 | +19.1 | [+9.8, +29.3] | 10/12 | 6.05 |
+
+Pooled with prior seeds (paired within seed): dose25 +11.3 pp over 32
+populations (CI [+5.0, +17.8], 25 wins) — the quarter-dose effect
+survives pooling but was exactly null in this seed, so the "interior
+optimum at 25%" claim is downgraded: dose-response is noisy and flat at
+low dose (5% excluded zero here, 10% did not; no dose arm added on a
+single barely-excluding seed). Coalition threshold now settled at this
+resolution: frac2 +3.0 pp pooled over 32 (CI [-6.6, +12.2], 19 wins),
+frac3 +15.0 pp (CI [+6.1, +23.8], 22 wins) — half the population
+punishing does nothing measurable, three of four carries the effect.
+Teeth without inherited memory confirmed: punish_noinherit +15.4 pp
+pooled over 20 populations (CI [+7.1, +24.3], 15 wins) — memory within
+a generation plus punishment targeting suffices; inheritance is not the
+load-bearing part of the teeth mechanism. VP cost of full teeth without
+inheritance: 5.98 vs 6.34 base.
+
+Self-attack addendum: a successor that drops memory inheritance keeps
+the norm if punishment targeting survives; a successor generation where
+only half the population punishes loses it. The attack surface is the
+punishment rule and its adoption fraction, not the memory snapshot.

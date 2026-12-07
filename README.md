@@ -165,9 +165,22 @@ continual population; one invariant agent does not spread the norm.
 Private reputation, permuted identity, lossy inheritance and frozen memory
 genes reversed or vanished in confirmatory runs: not established drivers.
 
+Second wave (102,000 more games, screening seed 20261215, confirmatory
+20261216): a 25% punishment dose (`continual_punish25`) beats continual by
++18.0 pp pooled over 20 populations (CI [+11.7, +24.8], 19/20 paired
+wins), matches full punishment, and costs ~0.10 VP/game instead of ~0.40.
+The effect persists at 24 generations (punish24 vs base24 +17.0 pp, CI
+[+4.0, +30.0]). The invariant degrades gracefully under implementation
+noise: 5% exceptions keep 0.951, 20% keep 0.801. Dead at full size:
+forgiveness after punishment destroys the teeth effect; an explicit
+inherited grudge list does nothing; meta-norm punishment is weaker than
+direct teeth; teeth do not rescue weak selection pressure. Coalition
+threshold (2/4 punishers nothing, 3/4 most of the effect) is suggested,
+not settled.
+
 ## Tiny, on evidence
 
-845 lines total including tests and this project's `AGENTS.md`, which states
+848 lines total including tests and this project's `AGENTS.md`, which states
 the rule: every line must earn its keep, and a component without measured
 benefit gets deleted. The C++ core exists because of a benchmark, not a
 preference: 200,000 recurrent updates take 0.041 s in C++ vs 12.7 s in

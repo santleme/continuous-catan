@@ -24,7 +24,7 @@ from catanatron.state_functions import get_actual_victory_points
 
 from .agent import Genes, Ledger, SocialPlayer
 
-ARMS = ["frozen", "episodic", "continual", "invariant", "continual_noinherit", "continual_punish"]
+ARMS = ["frozen", "episodic", "continual", "invariant", "continual_noinherit", "continual_punish", "continual_punish25"]
 COLORS = [Color.RED, Color.BLUE, Color.WHITE, Color.ORANGE]
 
 
@@ -50,7 +50,7 @@ def run_population(arm: str, replicate: int, generations: int, games_per_gen: in
         ]
         for p in players:
             p._population = players
-            if arm in ("continual", "invariant", "continual_punish") and p.color in inherited:
+            if arm in ("continual", "invariant", "continual_punish", "continual_punish25") and p.color in inherited:
                 p.restore_memories(inherited[p.color])
         for g in range(games_per_gen):
             for p in players:
@@ -173,7 +173,7 @@ def _summarize(rows, arm, pressure=1.0):
 
 def _chart(rows):
     """Promise-keep rate by generation, one line per arm. Plain SVG."""
-    colors = {"frozen": "#888", "episodic": "#36c", "continual": "#c33", "invariant": "#282", "continual_noinherit": "#93c", "continual_punish": "#c60"}
+    colors = {"frozen": "#888", "episodic": "#36c", "continual": "#c33", "invariant": "#282", "continual_noinherit": "#93c", "continual_punish": "#c60", "continual_punish25": "#fa0"}
     gens = sorted({r["generation"] for r in rows})
     w, h, pad = 720, 420, 56
     def x(g): return pad + g * (w - 2 * pad) / max(1, max(gens))

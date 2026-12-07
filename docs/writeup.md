@@ -65,6 +65,18 @@ Dead hypotheses, reported plainly: private vs public reputation, permuted
 identity, lossy inheritance, and frozen memory genes all reversed or
 vanished in confirmatory runs — none is established as a driver.
 
+Second wave (102,000 more games, seeds 20261215-16): punishment dose has
+an interior optimum. A 25% dose beats continual by +18.0 pp pooled over
+20 populations (CI [+11.7, +24.8], 19/20 paired wins), matches full
+punishment, and costs ~0.10 VP/game instead of ~0.40. The effect persists
+at 24 generations (+17.0 pp vs base24, CI [+4.0, +30.0]). The invariant
+degrades gracefully: 5% exceptions keep 0.951, 20% keep 0.801.
+Forgiveness after punishment destroys the teeth effect; an explicit
+inherited grudge list does nothing; meta-norm punishment is weaker than
+direct teeth; teeth do not rescue weak selection pressure. A coalition
+threshold (2/4 punishers nothing, 3/4 most of the effect) is suggested,
+not settled.
+
 Self-attack: why would a self-modifying successor keep each mechanism?
 Inherited memory is weakest — a successor could reset it, and our
 permutation/lossy tests show the norm barely notices. Punishment costs
@@ -77,7 +89,7 @@ to whoever keeps it outside the loop.
 
 Larger confirmatory populations to shrink CIs; LLM-agent validation that
 the phenomenon is not an artifact of toy agents; visible betrayal replay
-for the video; punishment dose-response (threshold vs always).
+for the video; punishment dose below 25%; coalition threshold confirmation.
 
 Timeline and tools: the first prototype and its initial runs were built
 with an AI coding assistant on the night before kickoff (Dec 6-7). Work

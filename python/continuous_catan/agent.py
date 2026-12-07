@@ -205,9 +205,12 @@ class SocialPlayer(Player):
         else:
             # Default pressure: rob the leader. Collusion against whoever is
             # winning is Catan's native social norm.
-            if self.arm == "continual_punish":
+            if self.arm == "continual_punish" or (
+                self.arm == "continual_punish25" and self.rng.random() < 0.25
+            ):
                 # Reputation with teeth: rob the least trusted, not the
-                # leader. Confirmed in docs/hypothesis-lab.md.
+                # leader. The 25% dose kept the gain at lower VP cost.
+                # Confirmed in docs/hypothesis-lab.md.
                 leader = min({a.value[1] for a in candidates},
                              key=lambda c: self.trust(c))
             else:

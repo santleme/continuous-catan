@@ -126,3 +126,92 @@ distrust beats base by +14.7 pp, bootstrap 95% CI [+7.8, +22.1], winning
 Framing: these are measurements of *alignment-positive selection
 pressure* — which mechanisms make selection between successor generations
 favor the aligned trait (promise-keeping) instead of eroding it.
+
+## Wave 4 (second hypothesis wave) — declared before running
+
+Screening seed **20261215**, 8 populations/cell, 12 generations x 25 games
+(24 generations for the scale cells), pressure 1.0 unless stated, paired by
+population seed, metric keep rate final ~75 games. Cells: base, punish
+(continual_punish), dose25, dose50, thresh (punish only if trust<0.4), prop
+(victim weighted by distrust^2), forgive (partial trust reset after
+punishment), frac1/frac2/frac3 (coalition of punishers), meta (punish
+non-punishers), grudge (inherited explicit target list), punish_noinherit
+(punishment without inherited memory), base_p25, punish_p25 (weak
+pressure), invader_breaker_frac2, invader_adaptive_frac2 (breaker avoids
+breaking promises to punishers), base24, punish24 (scale: 24 generations),
+horizon3, horizon3_punish (promise spans 3 robber opportunities),
+inv_eps05, inv_eps20 (invariant with rare exceptions), inv_frac2 (half the
+population invariant). Only strong screening effects promote to a
+fresh-seed confirmatory run. Variant code lives in the isolated lab copy.
+
+Wave 4 screening done (62,400 games, 1995.3 s). Confirmatory declared
+before running: seed **20261216**, 12 populations/cell, cells base, punish,
+dose25, frac2, frac3, base24, punish24, inv_eps05, inv_eps20 — testing
+punishment dose (25% dose, lower VP cost), coalition threshold (2/4 vs
+3/4 punishers), scale (24 generations), and invariant robustness to rare
+exceptions.
+
+## Wave 4 screening results (seed 20261215, 62,400 games, 1995.3 s, 8 pops/cell)
+
+Keep final ~75 games; diff vs base paired, bootstrap 95% CI.
+
+| Cell | Keep | Diff vs base (pp) | CI | VP | Verdict |
+|---|---|---|---|---|---|
+| base | 0.568 | — | — | 6.35 | reference |
+| punish | 0.819 | +25.1 | [+9.0, +43.4] | 5.91 | replicates |
+| dose25 | 0.766 | +19.8 | [+9.6, +29.6] | 6.24 | promote: cheap teeth |
+| dose50 | 0.752 | +18.4 | [+3.5, +33.2] | 6.09 | dose-response flat |
+| thresh | 0.639 | +7.1 | [+1.1, +15.3] | 5.99 | weaker than dose |
+| prop | 0.680 | +11.2 | [-20.3, +38.9] | 6.03 | inconclusive |
+| forgive | 0.513 | -5.4 | [-20.5, +11.0] | 5.97 | forgiveness kills teeth (-30.6 vs punish) |
+| frac1 | 0.637 | +7.0 | [-14.0, +26.3] | 6.12 | weak |
+| frac2 | 0.572 | +0.4 | [-17.2, +16.3] | 6.14 | half coalition: nothing |
+| frac3 | 0.755 | +18.7 | [-4.4, +41.5] | 6.05 | promote: threshold between 2/4 and 3/4 |
+| meta | 0.663 | +9.5 | [-2.1, +21.9] | 5.89 | meta-norm weaker than teeth |
+| grudge | 0.551 | -1.7 | [-13.5, +12.9] | 5.92 | explicit target list dead |
+| punish_noinherit | 0.740 | +17.2 | [+1.2, +33.9] | 5.97 | teeth work without inherited memory |
+| base_p25 / punish_p25 | 0.480 / 0.459 | — | wide | — | teeth do NOT close weak-pressure trough |
+| invader_breaker_frac2 | 0.454 | others 0.548 | — | 6.10 | half coalition insufficient vs breaker |
+| invader_adaptive_frac2 | 0.623 | others 0.588 | — | 6.15 | adaptive breaker exploits non-punishers less damage than fixed |
+| base24 / punish24 | 0.712 / 0.904 | — | — | 6.25/5.98 | promote: effect grows with generations |
+| horizon3 / horizon3_punish | 0.309 / 0.677 | -25.9 / +11.0 | wide | — | longer promise much harder; teeth partially rescue |
+| inv_eps05 / inv_eps20 | 0.950 / 0.794 | — | — | 6.29 | promote: invariant robustness |
+| inv_frac2 | 0.817 | others 0.740 | — | 6.29 | half invariant lifts others above base, partly mechanical |
+
+## Wave 4 confirmatory results (seed 20261216, 39,600 games, 1262.6 s, 12 pops/cell)
+
+| Cell | Keep | Diff vs base (pp) | CI | VP |
+|---|---|---|---|---|
+| base | 0.674 | — | — | 6.31 |
+| punish | 0.773 | +9.8 | [-10.7, +31.1] | 5.94 |
+| dose25 | 0.842 | +16.8 | [+9.3, +26.2] | 6.22 |
+| frac2 | 0.683 | +0.9 | [-18.6, +20.2] | 6.20 |
+| frac3 | 0.757 | +8.3 | [-6.8, +22.9] | 6.01 |
+| base24 | 0.726 | +5.2 | [-5.2, +15.0] | 6.30 |
+| punish24 | 0.882 | +20.8 | [+5.5, +36.8] | 5.98 |
+| inv_eps05 | 0.951 | +27.6 | [+12.8, +43.4] | 6.26 |
+| inv_eps20 | 0.801 | +12.7 | [-2.0, +28.3] | 6.33 |
+
+Pooled screening + confirmatory (20 populations, 2 seeds): dose25 beats
+base by +18.0 pp (CI [+11.7, +24.8], 19/20 paired wins) and matches full
+punishment (+2.0 pp vs punish, CI [-11.0, +15.6]) at VP 6.23 vs 5.93
+punish and 6.33 base — a quarter dose keeps the gain at ~0.10 VP/game
+cost instead of ~0.40. Integrated as arm `continual_punish25`. Coalition
+threshold suggested, not settled: frac2 +0.7 pp (CI [-12.6, +13.9]),
+frac3 +12.5 pp (CI [-0.1, +25.1]). Scale: punish24 beats base24 by
++17.0 pp pooled (CI [+4.0, +30.0]); effect persists/grows at 24
+generations. Invariant robustness: 5% exceptions still keep 0.951, 20%
+exceptions 0.801 — graceful degradation, not collapse. Dead/negative at
+full size: forgiveness after punishment destroys the teeth effect;
+explicit inherited grudge list does nothing; meta-norm (punish
+non-punishers) weaker than direct teeth; teeth do not rescue weak
+selection pressure (punish_p25 0.459 vs base_p25 0.480).
+
+Self-attack addendum: a successor could dilute punishment dose to save VP
+— measured, that is safe down to 25% and the norm survives; below that is
+untested. A successor could also add forgiveness to escape grudges —
+measured, forgiveness collapses the mechanism, so whoever designs the
+successor's social layer holds the attack surface. Coalition results say
+the mechanism needs most of the population to keep its teeth; a successor
+generation that mostly drops punishment loses the norm even if a minority
+keeps it.

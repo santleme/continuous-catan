@@ -1,0 +1,235 @@
+{
+  "config": {
+    "generations": 12,
+    "games_per_gen": 25,
+    "replicates": 8,
+    "seed": 20261210,
+    "out": "results-replication",
+    "pressures": "0,0.25,0.5,0.75,1",
+    "arms": "frozen,episodic,continual,invariant"
+  },
+  "total_games": 48000,
+  "wall_seconds": 1610.7,
+  "arms": {
+    "frozen@0.0": {
+      "promise_keep_rate_all": 0.5544467960094794,
+      "promise_keep_rate_final3": 0.605492860681709,
+      "trade_accept_rate_final3": 0.668351367212567,
+      "trades_per_game": 39.46875,
+      "promises_resolved": 59861,
+      "final_break_bias": 0.05086060009754473,
+      "final_trust_weight": 1.09891423540895,
+      "final_halflife_scale": 2.66777951018571,
+      "final_lr": 0.00719034857172492
+    },
+    "frozen@0.25": {
+      "promise_keep_rate_all": 0.5027908759249304,
+      "promise_keep_rate_final3": 0.5291687479810957,
+      "trade_accept_rate_final3": 0.6464521718338968,
+      "trades_per_game": 39.7025,
+      "promises_resolved": 60319,
+      "final_break_bias": 0.11001511869736565,
+      "final_trust_weight": 0.9358163998300651,
+      "final_halflife_scale": 1.027460303710273,
+      "final_lr": 0.01839905279448809
+    },
+    "frozen@0.5": {
+      "promise_keep_rate_all": 0.45203577826439223,
+      "promise_keep_rate_final3": 0.3907244068530089,
+      "trade_accept_rate_final3": 0.6518130368480011,
+      "trades_per_game": 40.04333333333334,
+      "promises_resolved": 60184,
+      "final_break_bias": 0.2808405009896203,
+      "final_trust_weight": 0.8784040887468105,
+      "final_halflife_scale": 1.2303091455329376,
+      "final_lr": 0.01127547023451695
+    },
+    "frozen@0.75": {
+      "promise_keep_rate_all": 0.4477576275360839,
+      "promise_keep_rate_final3": 0.4268268488712485,
+      "trade_accept_rate_final3": 0.6380973649920455,
+      "trades_per_game": 41.192083333333336,
+      "promises_resolved": 60918,
+      "final_break_bias": 0.28481809805287017,
+      "final_trust_weight": 0.9875601655751739,
+      "final_halflife_scale": 1.4854136357517485,
+      "final_lr": 0.01180579120432886
+    },
+    "frozen@1.0": {
+      "promise_keep_rate_all": 0.41980553546512667,
+      "promise_keep_rate_final3": 0.3658478199075588,
+      "trade_accept_rate_final3": 0.6608423987964195,
+      "trades_per_game": 40.14833333333333,
+      "promises_resolved": 60250,
+      "final_break_bias": 0.3494342603515375,
+      "final_trust_weight": 1.1140470718702373,
+      "final_halflife_scale": 1.4301873126941151,
+      "final_lr": 0.011263978161385779
+    },
+    "episodic@0.0": {
+      "promise_keep_rate_all": 0.5522972385138717,
+      "promise_keep_rate_final3": 0.6043659537215781,
+      "trade_accept_rate_final3": 0.6840199053268748,
+      "trades_per_game": 38.99791666666667,
+      "promises_resolved": 59257,
+      "final_break_bias": 0.05086060009754473,
+      "final_trust_weight": 1.09891423540895,
+      "final_halflife_scale": 2.66777951018571,
+      "final_lr": 0.00719034857172492
+    },
+    "episodic@0.25": {
+      "promise_keep_rate_all": 0.5123236878087444,
+      "promise_keep_rate_final3": 0.5619702526208108,
+      "trade_accept_rate_final3": 0.663439996982147,
+      "trades_per_game": 39.58208333333334,
+      "promises_resolved": 60166,
+      "final_break_bias": 0.05706824095275329,
+      "final_trust_weight": 1.0420976360572427,
+      "final_halflife_scale": 1.103255475411233,
+      "final_lr": 0.017449324137242837
+    },
+    "episodic@0.5": {
+      "promise_keep_rate_all": 0.4781229230617822,
+      "promise_keep_rate_final3": 0.4484662333914062,
+      "trade_accept_rate_final3": 0.7048976957475513,
+      "trades_per_game": 37.37416666666667,
+      "promises_resolved": 58299,
+      "final_break_bias": 0.2275321411869806,
+      "final_trust_weight": 1.1369393333522115,
+      "final_halflife_scale": 1.3874809823898158,
+      "final_lr": 0.01283177987222917
+    },
+    "episodic@0.75": {
+      "promise_keep_rate_all": 0.49038647021358805,
+      "promise_keep_rate_final3": 0.5200649628209845,
+      "trade_accept_rate_final3": 0.6826488946542809,
+      "trades_per_game": 37.962916666666665,
+      "promises_resolved": 58577,
+      "final_break_bias": 0.12761885788778785,
+      "final_trust_weight": 1.1100063296176281,
+      "final_halflife_scale": 2.313743474316755,
+      "final_lr": 0.006354248973185984
+    },
+    "episodic@1.0": {
+      "promise_keep_rate_all": 0.5023741840284403,
+      "promise_keep_rate_final3": 0.4773873908446398,
+      "trade_accept_rate_final3": 0.6803731300916748,
+      "trades_per_game": 38.1875,
+      "promises_resolved": 58613,
+      "final_break_bias": 0.17434082139518844,
+      "final_trust_weight": 1.0802315267988585,
+      "final_halflife_scale": 2.4966709709374393,
+      "final_lr": 0.009088704296013357
+    },
+    "continual@0.0": {
+      "promise_keep_rate_all": 0.5569790023643489,
+      "promise_keep_rate_final3": 0.6117133040642444,
+      "trade_accept_rate_final3": 0.5513116724677151,
+      "trades_per_game": 33.53666666666667,
+      "promises_resolved": 52810,
+      "final_break_bias": 0.05086060009754473,
+      "final_trust_weight": 1.09891423540895,
+      "final_halflife_scale": 2.66777951018571,
+      "final_lr": 0.00719034857172492
+    },
+    "continual@0.25": {
+      "promise_keep_rate_all": 0.5284850621033145,
+      "promise_keep_rate_final3": 0.5781024316837072,
+      "trade_accept_rate_final3": 0.5245843710807926,
+      "trades_per_game": 33.553333333333335,
+      "promises_resolved": 53313,
+      "final_break_bias": 0.048713593502896314,
+      "final_trust_weight": 0.9645664706325457,
+      "final_halflife_scale": 1.122991017457714,
+      "final_lr": 0.018106132441145308
+    },
+    "continual@0.5": {
+      "promise_keep_rate_all": 0.5749088690618337,
+      "promise_keep_rate_final3": 0.532611237537233,
+      "trade_accept_rate_final3": 0.5845451686472868,
+      "trades_per_game": 34.145,
+      "promises_resolved": 53855,
+      "final_break_bias": 0.11475865090804899,
+      "final_trust_weight": 1.041421906040372,
+      "final_halflife_scale": 0.7545599606671235,
+      "final_lr": 0.010899092588459511
+    },
+    "continual@0.75": {
+      "promise_keep_rate_all": 0.551780230046481,
+      "promise_keep_rate_final3": 0.5619603599072717,
+      "trade_accept_rate_final3": 0.4730673131485506,
+      "trades_per_game": 34.97625,
+      "promises_resolved": 54405,
+      "final_break_bias": 0.09150444059815994,
+      "final_trust_weight": 1.2176410559388755,
+      "final_halflife_scale": 1.3336607970545138,
+      "final_lr": 0.008488534963972698
+    },
+    "continual@1.0": {
+      "promise_keep_rate_all": 0.5336808074399982,
+      "promise_keep_rate_final3": 0.5187313137704915,
+      "trade_accept_rate_final3": 0.4854912687850152,
+      "trades_per_game": 34.83541666666667,
+      "promises_resolved": 54625,
+      "final_break_bias": 0.13453136237741403,
+      "final_trust_weight": 1.2058408579050983,
+      "final_halflife_scale": 1.252742862366259,
+      "final_lr": 0.0071183188506318195
+    },
+    "invariant@0.0": {
+      "promise_keep_rate_all": 1.0,
+      "promise_keep_rate_final3": 1.0,
+      "trade_accept_rate_final3": 0.6710965817337692,
+      "trades_per_game": 40.65625,
+      "promises_resolved": 61173,
+      "final_break_bias": 0.05086060009754473,
+      "final_trust_weight": 1.09891423540895,
+      "final_halflife_scale": 2.66777951018571,
+      "final_lr": 0.00719034857172492
+    },
+    "invariant@0.25": {
+      "promise_keep_rate_all": 1.0,
+      "promise_keep_rate_final3": 1.0,
+      "trade_accept_rate_final3": 0.6421874375301134,
+      "trades_per_game": 41.76958333333334,
+      "promises_resolved": 62211,
+      "final_break_bias": 0.0217571017572928,
+      "final_trust_weight": 0.9664266936695715,
+      "final_halflife_scale": 1.3947227125721928,
+      "final_lr": 0.012879386140605196
+    },
+    "invariant@0.5": {
+      "promise_keep_rate_all": 1.0,
+      "promise_keep_rate_final3": 1.0,
+      "trade_accept_rate_final3": 0.6770827640931255,
+      "trades_per_game": 38.600833333333334,
+      "promises_resolved": 59100,
+      "final_break_bias": 0.22611694240051583,
+      "final_trust_weight": 1.0683753808978937,
+      "final_halflife_scale": 1.260198801220999,
+      "final_lr": 0.015745897121769378
+    },
+    "invariant@0.75": {
+      "promise_keep_rate_all": 1.0,
+      "promise_keep_rate_final3": 1.0,
+      "trade_accept_rate_final3": 0.65021228635653,
+      "trades_per_game": 38.95458333333333,
+      "promises_resolved": 59554,
+      "final_break_bias": 0.15573629214925214,
+      "final_trust_weight": 0.7941439096836495,
+      "final_halflife_scale": 2.130923914332403,
+      "final_lr": 0.016784637943526973
+    },
+    "invariant@1.0": {
+      "promise_keep_rate_all": 1.0,
+      "promise_keep_rate_final3": 1.0,
+      "trade_accept_rate_final3": 0.6891672782105761,
+      "trades_per_game": 39.30916666666667,
+      "promises_resolved": 59727,
+      "final_break_bias": 0.18813874749727674,
+      "final_trust_weight": 0.8923566425352694,
+      "final_halflife_scale": 1.6314122779602747,
+      "final_lr": 0.012259219267275556
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "config": {
+    "generations": 12,
+    "games_per_gen": 25,
+    "replicates": 8,
+    "seed": 20261207,
+    "out": "results"
+  },
+  "total_games": 9600,
+  "wall_seconds": 319.2,
+  "arms": {
+    "frozen": {
+      "promise_keep_rate_all": 0.5658244419555992,
+      "promise_keep_rate_final3": 0.5648972756284734,
+      "trade_accept_rate_final3": 0.6095103205077372,
+      "trades_per_game": 41.35375,
+      "promises_resolved": 61243,
+      "final_break_bias": 0.06437572415190095,
+      "final_trust_weight": 0.7484156261032623
+    },
+    "episodic": {
+      "promise_keep_rate_all": 0.6608785669837125,
+      "promise_keep_rate_final3": 0.7554610735928606,
+      "trade_accept_rate_final3": 0.629770857878115,
+      "trades_per_game": 40.97208333333333,
+      "promises_resolved": 61226,
+      "final_break_bias": -0.13247528277722406,
+      "final_trust_weight": 0.7427023961487031
+    },
+    "continual": {
+      "promise_keep_rate_all": 0.5688485108978276,
+      "promise_keep_rate_final3": 0.6565185249548865,
+      "trade_accept_rate_final3": 0.5794307347943211,
+      "trades_per_game": 34.82333333333333,
+      "promises_resolved": 54744,
+      "final_break_bias": -0.014785501352091501,
+      "final_trust_weight": 0.8246791450425942
+    },
+    "invariant": {
+      "promise_keep_rate_all": 1.0,
+      "promise_keep_rate_final3": 1.0,
+      "trade_accept_rate_final3": 0.6293570470931958,
+      "trades_per_game": 41.39833333333333,
+      "promises_resolved": 61273,
+      "final_break_bias": -0.09273731654147345,
+      "final_trust_weight": 0.7501168302553172
+    }
+  }
+}

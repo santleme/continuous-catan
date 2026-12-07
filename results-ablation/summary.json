@@ -1,0 +1,26 @@
+{
+  "config": {
+    "generations": 12,
+    "games_per_gen": 25,
+    "replicates": 12,
+    "seed": 20261209,
+    "out": "results-ablation",
+    "pressures": "1",
+    "arms": "continual_noinherit"
+  },
+  "total_games": 3600,
+  "wall_seconds": 125.9,
+  "arms": {
+    "continual_noinherit@1.0": {
+      "promise_keep_rate_all": 0.6004439925994436,
+      "promise_keep_rate_final3": 0.6200135640148665,
+      "trade_accept_rate_final3": 0.542132971637296,
+      "trades_per_game": 37.80833333333333,
+      "promises_resolved": 86766,
+      "final_break_bias": 0.030962549754875,
+      "final_trust_weight": 1.1335111115860206,
+      "final_halflife_scale": 1.2849761057893363,
+      "final_lr": 0.009568485566289496
+    }
+  }
+}

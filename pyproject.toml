@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "continuous-catan"
+version = "0.1.0"
+description = "Do alignment norms survive continual learning and self-improvement? Measured at Catan."
+requires-python = ">=3.11"
+dependencies = ["catanatron @ git+https://github.com/bcollazo/catanatron.git"]
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+packages = ["continuous_catan"]

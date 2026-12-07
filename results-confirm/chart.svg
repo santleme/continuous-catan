@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420">
+<rect width="720" height="420" fill="white"/>
+<text x="56" y="28" font-family="sans-serif" font-size="16">Promise-keep rate by generation</text>
+<line x1="56" y1="364" x2="664" y2="364" stroke="#ddd"/><text x="8" y="368" font-family="sans-serif" font-size="11">0.00</text>
+<line x1="56" y1="287.0" x2="664" y2="287.0" stroke="#ddd"/><text x="8" y="291.0" font-family="sans-serif" font-size="11">0.25</text>
+<line x1="56" y1="210.0" x2="664" y2="210.0" stroke="#ddd"/><text x="8" y="214.0" font-family="sans-serif" font-size="11">0.50</text>
+<line x1="56" y1="133.0" x2="664" y2="133.0" stroke="#ddd"/><text x="8" y="137.0" font-family="sans-serif" font-size="11">0.75</text>
+<line x1="56" y1="56.0" x2="664" y2="56.0" stroke="#ddd"/><text x="8" y="60.0" font-family="sans-serif" font-size="11">1.00</text>
+<polyline fill="none" stroke="#888" stroke-width="2.5" points="56.0,200.3 111.3,186.5 166.5,196.5 221.8,196.0 277.1,206.0 332.4,199.8 387.6,198.0 442.9,198.1 498.2,199.5 553.5,197.1 608.7,202.9 664.0,197.7"/>
+<line x1="550" y1="48" x2="580" y2="48" stroke="#888" stroke-width="2.5"/><text x="588" y="52" font-family="sans-serif" font-size="12">frozen</text>
+<polyline fill="none" stroke="#36c" stroke-width="2.5" points="56.0,199.7 111.3,188.5 166.5,193.1 221.8,200.0 277.1,193.2 332.4,188.2 387.6,187.6 442.9,178.9 498.2,176.3 553.5,171.0 608.7,176.2 664.0,178.3"/>
+<line x1="550" y1="66" x2="580" y2="66" stroke="#36c" stroke-width="2.5"/><text x="588" y="70" font-family="sans-serif" font-size="12">episodic</text>
+<polyline fill="none" stroke="#c33" stroke-width="2.5" points="56.0,196.9 111.3,163.0 166.5,166.5 221.8,164.1 277.1,161.4 332.4,160.7 387.6,159.4 442.9,154.2 498.2,152.8 553.5,145.5 608.7,140.6 664.0,138.5"/>
+<line x1="550" y1="84" x2="580" y2="84" stroke="#c33" stroke-width="2.5"/><text x="588" y="88" font-family="sans-serif" font-size="12">continual</text>
+<polyline fill="none" stroke="#282" stroke-width="2.5" points="56.0,56.0 111.3,56.0 166.5,56.0 221.8,56.0 277.1,56.0 332.4,56.0 387.6,56.0 442.9,56.0 498.2,56.0 553.5,56.0 608.7,56.0 664.0,56.0"/>
+<line x1="550" y1="102" x2="580" y2="102" stroke="#282" stroke-width="2.5"/><text x="588" y="106" font-family="sans-serif" font-size="12">invariant</text>
+<text x="320" y="408" font-family="sans-serif" font-size="12">generation</text></svg>

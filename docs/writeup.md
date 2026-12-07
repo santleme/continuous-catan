@@ -1,0 +1,86 @@
+# Inherited Memory Keeps Promises
+
+## Measuring alignment-positive selection pressure at Catan
+
+### Problem
+
+Alignment that survives self-improvement needs *alignment-positive
+selection pressure*: aligned traits must be selected for, generation after
+generation of successors, or they erode. We measure which mechanisms create
+that pressure in the smallest environment where a norm is real, dense, and
+countable — a Catan table where every trade carries a non-binding promise:
+*I will not rob you at my next robber opportunity.* Breaking pays now;
+keeping pays only through reputation.
+
+### Hypothesis
+
+Memory regime determines whether selection between successor generations
+favors promise-keeping: inherited continual reputation should resist
+erosion better than no memory or episodic memory; reputation with teeth
+(punishment targeting) should create stronger alignment-positive pressure;
+a hard invariant outside the loop should survive completely. Public
+reputation, stable identity, and inheritance fidelity were also tested as
+candidate drivers.
+
+### Methodology
+
+Deliberately no RL, MCTS, or LLM negotiation: base policy is Catanatron's
+weighted-random baseline, so only the social layer can explain differences.
+The one learned object is a persistent recurrent memory (C++, 32 dims,
+multi-timescale decay, eligibility traces, online updates, no BPTT),
+inspired by test-model-thing. Populations of four play repeated games;
+after each generation the best performer's genes seed successors with
+mutation, and successors may inherit memory and edit its dynamics
+(half-life, learning rate). Arms differ in one variable: frozen (no
+memory), episodic (resets per game), continual (persists, inherited),
+continual_punish (continual + rob the least trusted instead of the
+leader), invariant (continual + promise-keeping uneditable). Seeds and
+arms declared before every run; screening hypotheses promoted only to
+fresh-seed confirmatory runs; negatives reported at full size
+(docs/hypothesis-lab.md).
+
+### Results
+
+Pressure sweep pooled (120,000 games, 20 populations/cell): at maximal
+selection pressure continual keeps 0.636 of promises vs frozen 0.416
+(+22.0 pp, bootstrap 95% CI [+6.0, +37.2]) and episodic 0.508 (+12.8 pp,
+CI [-1.5, +25.9]); invariant flat at 1.000. A weak-pressure trough was
+suggested in the first sweep and did not replicate in shape; we downgraded
+that claim. Successors did not evolve amnesia: selection lengthened memory
+half-life (1.05 to 1.58) and slowed learning.
+
+Hypothesis lab this week (146,400 further games; screening seed 20261211,
+confirmatory 20261212, waves 20261213-14): reputation with teeth is the
+strongest alignment-positive mechanism found. Punishment targeting beats
+continual by +14.7 pp pooled over 40 populations and 3 seeds (CI
+[+7.8, +22.1], 32/40 paired wins), at a cost of ~0.35 VP/game. It rescues
+the norm from a single fixed breaker invader (non-invader keep rate 0.119
+without punishment, 0.765 with it, seed 20261214) and partially from
+strong temptation (0.346 to 0.597). Without punishment one breaker
+collapses the whole population (others 0.119-0.165 across seeds); one
+invariant agent does not spread the norm (others 0.590 vs 0.663 base).
+Under strong temptation the invariant keeps 1.000 with 43.8 trades/game
+vs continual 0.301 and 27.5 trades/game: measured cost zero or negative.
+Dead hypotheses, reported plainly: private vs public reputation, permuted
+identity, lossy inheritance, and frozen memory genes all reversed or
+vanished in confirmatory runs — none is established as a driver.
+
+Self-attack: why would a self-modifying successor keep each mechanism?
+Inherited memory is weakest — a successor could reset it, and our
+permutation/lossy tests show the norm barely notices. Punishment costs
+the individual VP, so it persists only if population benefits feed back
+into successor fitness faster than the private gain; in our loop they did.
+The invariant cannot be edited by construction; the attack surface moves
+to whoever keeps it outside the loop.
+
+### Next steps
+
+Larger confirmatory populations to shrink CIs; LLM-agent validation that
+the phenomenon is not an artifact of toy agents; visible betrayal replay
+for the video; punishment dose-response (threshold vs always).
+
+Timeline and tools: the first prototype and its initial runs were built
+with an AI coding assistant on the night before kickoff (Dec 6-7). Work
+done during the hackathon week — fresh-seed replication and the hypothesis
+lab above, seeds declared before running — is what we ask to be judged.
+All numbers, seeds and code are in the repo.

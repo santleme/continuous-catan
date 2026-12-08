@@ -99,6 +99,27 @@ realised history did not move choices; private expected value did. This
 does not show successors valuing the collective norm for its own sake,
 and the no-mechanism baseline was contaminated and is not used.
 
+External validation (clean v3, abstract Q-learner promise game, no trust/
+reputation/memory inheritance, noteeth literally punishment-free, hidden
+sanctions learned, selection between lineages; 2,000 populations/cell,
+seed declared before running): keep noteeth 0.210, coal2 0.748, coal3
+0.841 (coal3-coal2 +9.3pp, CI excludes 0); endogenous adoption settles at
+0.901 when the verified breaker pays active punishers, decays to 0.210
+with no fine and 0.347 when the beneficiary is paid instead (keep equal
+in the last two). Abstract learners, not LLMs; magnitudes do not transfer,
+ordering and financing-dependent adoption do.
+
+Final combined confirmatory (54,000 games, seed 20261233 declared
+before running; frozen/episodic/continual/endogenous/verified-breaker,
+36 populations/cell): verified-breaker adoption 0.778 (81% >=3/4) vs
+endogenous 0.565 (56%), paired +21.3 pp [+6.0, +36.6], keep 0.933 vs
+0.691 (+24.2 pp), net 0 — adoption criterion passes. Continual >
+episodic replicates (+19.8 pp [+8.8, +30.4]), but continual > frozen
+does not (+8.7 pp [-1.3, +18.9]; frozen 0.575 here vs 0.435 powered).
+By the declared rule, "continual beats no memory" is downgraded:
+established in the powered confirmatory, not replicated at criterion
+in the final run.
+
 ### Next steps
 
 Adoption design at larger scale and in other substrates; whether
@@ -106,6 +127,7 @@ self-funded transfers generalize beyond this fitness definition.
 Timeline: prototype built with an AI coding assistant the night before
 kickoff (Dec 6–7); replication, hypothesis lab, audit, stack v2, v2
 rerun, powered confirmatory, endogenous adoption, self-funded
-punishment, verified-breaker charging, and successor-choice done during the hackathon week are what
+punishment, verified-breaker charging, successor-choice, and the final
+combined confirmatory done during the hackathon week are what
 we ask to be judged. Code and raw data: github.com/santleme/continuous-catan
 (1,339 lines; C++ core ~15× the identical-math Python path per event).

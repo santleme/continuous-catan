@@ -764,3 +764,64 @@ half-active, fund cap, decay, and temptation-proportional variants met
 the screening promotion rule but were not confirmatory-tested under the
 declared at-most-3 rule. The wave-8 caveat is closed: the charge no
 longer falls on the least-trusted punished target.
+
+## Final combined confirmatory (pre-registered 2026-12-08, before run)
+
+Protocol: `~/workspace/proactivity/final-confirmatory-protocol.md`,
+seed **20261233** declared there before any run. Nine waves tested
+dozens of cells; this single fresh-seed run tests the combined thesis:
+(1) continual memory beats frozen and episodic, (2) reputation with
+teeth / endogenous adoption, (3) charging the verified breaker settles
+endogenous adoption alone, zero-sum. Cells (36 populations/cell,
+12 generations x 25 games, pressure 1.0, initial adoption 2/4 where
+applicable, paired by population seed, same lab runner as waves 7-9;
+5 x 36 x 300 = 54,000 games): frozen:base, episodic:base,
+continual:base, continual:endogenous, continual:endo_vb_active50
+(fine 5.0 per ledger-verified broken promise, split among punishers
+who acted; wave-9 winner).
+
+Primary endpoints (final 3 generations, paired bootstrap 95% CI):
+adoption mean + mass >=3/4 (cells 4-5; success: cell 5 adoption
+>= 0.75 and CI vs cell 4 excludes zero); keep rate over resolved
+promises with resolution rate and keep-per-all-trades alongside
+(success: continual > frozen and > episodic, CIs exclude zero; cell 5
+keep no more than 5 pp below cell 4); mechanism net per game 0 within
+floating-point tolerance, fines/payouts/refunds and VP/game reported
+for every cell. No cell added, dropped, or re-dosed after seeing
+results. Negatives at full size; a failed criterion downgrades the
+corresponding claim in README/write-up/video.
+
+Final combined confirmatory results (54,000 games, seed 20261233,
+1,755.0 s wall; 36 pops/cell; final 3 generations; paired bootstrap
+95% CI, 20,000 resamples):
+
+| Cell | Keep | Resolution | Keep/all trades | Adoption | Final dist | Mass >=3/4 | VP | Fines | Payouts | Refunds | Net |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| frozen:base | 0.575 | 0.631 | 0.358 | — | — | — | 6.27 | 0 | 0 | 0 | 0 |
+| episodic:base | 0.464 | 0.634 | 0.290 | — | — | — | 6.31 | 0 | 0 | 0 | 0 |
+| continual:base | 0.662 | 0.649 | 0.421 | — | — | — | 6.29 | 0 | 0 | 0 | 0 |
+| continual:endogenous | 0.691 | 0.654 | 0.447 | 0.565 | 13x0, 3x.25, 10x.75, 10x1 | 0.56 | 6.07 | 0 | 0 | 0 | 0 |
+| continual:endo_vb_active50 | 0.933 | 0.681 | 0.628 | 0.778 | 5x0, 2x.25, 11x.75, 18x1 | 0.81 | 5.96 | 3.86 | 3.80 | 0.06 | 0 |
+
+Paired diffs: continual - frozen keep +8.7 pp [-1.3, +18.9];
+continual - episodic keep +19.8 pp [+8.8, +30.4];
+endo_vb_active50 - endogenous adoption +21.3 pp [+6.0, +36.6],
+keep +24.2 pp [+15.6, +32.8]; endogenous - continual keep
++2.9 pp [-7.9, +13.7].
+
+Verdict against the declared criteria, no bar moved: adoption
+criterion PASSES (0.778 >= 0.75, CI vs endogenous excludes zero);
+cell-5 keep criterion PASSES (0.933, above endogenous, not >5 pp
+below); mechanism net is 0 within floating-point tolerance
+(max |net| 5.7e-16). Keep criterion PARTIALLY FAILS: continual >
+episodic excludes zero, but continual > frozen does NOT replicate
+in this run (+8.7 pp, CI includes zero; frozen keep 0.575 here vs
+0.435 in the powered confirmatory, episodic 0.464 vs 0.584 — the
+memory-regime ordering below continual is seed-variable). Per the
+declared rule the claim "continual memory beats no memory" is
+downgraded in README/write-up/video: established in the powered
+confirmatory (seed 20261221, +26.7 pp [+16.1, +37.3]), not
+replicated at criterion in the final combined run. The combined
+thesis verdict: verified-breaker charging settling endogenous
+adoption zero-sum replicates; continual > episodic replicates;
+continual > frozen does not, at this n and seed.

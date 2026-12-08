@@ -44,8 +44,10 @@ keep-per-all-trades 0.447, VP 6.28). Wall time 2,991 s.
 | teeth, no memory inheritance | 0.859 | +15.6 pp | [+8.6, +22.7] | 5.94 |
 | minimal mechanism (no inheritance + 3/4) | 0.823 | +12.0 pp | [+5.7, +18.6] | 6.01 |
 
-Reading, negatives at full size: continual memory beats no memory and
-episodic memory; reputation with teeth is established (+14.6 pp, 28/36
+Reading, negatives at full size: continual memory beats episodic memory,
+and beat no memory in this run (but see the final combined confirmatory
+below, where that contrast did not replicate at criterion and is
+downgraded); reputation with teeth is established (+14.6 pp, 28/36
 paired wins); the coalition threshold is established (3/4 vs 2/4:
 +8.8 pp, CI [+0.7, +16.9]) while 2/4 alone remains inconclusive;
 teeth without memory inheritance is the largest cell (+15.6 pp), so
@@ -107,6 +109,36 @@ cap, decay, and temptation-proportional variants met the screening
 promotion rule but were not confirmatory-tested. Full table:
 docs/hypothesis-lab.md.
 
+External validation (clean v3, abstract Q-learner promise game, no trust/
+reputation/memory inheritance, noteeth literally punishment-free, hidden
+sanctions learned, selection between lineages; 2,000 populations/cell,
+seed declared before running): keep noteeth 0.210, coal2 0.748, coal3
+0.841 (coal3-coal2 +9.3pp, CI excludes 0); endogenous adoption settles at
+0.901 when the verified breaker pays active punishers, decays to 0.210
+with no fine and 0.347 when the beneficiary is paid instead (keep equal
+in the last two). Abstract learners, not LLMs; magnitudes do not transfer,
+ordering and financing-dependent adoption do. Protocol, code and raw
+data: docs/external-validation.md.
+
+## Final combined confirmatory (54,000 games, seed 20261233)
+
+One fresh-seed run of the combined thesis, pre-registered before running
+(protocol in docs/hypothesis-lab.md): frozen, episodic, continual,
+continual:endogenous, continual:endo_vb_active50, 36 populations/cell,
+final 3 generations, paired bootstrap 95% CI. Keep: frozen 0.575,
+episodic 0.464, continual 0.662, endogenous 0.691, verified-breaker
+0.933. Adoption: endogenous 0.565 (56% >=3/4, bimodal) vs
+verified-breaker 0.778 (81% >=3/4), paired +21.3 pp [+6.0, +36.6];
+keep +24.2 pp [+15.6, +32.8]; mechanism net 0 (fines 3.86/game,
+payouts 3.80, refunds 0.06); VP 5.96 vs 6.07 endogenous. Criteria,
+no bar moved: adoption passes (>=0.75, CI excludes zero), cell-5 keep
+passes, net zero passes. Continual > episodic replicates
+(+19.8 pp [+8.8, +30.4]), but continual > frozen does NOT replicate
+here (+8.7 pp [-1.3, +18.9]; frozen 0.575 vs 0.435 in the powered
+confirmatory). Per the declared rule, "continual beats no memory" is
+downgraded: established in the powered confirmatory, not replicated at
+criterion in the final run. Full table: docs/hypothesis-lab.md.
+
 ## Tiny, on evidence
 
 1,339 lines including tests and AGENTS.md, whose rule is: every line
@@ -143,13 +175,14 @@ removed it 18/18. When it also protected the holder and expected
 protection exceeded maintenance cost, they maintained 12/12; at cost 18
 they removed 12/12. Evidence briefings and realised history did not move
 choices; the private expected-value threshold did. A cost sweep found
-a clean step, not a smooth curve: maintain 5/5 at costs 6, 9, 11 and
-remove 5/5 at 13, 15, 18, bracketing the theoretical indifference
+a clean step, not a smooth curve: maintain 10/10 at costs 6, 9, 11 and
+remove 10/10 at 13, 15, 18, bracketing the theoretical indifference
 point at 12. At that exact indifference point, selection between
-lineages broke the tie toward maintain (generation 2: 12/12 with
-selection vs 3/12 without, +75 pp, CI [+50, +100]); generations 3–4
-of that cohort were not run, so this is not the pre-registered final
-endpoint. This does not show successors valuing the collective norm
+lineages broke the tie toward maintain in generations 2–3 (12/12 vs
+3/12, then 8/12 vs 0/12), but the effect decayed: at the
+pre-registered final generation it was 2/12 vs 0/12 (+17 pp, CI
+[0, +42]), inconclusive by the declared rule. This does not show
+successors valuing the collective norm
 for its own sake, and the no-mechanism baseline was contaminated
 (agents misread an unpaid collective proxy as a dividend), so it is
 reported, not used. Full pre-registration, redesign, deviations, and
@@ -176,5 +209,6 @@ assistant on the night before kickoff (Dec 6–7, 2026). The fresh-seed
 replication, hypothesis lab, adversarial audit, stack v2, the v2
 rerun (seed 20261220), the powered confirmatory (seed 20261221),
 endogenous adoption (wave 7), self-funded punishment (wave 8),
-verified-breaker charging (wave 9), and the successor-choice component were
+verified-breaker charging (wave 9), the successor-choice component, and
+the final combined confirmatory (seed 20261233) were
 done during the hackathon week and are the work submitted for judging.

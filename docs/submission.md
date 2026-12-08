@@ -75,6 +75,23 @@ mechanism net exactly 0, no external payer, no protect+trade); dose
 (0.797, 88%). Paying only the beneficiary does not settle adoption
 (0.380/0.599) despite keep 0.971/0.965.
 
+External validation (clean v3, abstract Q-learner promise game, no
+trust/reputation/inheritance, noteeth literally punishment-free, hidden
+sanctions learned, 2,000 populations/cell, seed 20261234): keep noteeth
+0.210, coal2 0.748, coal3 0.841 (coal3-coal2 +9.3 pp, CI excludes 0);
+endogenous adoption settles at 0.901 when the verified breaker pays
+active punishers, decays to 0.210 with no fine, 0.347 paying the
+beneficiary. Abstract learners, not LLMs; ordering transfers,
+magnitudes do not. Protocol/code/data: docs/external-validation.md.
+
+Final combined confirmatory (54,000 games, seed 20261233 declared
+before running): verified-breaker adoption 0.778 (81% >=3/4) vs
+endogenous 0.565 (56%), paired +21.3 pp [+6.0, +36.6], keep 0.933 vs
+0.691, mechanism net 0 — adoption criterion passes. Continual >
+episodic replicates (+19.8 pp [+8.8, +30.4]), but continual > frozen
+does not (+8.7 pp [-1.3, +18.9]); by the declared rule that claim is
+downgraded to established-in-powered, not-replicated-at-criterion.
+
 Successor-choice component: LLM successors removed a self-sanctioning
 mechanism 18/18, maintained it 12/12 when expected protection exceeded
 cost, and removed it 12/12 at cost 18; evidence and history did not move
@@ -85,8 +102,9 @@ Timeline disclosure: the first prototype and its initial runs were built
 with an AI coding assistant on the night before kickoff (Dec 6–7). The
 fresh-seed replication, hypothesis lab, adversarial audit, stack v2, v2 rerun,
 powered confirmatory, endogenous adoption (wave 7), self-funded
-punishment (wave 8), verified-breaker charging (wave 9), and successor-choice
-component done during the hackathon week are what we ask to be judged.
+punishment (wave 8), verified-breaker charging (wave 9), successor-choice
+component, external validation v3, and final combined confirmatory done during the hackathon
+week are what we ask to be judged.
 
 ## Track
 
@@ -113,7 +131,7 @@ Lucas Santleme (@santleme) — solo, online.
 - Write-up: `docs/writeup.pdf` (2 pages, English; verified against
   `docs/writeup.md` and README powered-confirmatory numbers).
 - Video: 3 minutes maximum, English, narrated by Lucas. Script ready in
-  `docs/video-script.md` (~320 spoken words).
+  `docs/video-script.md` (~341 spoken words).
 
 ## Checklist
 

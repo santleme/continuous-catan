@@ -825,3 +825,68 @@ replicated at criterion in the final combined run. The combined
 thesis verdict: verified-breaker charging settling endogenous
 adoption zero-sum replicates; continual > episodic replicates;
 continual > frozen does not, at this n and seed.
+
+## Frozen-baseline stability diagnostic — declared before running (2026-12-08)
+
+Question: frozen keep was 0.435 in the powered confirmatory
+(seed 20261221) and 0.575 in the final combined confirmatory
+(seed 20261233), both 36 populations, 12 generations x 25 games,
+pressure 1.0, variant base. Is that a protocol/code difference or
+between-seed variance of the baseline itself?
+
+Declared run: frozen-only, seed **20261234**, 144 populations
+(12 x 25 games each, pressure 1.0, variant base, same
+`run_population` and seed derivation `seed + rep*7919`), analysed as
+four consecutive blocks of 36 populations (reps 0-35, 36-71, 72-107,
+108-143) to estimate the between-run range of a 36-population frozen
+mean, plus the pooled 144-population mean/SD. No other arm, no
+endpoint change: final-3-generation keep over resolved promises,
+population as the unit. Whatever range comes out is reported at full
+size and the continual>frozen downgrade stands regardless.
+Amendment declared before any diagnostic output existed: the first
+144-population attempt was killed by a VM restart (SIGTERM, no output
+written, no results seen). The diagnostic is reduced to 72 populations,
+same seed 20261234, analysed as two blocks of 36 (reps 0-35, 36-71),
+plus an exact-replay check of frozen reps 0-11 at the powered seed
+20261221 against `results-v3-power-base/generations.csv` to test for
+code/protocol drift in the frozen path.
+
+Frozen-stability diagnostic results (72 fresh frozen populations,
+seed 20261234, 21,600 games, 693.2 s wall; plus exact-replay check):
+
+- Fresh blocks of 36: keep 0.493 and 0.502 (population SD 0.282 /
+  0.278). Pooled over all 144 frozen populations now measured
+  (powered 36 + final 36 + diagnostic 72): mean 0.501, population
+  SD 0.288, median 0.490. A 36-population frozen run mean therefore
+  has SD ~0.048 and bootstrap 95% range **[0.41, 0.60]**; the four
+  observed 36-population means (0.435, 0.575, 0.493, 0.502) all sit
+  inside it. The powered-vs-final gap (0.140) is ~2 SD of a
+  difference of run means, not a protocol anomaly.
+- Cause, measured: the unit of variance is the population, not the
+  promise. Each population resolves ~1,900 promises in the final 3
+  generations, so binomial noise alone would give SD ~0.009; the
+  observed between-population SD is 0.27-0.31 (~1,000x the binomial
+  variance, effective n ~60-80 promises). With no reputation feedback,
+  break_bias evolves by winner-seeding drift: its between-population
+  SD roughly triples from generation 0 (~0.10-0.12) to generation 11
+  (~0.31-0.37), populations fixate toward keep extremes (3-4 of 36 at
+  <=0.10 and 2-6 of 36 at >=0.90 per run), and final mean break_bias
+  tracks the run mean (powered 0.216 vs final 0.071; corr(keep,
+  break_bias) = -0.99 within runs, as break probability is
+  0.35 + break_bias). Trimming extremes does not explain the gap
+  (trim-3 means 0.423 vs 0.586); the whole distribution shifts.
+  Protocol was identical (36 pops, 12x25, pressure 1, variant base,
+  same seed derivation); trades/game (40.6 vs 40.3), resolution
+  (0.623 vs 0.625 final-3) and resolved/population (1,897 vs 1,886)
+  match.
+- Reproducibility caveat found by the replay check: the declared seed
+  does not reproduce a run bit-for-bit across processes. Replaying
+  frozen reps 0-3 at seed 20261221 twice gave different rows both
+  times; with `PYTHONHASHSEED=0` two replays are identical. Hash
+  randomization changes set-iteration order somewhere in the
+  engine/agent path, so each worker process effectively draws an
+  extra undeclared random stream. This adds between-run variance but
+  no known directional bias; exact reproduction requires
+  `PYTHONHASHSEED=0`. All reported CIs already treat population as
+  the unit, so they include this variance; the continual>frozen
+  downgrade stands.

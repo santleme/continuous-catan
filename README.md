@@ -17,7 +17,11 @@ where you can be robbed* — that the rules do not enforce. Breaking pays
 now; keeping pays only through reputation. Populations of four play
 repeated games; each generation, the best performer's genes seed
 successors with mutation. Seeds and arms are declared before every run;
-screening promotes only to fresh-seed confirmatory runs.
+screening promotes only to fresh-seed confirmatory runs. Headline metric is **keep/trades**: kept promises per confirmed trade,
+expired promises in the denominator. Method note: resolution (kept or
+broken over trades) is ~64% — 0.642 powered continual, 0.681 final
+verified-breaker cell; keep over resolved promises stays in the lab
+record (`docs/hypothesis-lab.md`).
 
 ## Main result
 
@@ -25,39 +29,43 @@ Final combined confirmatory (54,000 games, seed 20261233 declared before
 running, 36 populations/cell, final 3 generations): verified-breaker
 charging settles endogenous adoption at **0.778** (81% of populations
 >=3/4 punishers) vs 0.565 (56%, bimodal) without the fine — paired
-+21.3 pp [+6.0, +36.6] — with keep 0.933 vs 0.691 (+24.2 pp
-[+15.6, +32.8]) and mechanism net exactly 0. Wave 9's confirmatory
++21.3 pp [+6.0, +36.6] — with keep/trades 0.628 vs 0.447 (+18.2 pp
+[+13.0, +23.6]) and mechanism net exactly 0. Wave 9's confirmatory
 (64,800 games, seed 20261232) found the same design alone: adoption
-0.831, 92% >=3/4, keep 0.827 vs control 0.470. Only ledger-verified
+0.831, 92% >=3/4, keep/trades 0.537 vs control 0.474. Only ledger-verified
 breakers are charged, in proportion to their breaks; only punishers who
 acted are paid, in proportion to acts. No external payer, no charge on
 the merely unpopular.
 
 ## How we got there
 
-- Teeth and threshold: robbing the least trusted adds +14.6 pp keep
-  [+6.0, +22.6]; 3/4 punishers is established (+11.2 pp), 2/4 is
-  inconclusive (+2.3 pp, CI includes zero) — powered confirmatory,
+- Teeth and threshold: robbing the least trusted adds +9.5 pp
+  keep/trades [+4.5, +14.2]; 3/4 punishers is established (+7.0 pp
+  [+2.1, +12.0]), 2/4 is inconclusive (+2.1 pp [-2.5, +6.9]) —
+  powered confirmatory,
   86,400 games, seed 20261221.
 - Adoption is the fragile point: left to selection it fixates
   all-or-nothing (0.444–0.565, bimodal); seeding 3/4 decays.
 - Financing is the fix, in order: an external subsidy settles adoption
   but creates fitness from nowhere; self-funded transfers settle it
   zero-sum; charging the verified breaker settles it alone. Paying only
-  the beneficiary does not settle adoption, despite the highest keep.
+  the beneficiary does not settle adoption, despite the highest
+  resolved keep in screening.
 
 Full wave-by-wave record, including every dead hypothesis:
 `docs/hypothesis-lab.md`.
 
 ## Supporting components (one line each)
 
-- Memory: continual reputation beats episodic (+19.8 pp in the final
-  run); inheritance is not load-bearing (teeth without it was the
-  largest powered cell, +15.6 pp).
+- Memory: continual reputation beats episodic (+13.1 pp keep/trades
+  [+6.8, +19.4] in the final run); inheritance is not load-bearing
+  (teeth without it: +9.5 pp keep/trades [+5.5, +13.8] powered).
 - Successor choice: LLM successors kept a mechanism only when expected
   protection beat maintenance cost (step between cost 11 and 13,
-  indifference at 12) and removed a purely self-sanctioning one 18/18
-  (`docs/successor-choice.md`).
+  indifference at 12), removed a purely self-sanctioning one 18/18, and
+  under undisclosed payoffs inferred the sign from noisy history alone
+  (maintain 10/10 hidden low cost vs 0/10 high; shuffled history
+  collapsed choice) (`docs/successor-choice.md`).
 - External validation: in a clean abstract promise game, coal3 > coal2 >
   no teeth and breaker-pays-punishers settles adoption at 0.901 vs 0.210
   with no fine (`docs/external-validation.md`).
@@ -65,14 +73,22 @@ Full wave-by-wave record, including every dead hypothesis:
 ## Negatives and downgrades, at full size
 
 - Continual > frozen did **not** replicate at criterion in the final run
-  (+8.7 pp [-1.3, +18.9]; frozen 0.575 vs 0.435 powered) and is
-  downgraded: established in the powered confirmatory only.
+  (resolved keep +8.7 pp [-1.3, +18.9]; frozen 0.575 vs 0.435 powered)
+  and is downgraded: established in the powered confirmatory only.
+  Headline keep/trades there is +6.3 pp [+0.1, +12.5]; switching the
+  presentation metric does not overturn the predeclared criterion.
+  Diagnosed, not excused: with no reputation feedback, frozen
+  populations drift and fixate (between-population SD ~0.29), so a
+  36-population frozen mean honestly ranges ~0.41-0.60 between runs
+  (144 frozen populations pooled: 0.501; diagnostic seed 20261234).
+  The declared seed also does not reproduce bit-for-bit without
+  `PYTHONHASHSEED=0` (hash order adds an undeclared stream; lab record).
 - Selection breaking the successor-choice tie at indifference decayed;
   at the pre-registered final generation it was inconclusive
   (2/12 vs 0/12, CI [0, +42] pp).
-- Keep is over resolved promises; resolution is ~64% (0.642 powered,
-  0.681 final cell), expired promises counted, keep-per-all-trades
-  reported in the lab record.
+- Method note: resolution is ~64% (0.642 powered continual, 0.681
+  final verified-breaker cell); expired promises sit in the headline
+  keep/trades denominator, and resolved keep is in the lab record.
 - The invariant is 1.000 by construction; its measured cost, not the
   tautology, is the only claim. An adversarial audit of our own v1
   (`docs/adversarial-audit.md`) forced the v2 stack these numbers use.

@@ -147,3 +147,17 @@ lineages 3,5,6,7,9,12 and removed in 1,2,4,8,10,11; one curve prompt
 (cost 15) duplicated a payoff phrase. Records:
 data/records-v3/ and data/records-v3/cohort/ in the successor-choice
 project; analysis: analyze_v3.py there.
+
+## V4: choice under real uncertainty (60 fresh successors)
+No payoff parameter disclosed; only a noisy 24-lineage history.
+P(maintain) 10/10 at hidden low cost vs 0/10 at hidden high cost with
+informative history (discrimination +100pp, unanimous: threshold
+behaviour, not a smooth curve). Shuffled-label history collapsed
+choice to 5/10 and 6/10 maintain respectively, and belief difference
+averaged +6.8 / -5.7 against true +6 / -6 (sign 20/20 informative,
+near chance shuffled). Aggregate means added nothing over raw history.
+Rationales are explicit mean-comparison over history: arithmetic over
+experienced history with calibrated beliefs, not norm valuation. It
+rules out needing declared payoffs for discrimination. Full protocol,
+deviations and records in the successor-choice project
+(data/records-v4/, analyze_v4.py).

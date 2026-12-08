@@ -26,7 +26,11 @@ hypotheses promote only to fresh-seed confirmatory runs; negatives are
 reported at full size (docs/hypothesis-lab.md). An adversarial audit of
 our own v1 found a selected denominator, a lab that did not rerun from
 the repo, and unmeasured costs; stack v2 fixed all three, and every
-number below is from the fixed stack.
+number below is from the fixed stack. Headline metric is keep/trades:
+kept promises per confirmed trade, expired promises in the denominator.
+Method note: resolution is ~64% (0.642 powered continual, 0.681 final
+verified-breaker cell); keep over resolved promises stays in the lab
+record.
 
 ### Main result
 
@@ -38,10 +42,11 @@ generations, paired bootstrap 95% CI), a fine on the ledger-verified
 promise-breaker, split among punishers in proportion to punish acts,
 settles endogenous adoption at 0.778 (81% of populations >=3/4) vs
 0.565 (56%, bimodal) with no fine — paired +21.3 pp [+6.0, +36.6] —
-with keep 0.933 vs 0.691 (+24.2 pp [+15.6, +32.8]) and mechanism net
-exactly 0. Wave 9's confirmatory (64,800 games, seed 20261232) found
-the same design alone, no external payer and no protect+trade: adoption
-0.831, 92% >=3/4, keep 0.827 vs control 0.470. Only verified breakers
+with keep/trades 0.628 vs 0.447 (+18.2 pp [+13.0, +23.6]) and
+mechanism net exactly 0. Wave 9's confirmatory (64,800 games, seed
+20261232) found the same design alone, no external payer and no
+protect+trade: adoption 0.831, 92% >=3/4, keep/trades 0.537 vs
+control 0.474. Only verified breakers
 are charged, in proportion to their breaks; only punishers who acted
 are paid, in proportion to acts. No charge on the merely unpopular.
 
@@ -49,46 +54,57 @@ are paid, in proportion to acts. No charge on the merely unpopular.
 
 Teeth and threshold first (powered confirmatory, 86,400 games, seed
 20261221): robbing the least trusted instead of the leader adds
-+14.6 pp keep [+6.0, +22.6]; 3/4 punishers is established (+11.2 pp
-[+3.0, +19.1]) while 2/4 is inconclusive (+2.3 pp [-5.8, +10.6],
-reported at full size). Then adoption: left to selection it fixates
++9.5 pp keep/trades [+4.5, +14.2]; 3/4 punishers is established
+(+7.0 pp [+2.1, +12.0]) while 2/4 is inconclusive (+2.1 pp
+[-2.5, +6.9], reported at full size). Then adoption: left to selection it fixates
 bimodally (0.444, 44% >=3/4) and seeding 3/4 decays to 0.302. Then
 financing, in order: an external subsidy settles adoption (0.866) but
 creates +7.26 fitness units/game from nowhere; self-funded transfers
 settle it zero-sum; charging the verified breaker settles it alone.
 Paying only the beneficiary does not settle adoption (0.380/0.599,
-screening) despite the highest keep (0.971/0.965): compensating the
+screening) despite the highest resolved keep (0.971/0.965):
+compensating the
 victim deters breaking but does not pay the punisher trait.
 
 ### Supporting components
 
-Memory: continual reputation beats episodic memory (+19.8 pp
-[+8.8, +30.4] in the final run), and inheritance is not load-bearing —
-teeth without inherited memory was the largest powered cell
-(+15.6 pp [+8.6, +22.7]).
+Memory: continual reputation beats episodic memory (+13.1 pp
+keep/trades [+6.8, +19.4] in the final run), and inheritance is not
+load-bearing — teeth without inherited memory adds +9.5 pp
+keep/trades [+5.5, +13.8] powered.
 
 Successor choice: fresh LLM successors removed a mechanism that only
 sanctioned its holder (18/18), kept one only when expected protection
 beat maintenance cost (clean step between cost 11 and 13, indifference
-at 12), and evidence briefings did not move choices.
+at 12), and evidence briefings did not move choices. With payoffs
+undisclosed, successors inferred the sign from noisy history alone
+(maintain 10/10 hidden low cost vs 0/10 high; shuffled history
+collapsed choice; beliefs calibrated to true +6/-6).
 
 External validation: in a clean abstract promise game with no trust,
-reputation, or inheritance, coal3 > coal2 > no teeth (keep 0.841 /
-0.748 / 0.210) and breaker-pays-punishers settles adoption at 0.901 vs
+reputation, or inheritance, coal3 > coal2 > no teeth (abstract keep
+0.841 / 0.748 / 0.210) and breaker-pays-punishers settles adoption at 0.901 vs
 0.210 with no fine and 0.347 paying the beneficiary.
 
 ### Negatives and downgrades
 
 Continual > frozen did not replicate at criterion in the final run
-(+8.7 pp [-1.3, +18.9]; frozen 0.575 there vs 0.435 powered), so by the
-declared rule that claim is downgraded: established in the powered
-confirmatory, not replicated in the final run. Selection breaking the
+(resolved keep +8.7 pp [-1.3, +18.9]; frozen 0.575 there vs 0.435
+powered), so by the declared rule that claim is downgraded: established
+in the powered confirmatory, not replicated in the final run. Headline
+keep/trades there is +6.3 pp [+0.1, +12.5]; switching the presentation
+metric does not overturn the predeclared criterion. The frozen swing
+is diagnosed: without reputation feedback its populations drift and
+fixate (between-population SD ~0.29), so a 36-population frozen mean
+honestly ranges ~0.41-0.60 between runs (144 frozen populations
+pooled: 0.501); the declared seed also needs `PYTHONHASHSEED=0` for
+bit-exact replay. Selection breaking the
 successor-choice tie at exact indifference decayed across generations
 and was inconclusive at the pre-registered final generation (2/12 vs
-0/12, CI [0, +42] pp). Keep is measured over resolved promises;
-resolution is ~64% (0.642 powered, 0.681 in the final verified-breaker
-cell), expired promises are counted, and keep-per-all-trades is
-reported in the lab record. The hard invariant is flat at 1.000 by
+0/12, CI [0, +42] pp). Method note: resolution is ~64% (0.642 powered
+continual, 0.681 final verified-breaker cell); expired promises sit in
+the headline keep/trades denominator, and resolved keep is reported in
+the lab record. The hard invariant is flat at 1.000 by
 construction; only its measured cost is claimed. Punishment and
 reciprocity are established evolutionary game theory; what is measured
 here is which financing design makes enforcement settle under successor

@@ -15,7 +15,8 @@ A mechanism survives self-improvement when it pays its carrier: fining
 the verified promise-breaker to pay the punishers who acted settles
 endogenous adoption above the safe three-quarter fraction, zero-sum.
 Measured at Catan under generational selection (final confirmatory:
-adoption 0.778, 81% of populations >=3/4, keep 0.933, mechanism net 0).
+adoption 0.778, 81% of populations >=3/4, keep/trades 0.628,
+mechanism net 0).
 
 ## Long description
 
@@ -36,7 +37,10 @@ the best performer's genes seed successors with mutation. Seeds and
 arms were declared before every run; screening promoted only to
 fresh-seed confirmatory runs; negatives are reported at full size. An
 adversarial audit of our own v1 forced a stack rebuild before any
-number below was claimed.
+number below was claimed. Headline metric is keep/trades: kept promises
+per confirmed trade, expired promises in the denominator. Method note:
+resolution is ~64% (0.642 powered continual, 0.681 final verified-
+breaker cell); keep over resolved promises stays in the lab record.
 
 Main result: the enforcement trait needs a three-quarter coalition, but
 left to selection adoption fixates all-or-nothing (0.444–0.565,
@@ -44,17 +48,20 @@ bimodal; seeding 3/4 decays). Financing fixes it. Final combined
 confirmatory (54,000 games, seed 20261233 declared before running, 36
 populations/cell): verified-breaker fine split among punishers by acts
 settles adoption at 0.778 (81% >=3/4) vs 0.565 endogenous, paired
-+21.3 pp [+6.0, +36.6], keep 0.933 vs 0.691, mechanism net exactly 0.
-Wave 9 confirmatory (64,800 games, seed 20261232): adoption 0.831, 92%
->=3/4, keep 0.827 vs control 0.470, no external payer, no charge on the
-merely unpopular. An external subsidy also settles adoption but creates
-fitness from nowhere; paying only the beneficiary does not settle it
-despite the highest keep. Teeth and threshold underneath (powered
-confirmatory, 86,400 games, seed 20261221): robbing the least trusted
-+14.6 pp keep [+6.0, +22.6]; 3/4 punishers +11.2 pp, 2/4 inconclusive.
++21.3 pp [+6.0, +36.6], keep/trades 0.628 vs 0.447 (+18.2 pp
+[+13.0, +23.6]), mechanism net exactly 0. Wave 9 confirmatory (64,800
+games, seed 20261232): adoption 0.831, 92% >=3/4, keep/trades 0.537 vs
+control 0.474, no external payer, no charge on the merely unpopular.
+An external subsidy also settles adoption but creates fitness from
+nowhere; paying only the beneficiary does not settle it despite the
+highest resolved keep in screening. Teeth and threshold underneath
+(powered confirmatory, 86,400 games, seed 20261221): robbing the least
+trusted +9.5 pp keep/trades [+4.5, +14.2]; 3/4 punishers +7.0 pp
+[+2.1, +12.0], 2/4 inconclusive (+2.1 pp [-2.5, +6.9]).
 
 Supporting components, one line each. Memory: continual reputation
-beats episodic (+19.8 pp final run); inheritance is not load-bearing.
+beats episodic (+13.1 pp keep/trades final run); inheritance is not
+load-bearing.
 Successor choice: LLM successors kept a mechanism only when expected
 protection beat maintenance cost (step at cost 11–13) and removed a
 purely self-sanctioning one 18/18. External validation: a clean abstract
@@ -62,11 +69,16 @@ promise game replicates coal3 > coal2 > no teeth and adoption settling
 at 0.901 under breaker-pays-punishers vs 0.210 with no fine.
 
 Negatives at full size: continual > frozen did not replicate at
-criterion in the final run (+8.7 pp [-1.3, +18.9]) and is downgraded;
-selection breaking the successor-choice tie at indifference was
-inconclusive at the pre-registered final generation (2/12 vs 0/12);
-keep is over resolved promises at ~64% resolution, expired promises
-counted.
+criterion in the final run (resolved keep +8.7 pp [-1.3, +18.9]) and is
+downgraded — headline keep/trades +6.3 pp [+0.1, +12.5] does not
+overturn the predeclared criterion. The frozen baseline itself swings
+0.435-0.575 between runs: without reputation feedback its populations
+drift and fixate, and 144 frozen populations pooled give 0.501 with an
+honest 36-population run range of ~0.41-0.60. Selection breaking the successor-
+choice tie at indifference was inconclusive at the pre-registered
+final generation (2/12 vs 0/12). Method note: resolution ~64% (0.642
+powered continual, 0.681 final verified-breaker cell), expired promises
+in the headline keep/trades denominator.
 
 Timeline disclosure: the first prototype and its initial runs were built
 with an AI coding assistant on the night before kickoff (Dec 6–7). The
@@ -97,7 +109,7 @@ Lucas Santleme (@santleme) — solo, online.
 
 - Write-up: `docs/writeup.pdf` (2 pages, English).
 - Video: 3 minutes maximum, English, narrated by Lucas. Script ready in
-  `docs/video-script.md` (295 spoken words).
+  `docs/video-script.md` (317 spoken words).
 
 ## Checklist
 

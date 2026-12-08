@@ -1,6 +1,6 @@
 # Video script — 3 minutes, narrated in English by the participant
 
-295 spoken words, counted from the quoted lines only: roughly 2:16 at
+317 spoken words, counted from the quoted lines only: roughly 2:26 at
 130 words/minute, leaving room for pauses inside the 3-minute limit.
 
 **0:00–0:35 — The sentence.** "A mechanism survives self-improvement
@@ -20,10 +20,10 @@ seed the successors. That is our self-improvement loop."
 
 **1:05–1:45 — The fragile point.** "We audited ourselves first and
 found a selected denominator and unmeasured costs, so we rebuilt the
-stack and reran everything; keep is over resolved promises, about
-sixty-four percent resolution, expired promises counted. Reputation
-with teeth works:
-robbing the least trusted adds fifteen points, and three of four
+stack and reran everything. Our headline metric is kept promises per
+trade, expired promises in the denominator. Reputation with teeth
+works: robbing the least trusted adds ten points per trade, and three
+of four
 punishers crosses a threshold half the table cannot. But left to
 selection, punishing fixates all-or-nothing. Seeding three quarters
 decays. The mechanism dies exactly where adoption is endogenous."
@@ -33,13 +33,15 @@ decays. The mechanism dies exactly where adoption is endogenous."
 adoption but creates fitness from nowhere. Paying the victim deters
 breaking but never sustains punishers. Charging the verified breaker
 and paying the punishers who acted settles adoption above three
-quarters, zero-sum, in two fresh-seed confirmatories. No external
+quarters, zero-sum, in two fresh-seed confirmatories, with kept
+promises rising from forty-five to sixty-three per hundred trades. No external
 payer. No charge on the merely unpopular."
 *Visual: fine flowing breaker → punishers; adoption settling.*
 
 **2:30–3:00 — Close.** "Support, in one line each: memory helps but
 inheritance is not load-bearing, and one memory contrast failed to
-replicate, so we downgraded it. LLM successors kept a mechanism only
+replicate because the no-memory baseline itself drifts between runs,
+so we downgraded it. LLM successors kept a mechanism only
 when it paid them. A second, abstract substrate replicated the
 ordering. A mechanism survives self-improvement when it pays its
 carrier: fining the verified promise-breaker to pay the punishers who

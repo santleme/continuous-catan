@@ -37,6 +37,12 @@ breakers are charged, in proportion to their breaks; only punishers who
 acted are paid, in proportion to acts. No external payer, no charge on
 the merely unpopular.
 
+![Punisher adoption by generation in the final confirmatory](docs/assets/adoption-settles.svg)
+
+*Figure: punisher adoption by generation (36 populations/cell, faint
+lines are populations). Final-3 mean adoption: no-fine control 0.565 vs
+verified-breaker 0.778; dashed line is the safe fraction 3/4.*
+
 ## How we got there
 
 - Teeth and threshold: robbing the least trusted adds +9.5 pp

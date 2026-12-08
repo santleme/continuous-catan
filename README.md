@@ -142,11 +142,32 @@ score selection. When the mechanism only sanctioned its holder, they
 removed it 18/18. When it also protected the holder and expected
 protection exceeded maintenance cost, they maintained 12/12; at cost 18
 they removed 12/12. Evidence briefings and realised history did not move
-choices; the private expected-value threshold did. This does not show
-successors valuing the collective norm for its own sake, and the
-no-mechanism baseline was contaminated (agents misread an unpaid
-collective proxy as a dividend), so it is reported, not used. Full
-pre-registration, redesign, and results: `docs/successor-choice.md`.
+choices; the private expected-value threshold did. A cost sweep found
+a clean step, not a smooth curve: maintain 5/5 at costs 6, 9, 11 and
+remove 5/5 at 13, 15, 18, bracketing the theoretical indifference
+point at 12. At that exact indifference point, selection between
+lineages broke the tie toward maintain (generation 2: 12/12 with
+selection vs 3/12 without, +75 pp, CI [+50, +100]); generations 3–4
+of that cohort were not run, so this is not the pre-registered final
+endpoint. This does not show successors valuing the collective norm
+for its own sake, and the no-mechanism baseline was contaminated
+(agents misread an unpaid collective proxy as a dividend), so it is
+reported, not used. Full pre-registration, redesign, deviations, and
+results: `docs/successor-choice.md`.
+
+## What is not new, and what is measured here
+
+Punishment, reciprocity, second-order free-riding, and pool vs peer
+punishment are established results in evolutionary game theory
+(e.g. Sigmund et al., Nature 2010, on sanctioning institutions); this
+project does not claim them. What is measured here is narrower and,
+for RSI, the operative question: under selection between successor
+generations, which financing and targeting designs make a
+promise-keeping norm's enforcement trait settle above its safe
+fraction instead of fixating all-or-nothing, and whether an LLM
+successor that can edit the mechanism keeps it. The answers above
+come with pre-declared seeds, fresh-seed confirmatories, an
+adversarial audit of our own v1, and negatives at full size.
 
 ## Timeline and tools
 

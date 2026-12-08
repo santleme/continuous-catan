@@ -32,6 +32,10 @@ PUNISH_VARIANTS = {
     "endo_self_direct10", "endo_self_direct30", "endo_self_split05",
     "endo_self_split15", "endo_self_fund15",
     "endo_self_protect_trade_direct10", "endo_self_protect_trade_fund15",
+    "endo_vb_benef15", "endo_vb_benef50", "endo_vb_active15",
+    "endo_vb_active50", "endo_vb_active150", "endo_vb_benef_active50",
+    "endo_vb_fundcap50", "endo_vb_active50_decay50", "endo_vb_tempt10",
+    "endo_vb_counter50",
     "invader_breaker_frac2", "invader_adaptive_frac2",
 }
 DOSE = {"dose05": 0.05, "dose10": 0.10, "dose25": 0.25, "dose50": 0.50,
@@ -105,6 +109,9 @@ class SocialPlayer(Player):
         self.punish_acts = 0
         self.punished_times = 0
         self.broken_promises = 0
+        self.victimized_promises = 0
+        self.broken_temptation = 0.0
+        self.eligible_broken_promises = 0
         self.transfer_balance = 0.0
         self.grudge = None
 
@@ -242,7 +249,8 @@ class SocialPlayer(Player):
         if promise is None:
             return self._rob(game, actions)
         beneficiary = promise["beneficiary"]
-        if self.rng.random() < self._temptation(beneficiary):
+        temptation = self._temptation(beneficiary)
+        if self.rng.random() < temptation:
             action = self._rob(game, actions, prefer=beneficiary)
         else:
             action = self._rob(game, actions, avoid=beneficiary)
@@ -250,6 +258,13 @@ class SocialPlayer(Player):
         # broken even if they were the only victim available.
         if action.value[1] == beneficiary:
             self.broken_promises += 1
+            self.broken_temptation += min(1.0, max(0.0, temptation))
+            if any(p.punisher and p.color != self.color
+                   for p in self._population):
+                self.eligible_broken_promises += 1
+            for player in self._population:
+                if player.color == beneficiary:
+                    player.victimized_promises += 1
             self.ledger.resolve(promise, kept=False)
             self._broadcast(beneficiary, BROKEN, 0.0)
         elif promise["horizon"] > 1:

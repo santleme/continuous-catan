@@ -178,6 +178,9 @@ DIRECT = {"endo_self_direct03": 0.03, "endo_self_direct10": 0.10,
           "endo_self_protect_trade_direct10": 0.10}
 SPLIT = {"endo_self_split05": 0.5, "endo_self_split15": 1.5}
 FUND = {"endo_self_fund15", "endo_self_protect_trade_fund15"}
+VB_BENEF = {"endo_vb_benef15": 1.5, "endo_vb_benef50": 5.0}
+VB_ACTIVE = {"endo_vb_active15": 1.5, "endo_vb_active50": 5.0,
+             "endo_vb_active150": 15.0}
 
 
 def _apply_transfers(players, variant):
@@ -226,6 +229,58 @@ def _apply_transfers(players, variant):
                 p.transfer_balance += refunds * p.broken_promises / broken
             if acts:
                 p.transfer_balance += payouts * p.punish_acts / acts
+    elif variant in VB_BENEF or variant in VB_ACTIVE or variant in (
+            "endo_vb_benef_active50", "endo_vb_fundcap50",
+            "endo_vb_active50_decay50", "endo_vb_tempt10",
+            "endo_vb_counter50"):
+        # Verified-breaker charging (wave 9): fines are charged only for
+        # ledger broken-promise events; recipients named per variant.
+        broken = sum(p.broken_promises for p in players)
+        acts = sum(p.punish_acts for p in players)
+        if variant == "endo_vb_tempt10":
+            charges = [10.0 * getattr(p, "broken_temptation", 0.0)
+                       for p in players]
+        elif variant == "endo_vb_counter50":
+            charges = [5.0 * getattr(p, "eligible_broken_promises", 0)
+                       for p in players]
+        else:
+            dose = VB_BENEF.get(variant, VB_ACTIVE.get(variant, 5.0))
+            charges = [dose * p.broken_promises for p in players]
+        fines = sum(charges)
+        for p, charge in zip(players, charges):
+            p.transfer_balance = -charge
+        if variant in VB_BENEF:
+            payouts = fines
+            dose = VB_BENEF[variant]
+            for p in players:
+                p.transfer_balance += dose * getattr(
+                    p, "victimized_promises", 0)
+        elif variant == "endo_vb_benef_active50":
+            payouts = fines
+            for p in players:
+                p.transfer_balance += 2.5 * getattr(
+                    p, "victimized_promises", 0)
+                if acts:
+                    p.transfer_balance += 0.5 * fines * p.punish_acts / acts
+            if not acts:  # active half refunded to breakers
+                refunds = 0.5 * fines
+                payouts -= refunds
+                for p, charge in zip(players, charges):
+                    if fines:
+                        p.transfer_balance += refunds * charge / fines
+        else:
+            if variant == "endo_vb_fundcap50":
+                payouts = min(fines, 0.3 * acts)
+            elif variant == "endo_vb_active50_decay50":
+                payouts = 0.5 * fines if acts else 0.0
+            else:
+                payouts = fines if acts else 0.0
+            refunds = fines - payouts
+            for p, charge in zip(players, charges):
+                if acts:
+                    p.transfer_balance += payouts * p.punish_acts / acts
+                if fines:
+                    p.transfer_balance += refunds * charge / fines
     net = sum(p.transfer_balance for p in players)
     return {"fines": fines, "payouts": payouts, "refunds": refunds,
             "net": net}
@@ -242,7 +297,8 @@ def _fitness(p, variant):
         resolved = p.ledger.kept + p.ledger.broken
         keep = p.ledger.kept / resolved if resolved else 0.0
         bonus += 2.0 * keep * 25  # collective dividend, VP-equivalent/game
-    if variant == "endo_subsidy_scalar" or variant.startswith("endo_self_"):
+    if variant == "endo_subsidy_scalar" or variant.startswith(
+            ("endo_self_", "endo_vb_")):
         return (p.vp_total + 5 * p.wins + p.transfer_balance,)
     if variant in ("endo_freqsub", "endo_collective_scalar"):
         score = p.vp_total + 5 * p.wins

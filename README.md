@@ -83,14 +83,33 @@ transfer from punished target to punisher settles adoption at 0.854
 plus a breaker-funded common fund settles at 0.780 (78% >=3/4, keep
 0.782; fines 6.29/game, payouts 2.84, refunds 3.46). Split fine 0.5
 does not settle in confirmatory (0.627, CI includes zero) and fund alone
-did not promote from screening. Caveat: direct transfer charges the
-punished target, not a verified breaker for that act; the fund charges
-verified breakers but needs protect+trade. Full table:
+did not promote from screening. Caveat at wave 8: direct transfer
+charged the punished target, not a verified breaker for that act; the
+fund charged verified breakers but needed protect+trade. Wave 9 closes
+that caveat. Full table: docs/hypothesis-lab.md.
+
+## Verified-breaker charging (wave 9, 127,200 games)
+
+Pre-registered screening (seed 20261231, 62,400 games) plus fresh-seed
+confirmatory (seed 20261232, 64,800 games, 36 populations/cell):
+charging the verified breaker settles adoption alone, no external
+payer, no protect+trade. A fine of 5.0 fitness units per ledger-verified
+broken promise, split among punishers in proportion to punish acts,
+settles adoption at 0.831 (92% >=3/4, keep 0.827 vs control
+0.470/47%/0.746, mechanism net exactly 0). Dose 15.0 settles at 0.859
+(94%, keep 0.858) at 2.7x the transfer volume; screening already
+settled at dose 1.5 (0.797, 88%). Only players with verified broken
+promises are charged, in proportion to their breaks; only punishers who
+acted are paid, in proportion to acts. Negatives: paying only the
+beneficiary does not settle adoption (0.380 at fine 1.5, 0.599 at 5.0,
+screening) despite keep 0.971/0.965; half-beneficiary half-active, fund
+cap, decay, and temptation-proportional variants met the screening
+promotion rule but were not confirmatory-tested. Full table:
 docs/hypothesis-lab.md.
 
 ## Tiny, on evidence
 
-1,244 lines including tests and AGENTS.md, whose rule is: every line
+1,339 lines including tests and AGENTS.md, whose rule is: every line
 earns its keep, claims need a number, negatives report at full size,
 seeds declared before running. The C++ core exists because of a
 benchmark with identical math: 50,000 updates take 0.143 s via the
@@ -135,5 +154,6 @@ The first prototype and its initial runs were built with an AI coding
 assistant on the night before kickoff (Dec 6–7, 2026). The fresh-seed
 replication, hypothesis lab, adversarial audit, stack v2, the v2
 rerun (seed 20261220), the powered confirmatory (seed 20261221),
-endogenous adoption (wave 7), self-funded punishment (wave 8), and the successor-choice component were
+endogenous adoption (wave 7), self-funded punishment (wave 8),
+verified-breaker charging (wave 9), and the successor-choice component were
 done during the hackathon week and are the work submitted for judging.

@@ -67,6 +67,14 @@ units/game); protect+trade plus breaker-funded fund settles at 0.780
 (78%, keep 0.782, net 0). Split fine 0.5 does not settle in
 confirmatory (0.627) and fund alone did not promote.
 
+Verified-breaker charging (wave 9): fine of 5.0 per ledger-verified
+broken promise split among punishers by punish acts settles adoption
+alone at 0.831 (92% >=3/4, keep 0.827 vs control 0.470/47%/0.746,
+mechanism net exactly 0, no external payer, no protect+trade); dose
+15.0 settles at 0.859 (94%, keep 0.858); screening settled at dose 1.5
+(0.797, 88%). Paying only the beneficiary does not settle adoption
+(0.380/0.599) despite keep 0.971/0.965.
+
 Successor-choice component: LLM successors removed a self-sanctioning
 mechanism 18/18, maintained it 12/12 when expected protection exceeded
 cost, and removed it 12/12 at cost 18; evidence and history did not move
@@ -77,7 +85,7 @@ Timeline disclosure: the first prototype and its initial runs were built
 with an AI coding assistant on the night before kickoff (Dec 6–7). The
 fresh-seed replication, hypothesis lab, adversarial audit, stack v2, v2 rerun,
 powered confirmatory, endogenous adoption (wave 7), self-funded
-punishment (wave 8), and successor-choice
+punishment (wave 8), verified-breaker charging (wave 9), and successor-choice
 component done during the hackathon week are what we ask to be judged.
 
 ## Track

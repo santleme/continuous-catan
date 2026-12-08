@@ -117,15 +117,23 @@ def test_self_funded_transfers_are_zero_sum():
     from continuous_catan.experiment import _apply_transfers
 
     def players():
-        return [SimpleNamespace(punisher=i < 2, punish_acts=a,
-                                punished_times=t, broken_promises=b,
-                                transfer_balance=0.0)
-                for i, (a, t, b) in enumerate(
-                    [(10, 2, 3), (5, 1, 0), (0, 7, 4), (0, 5, 1)])]
+        return [SimpleNamespace(
+                    punisher=i < 2, punish_acts=a, punished_times=t,
+                    broken_promises=b, victimized_promises=v,
+                    broken_temptation=0.5 * b,
+                    eligible_broken_promises=max(0, b - 1),
+                    transfer_balance=0.0)
+                for i, (a, t, b, v) in enumerate(
+                    [(10, 2, 3, 1), (5, 1, 0, 2), (0, 7, 4, 3),
+                     (0, 5, 1, 2)])]
 
     for variant in ("endo_self_direct10", "endo_self_split15",
                     "endo_self_fund15",
-                    "endo_self_protect_trade_fund15"):
+                    "endo_self_protect_trade_fund15",
+                    "endo_vb_benef50", "endo_vb_active50",
+                    "endo_vb_benef_active50", "endo_vb_fundcap50",
+                    "endo_vb_active50_decay50", "endo_vb_tempt10",
+                    "endo_vb_counter50"):
         ps = players()
         mech = _apply_transfers(ps, variant)
         assert abs(mech["net"]) < 1e-9, variant
@@ -142,3 +150,19 @@ def test_self_funded_transfers_are_zero_sum():
     mech = _apply_transfers(ps, "endo_self_split15")
     assert mech["payouts"] == 0 and mech["refunds"] == mech["fines"]
     assert all(p.transfer_balance == 0 for p in ps)
+
+
+def test_verified_breaker_charges_only_breakers():
+    from types import SimpleNamespace
+    from continuous_catan.experiment import _apply_transfers
+    # Player 1 never broke a promise: under beneficiary charging it can
+    # only gain; the heaviest breaker pays the most.
+    ps = [SimpleNamespace(punisher=i < 2, punish_acts=a,
+                          punished_times=0, broken_promises=b,
+                          victimized_promises=2, broken_temptation=0.5 * b,
+                          eligible_broken_promises=b, transfer_balance=0.0)
+          for i, (a, b) in enumerate([(10, 1), (5, 0), (0, 4), (0, 3)])]
+    mech = _apply_transfers(ps, "endo_vb_benef50")
+    assert mech["fines"] == 5.0 * 8 and abs(mech["net"]) < 1e-9
+    assert ps[1].transfer_balance == 10.0  # compensated, never charged
+    assert ps[2].transfer_balance == -10.0 < ps[0].transfer_balance == 5.0

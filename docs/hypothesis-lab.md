@@ -634,3 +634,133 @@ target (least trusted), not a verified breaker for that specific act;
 the fund variant charges verified breakers but needs protect+trade to
 settle. Scalar fitness alone raised screening adoption, so part of the
 wave-8 lift vs the lexicographic control is fitness-form, not transfer.
+
+## Wave 9 verified-breaker charging — declared before running (2026-12-08)
+
+Question: wave 8's winning self-funded design charges the punished
+target (least trusted), not a verified breaker for that act, and the
+verified-breaker fund settled only with protect+trade. Can charging a
+verified breaker (a broken-promise event in the ledger) settle
+endogenous adoption at >=3/4 alone, with no external payer and no
+protect+trade?
+
+Accounting, declared in advance: scalar fitness `VP_total + 5*wins +
+transfer_balance` as in wave 8. Every wave-9 verified-breaker cell is
+zero-sum within each population-generation: fines charged only to
+players with ledger-verified broken promises; payouts go to the named
+recipients; unspent/refunded money returns to fined breakers; mechanism
+net must be 0. Payment timing is generation-end because fitness is
+selected at generation end and there is no in-game currency; immediate
+payment would be the same selection accounting, so timing is tested
+only through cap/decay variants, not as a fake separate arm.
+Counterfactual eligibility is declared mechanically: a break is
+chargeable only if at least one other current punisher exists in the
+population at the break event. Temptation-proportional fine is
+10 x the breaker's temptation probability at that event.
+
+Screening seed **20261231**, declared here before any wave-9 run, 16
+populations/cell, 12 generations x 25 games, pressure 1.0, continual
+arm, initial adoption 2/4, flip mutation 0.1, paired by population seed.
+Cells (13): controls endogenous, endo_self_direct30 (wave-8 winner),
+endo_self_protect_trade_fund15 (wave-8 verified-breaker+protect+trade);
+verified-breaker alone: endo_vb_benef15 / endo_vb_benef50 (fine
+1.5 / 5.0 per verified break paid to the promise beneficiary);
+endo_vb_active15 / endo_vb_active50 / endo_vb_active150 (fine
+1.5 / 5.0 / 15.0 split among punishers in proportion to punish acts);
+endo_vb_benef_active50 (fine 5.0, half to beneficiary, half to active
+punishers by acts); endo_vb_fundcap50 (fine 5.0 to a fund paying
+0.3/punish act up to the pool, excess refunded to breakers);
+endo_vb_active50_decay50 (fine 5.0, half refunded to breakers, half to
+active punishers by acts); endo_vb_tempt10 (fine 10 x temptation
+probability, to active punishers by acts); endo_vb_counter50 (fine 5.0
+only for counterfactually eligible breaks, to active punishers by
+acts). 13 x 16 x 300 = 62,400 games.
+
+Primary metrics: final-3 mean adoption, final adoption distribution and
+mass >=3/4, keep rate final 3, VP/game, mechanism fines/payouts/
+refunds/net per game (net 0 required), broken promises/game. Paired
+bootstrap 95% CI vs endogenous control for adoption and keep.
+
+Promotion rule, declared in advance: a verified-breaker-alone design
+promotes to a fresh-seed confirmatory run (seed **20261232**, 36
+populations/cell, endogenous + direct30 + protect+trade+fund controls
++ at most 3 promoted cells, highest screening adoption first) only if
+final-3 mean adoption >= 0.75, at least half of populations end at
+adoption >= 3/4, keep rate is no more than 5 pp below the endogenous
+control, and mechanism net is 0 within floating-point tolerance.
+Integration into README/write-up/video/submission only on confirmatory
+evidence; negatives at full size either way. If no verified-breaker
+design promotes, that negative is the wave-9 verdict and no
+confirmatory run is launched.
+
+Wave 9 screening results (62,400 games, seed 20261231, 1,932.7 s wall;
+adoption final-3, mass = final adoption >=3/4, diffs paired vs
+endogenous control, bootstrap 95% CI, 16 pops/cell; mechanism amounts
+per game, final 3 generations):
+
+| Cell | Adoption | Mass | Keep | VP | Fines | Payouts | Refunds | Net | Diff adoption (pp) | Diff keep (pp) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| endogenous control | 0.391 | 0.38 | 0.605 | 6.13 | 0 | 0 | 0 | 0 | — | — |
+| direct30 control | 0.818 | 0.94 | 0.796 | 5.94 | 7.57 | 7.57 | 0 | 0 | +42.7 [+25.0,+60.4] | +19.0 |
+| protect+trade+fund control | 0.859 | 0.94 | 0.793 | 5.98 | 7.02 | 2.49 | 4.53 | 0 | +46.9 [+29.2,+64.6] | +18.8 |
+| vb beneficiary 1.5 | 0.380 | 0.44 | 0.971 | 6.10 | 1.10 | 1.10 | 0 | 0 | -1.0 [-27.1,+25.0] | +36.5 |
+| vb beneficiary 5.0 | 0.599 | 0.56 | 0.965 | 6.03 | 3.48 | 3.48 | 0 | 0 | +20.8 [-6.2,+46.9] | +36.0 |
+| vb active 1.5 | 0.797 | 0.88 | 0.796 | 5.95 | 5.57 | 5.34 | 0.23 | 0 | +40.6 [+16.7,+62.5] | +19.1 |
+| vb active 5.0 | 0.901 | 1.00 | 0.780 | 5.91 | 12.73 | 12.73 | 0 | 0 | +51.0 [+33.3,+68.8] | +17.4 |
+| vb active 15.0 | 0.901 | 1.00 | 0.794 | 5.91 | 35.71 | 35.71 | 0 | 0 | +51.0 [+33.3,+68.8] | +18.9 |
+| vb beneficiary+active 5.0 | 0.849 | 0.88 | 0.911 | 5.89 | 6.76 | 6.73 | 0.02 | 0 | +45.8 [+22.9,+67.7] | +30.6 |
+| vb fund cap (fine 5.0) | 0.828 | 0.94 | 0.722 | 5.98 | 28.00 | 4.23 | 23.78 | 0 | +43.8 [+25.0,+63.5] | +11.6 |
+| vb active 5.0 decay50 | 0.839 | 0.88 | 0.813 | 5.94 | 15.32 | 7.56 | 7.76 | 0 | +44.8 [+21.9,+65.6] | +20.8 |
+| vb temptation x10 | 0.828 | 0.94 | 0.824 | 5.95 | 9.20 | 9.01 | 0.18 | 0 | +43.8 [+20.8,+65.6] | +21.9 |
+| vb counterfactual 5.0 | 0.901 | 1.00 | 0.780 | 5.91 | 12.73 | 12.73 | 0 | 0 | +51.0 [+33.3,+68.8] | +17.4 |
+
+Screening reading, before confirmatory: charging the verified breaker
+and paying active punishers settles adoption alone at every dose
+tested (1.5 already 0.797/88%); paying only the beneficiary does not
+settle adoption at either dose (0.380 / 0.599) despite the highest keep
+rates (0.971 / 0.965) — beneficiary compensation selects against
+breaking genes without paying the punisher trait. Half-beneficiary
+half-active settles (0.849) with keep 0.911. Fund cap, decay, and
+temptation-proportional variants also meet the promotion rule.
+Counterfactual eligibility never binds at dose 5.0 in screening
+(identical fines to active 5.0). All nets are 0.
+
+Promotion by the declared rule (at most 3, highest screening adoption
+first): the three tied at 0.901 — endo_vb_active50, endo_vb_active150,
+endo_vb_counter50. Confirmatory seed **20261232**, 36 populations/cell,
+cells endogenous, endo_self_direct30, endo_self_protect_trade_fund15,
+endo_vb_active50, endo_vb_active150, endo_vb_counter50.
+6 x 36 x 300 = 64,800 games.
+
+Wave 9 confirmatory results (64,800 games, seed 20261232, 2,023.4 s
+wall; 36 pops/cell; diffs paired vs endogenous control):
+
+| Cell | Adoption | Final distribution | Mass >=3/4 | Keep | VP | Fines | Payouts | Refunds | Net | Diff adoption (pp) | Diff keep (pp) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| endogenous control | 0.470 | 15x0, 4x.25, 1x.75, 16x1 | 0.47 | 0.746 | 6.11 | 0 | 0 | 0 | 0 | — | — |
+| direct30 control | 0.887 | 5x.75, 31x1 | 1.00 | 0.882 | 5.95 | 8.58 | 8.58 | 0 | 0 | +41.7 [+27.8,+55.6] | +13.6 [+7.0,+20.4] |
+| protect+trade+fund control | 0.891 | 1x0, 5x.75, 30x1 | 0.97 | 0.876 | 5.96 | 3.79 | 2.33 | 1.46 | 0 | +42.1 [+28.7,+55.6] | +13.0 [+3.4,+22.4] |
+| vb active 5.0 | 0.831 | 3x0, 5x.75, 28x1 | 0.92 | 0.827 | 5.95 | 9.97 | 9.96 | 0.01 | 0 | +36.1 [+19.9,+51.9] | +8.1 [-3.7,+19.4] |
+| vb active 15.0 | 0.859 | 1x0, 1x.25, 4x.75, 30x1 | 0.94 | 0.858 | 5.95 | 26.66 | 26.66 | 0 | 0 | +38.9 [+22.7,+54.2] | +11.2 [+1.0,+21.3] |
+| vb counterfactual 5.0 | 0.831 | 3x0, 5x.75, 28x1 | 0.92 | 0.827 | 5.95 | 9.88 | 9.88 | 0 | 0 | +36.1 [+19.4,+52.3] | +8.1 [-2.9,+19.3] |
+
+Verdict: charging the verified breaker settles adoption alone, with no
+external payer and no protect+trade. A fine of 5.0 fitness units per
+ledger-verified broken promise, split among punishers in proportion to
+punish acts, settles adoption at 0.831 (92% of populations >=3/4, keep
+0.827 vs control 0.470/47%/0.746, mechanism net exactly 0; fines
+9.97/game, payouts 9.96, refunds 0.01). Dose 15.0 settles slightly
+higher (0.859, 94%, keep 0.858) at 2.7x the transfer volume; screening
+already settled at dose 1.5 (0.797, 88%), so the settling dose range
+starts at or below 1.5 and 5.0 is the confirmatory dose. Counterfactual
+eligibility (charge only if another punisher exists) changes almost
+nothing (fines 9.88 vs 9.97/game, same adoption). Who pays whom is
+auditable from the ledger: only players with verified broken promises
+are charged, in proportion to their breaks; only punishers who acted
+are paid, in proportion to acts. Negatives at full size: paying only
+the beneficiary does not settle adoption at 1.5 or 5.0 in screening
+(0.380 / 0.599) despite keep 0.971 / 0.965; half-beneficiary
+half-active, fund cap, decay, and temptation-proportional variants met
+the screening promotion rule but were not confirmatory-tested under the
+declared at-most-3 rule. The wave-8 caveat is closed: the charge no
+longer falls on the least-trusted punished target.

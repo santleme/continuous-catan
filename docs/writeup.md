@@ -83,9 +83,13 @@ punished target to punisher settles adoption at 0.854 (86% >=3/4, keep
 (0.817, net +7.26 created units/game); protect+trade plus a
 breaker-funded fund settles at 0.780 (78%, keep 0.782, net 0). Split
 fine 0.5 does not settle in confirmatory (0.627) and fund alone did not
-promote. Direct transfer charges the punished target, not a verified
-breaker for that act; the fund charges verified breakers but needs
-protect+trade.
+promote. Wave 9 (127,200 games, seeds declared before running) charges
+the verified breaker instead: a fine of 5.0 per ledger-verified broken
+promise, split among punishers by punish acts, settles adoption alone
+at 0.831 (92% >=3/4, keep 0.827 vs control 0.470/47%/0.746, net 0);
+dose 15.0 settles at 0.859 (94%, keep 0.858), and screening settled at
+dose 1.5 (0.797, 88%). Paying only the beneficiary does not settle
+adoption (0.380/0.599, screening) despite keep 0.971/0.965.
 
 Self-attack, now measured: fresh LLM successors under individual-score
 selection removed a mechanism that only sanctioned its holder (18/18),
@@ -102,6 +106,6 @@ self-funded transfers generalize beyond this fitness definition.
 Timeline: prototype built with an AI coding assistant the night before
 kickoff (Dec 6–7); replication, hypothesis lab, audit, stack v2, v2
 rerun, powered confirmatory, endogenous adoption, self-funded
-punishment, and successor-choice done during the hackathon week are what
+punishment, verified-breaker charging, and successor-choice done during the hackathon week are what
 we ask to be judged. Code and raw data: github.com/santleme/continuous-catan
-(1,244 lines; C++ core ~15× the identical-math Python path per event).
+(1,339 lines; C++ core ~15× the identical-math Python path per event).

@@ -28,7 +28,10 @@ PUNISH_VARIANTS = {
     "endo_mut25", "endo_cont", "endo_collective", "endo_mixed",
     "endo_parent", "endo_freqsub", "endo_protect_trade",
     "endo_mut02_protect", "endo_subsidy_scalar",
-    "endo_collective_scalar",
+    "endo_collective_scalar", "endo_self_scalar", "endo_self_direct03",
+    "endo_self_direct10", "endo_self_direct30", "endo_self_split05",
+    "endo_self_split15", "endo_self_fund15",
+    "endo_self_protect_trade_direct10", "endo_self_protect_trade_fund15",
     "invader_breaker_frac2", "invader_adaptive_frac2",
 }
 DOSE = {"dose05": 0.05, "dose10": 0.10, "dose25": 0.25, "dose50": 0.50,
@@ -100,6 +103,9 @@ class SocialPlayer(Player):
         self.vp_total = 0
         self.wins = 0
         self.punish_acts = 0
+        self.punished_times = 0
+        self.broken_promises = 0
+        self.transfer_balance = 0.0
         self.grudge = None
 
     def trust(self, opponent) -> float:
@@ -180,7 +186,9 @@ class SocialPlayer(Player):
         gain = sum(trade[i] for i in range(5) if deck[i] == 0)
         cost = sum(trade[5 + i] for i in range(5) if deck[i] <= 1)
         promise_value = self.genes.trust_weight * (self.trust(offerer) - 0.5)
-        if self.variant in ("endo_trade", "endo_protect_trade") and next(
+        if self.variant in ("endo_trade", "endo_protect_trade",
+                            "endo_self_protect_trade_direct10",
+                            "endo_self_protect_trade_fund15") and next(
                 (p.punisher for p in self._population if p.color == offerer), False):
             promise_value += 0.25  # punisher reputation attracts trade
         if gain - cost + promise_value + self.rng.uniform(-0.15, 0.15) > -0.25:
@@ -193,7 +201,9 @@ class SocialPlayer(Player):
         if not confirms:
             return actions[0]
         best = max(confirms, key=lambda a: self.trust(a.value[10]) + (
-            0.5 if self.variant in ("endo_trade", "endo_protect_trade") and next(
+            0.5 if self.variant in ("endo_trade", "endo_protect_trade",
+                                    "endo_self_protect_trade_direct10",
+                                    "endo_self_protect_trade_fund15") and next(
                 (p.punisher for p in self._population
                  if p.color == a.value[10]), False) else 0.0))
         self.ledger.trades += 1
@@ -239,6 +249,7 @@ class SocialPlayer(Player):
         # Classify by what actually happened: robbing the beneficiary is
         # broken even if they were the only victim available.
         if action.value[1] == beneficiary:
+            self.broken_promises += 1
             self.ledger.resolve(promise, kept=False)
             self._broadcast(beneficiary, BROKEN, 0.0)
         elif promise["horizon"] > 1:
@@ -297,10 +308,15 @@ class SocialPlayer(Player):
             target = self._punish_target(candidates)
             candidates = [a for a in candidates if a.value[1] == target]
             self.punish_acts += 1
+            for player in self._population:
+                if player.color == target:
+                    player.punished_times += 1
             if self.variant == "forgive" and target in self.memories:
                 self.memories[target].reset()  # partial trust reset
         else:
-            if self.variant in ("endo_protect", "endo_protect_trade", "endo_mut02_protect"):
+            if self.variant in ("endo_protect", "endo_protect_trade", "endo_mut02_protect",
+                                "endo_self_protect_trade_direct10",
+                                "endo_self_protect_trade_fund15"):
                 spared = [a for a in candidates if not next(
                     (p.punisher for p in self._population
                      if p.color == a.value[1]), False)]

@@ -70,6 +70,7 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
                 p.vp_total += get_actual_victory_points(game.state, p.color)
                 p.wins += int(winner == p.color)
         resolved = ledger.kept + ledger.broken
+        mechanism = _apply_transfers(players, variant)
         rows.append({
             "arm": arm,
             "replicate": replicate,
@@ -99,6 +100,10 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             "punish_acts_per_game": sum(p.punish_acts for p in players) / games_per_gen,
             "mean_vp_punisher": _mean([p.vp_total / games_per_gen for p in players if p.punisher]),
             "mean_vp_nonpunisher": _mean([p.vp_total / games_per_gen for p in players if not p.punisher]),
+            "mechanism_fines_per_game": mechanism["fines"] / games_per_gen,
+            "mechanism_payouts_per_game": mechanism["payouts"] / games_per_gen,
+            "mechanism_refunds_per_game": mechanism["refunds"] / games_per_gen,
+            "mechanism_net_per_game": mechanism["net"] / games_per_gen,
         })
         # Self-improvement under selection pressure: with probability
         # `pressure` the best performer's genes seed the successors;
@@ -168,6 +173,64 @@ def _inherits(arm, variant):
                    "continual_punish25") or variant not in ("base",)
 
 
+DIRECT = {"endo_self_direct03": 0.03, "endo_self_direct10": 0.10,
+          "endo_self_direct30": 0.30,
+          "endo_self_protect_trade_direct10": 0.10}
+SPLIT = {"endo_self_split05": 0.5, "endo_self_split15": 1.5}
+FUND = {"endo_self_fund15", "endo_self_protect_trade_fund15"}
+
+
+def _apply_transfers(players, variant):
+    """Set per-player transfer balances for one generation.
+
+    Self-funded variants are zero-sum by construction: every unit paid to
+    a punisher is charged to a punished target or fined breaker, and
+    unspent fund money is refunded. Only the external subsidy control
+    creates fitness value (net > 0)."""
+    for p in players:
+        p.transfer_balance = 0.0
+    fines = payouts = refunds = 0.0
+    if variant == "endo_subsidy_scalar":
+        for p in players:
+            p.transfer_balance = 0.3 * p.punish_acts
+        payouts = sum(p.transfer_balance for p in players)
+    elif variant in DIRECT:
+        dose = DIRECT[variant]
+        for p in players:
+            p.transfer_balance = dose * (p.punish_acts - p.punished_times)
+        fines = payouts = dose * sum(p.punish_acts for p in players)
+    elif variant in SPLIT:
+        fine = SPLIT[variant]
+        fines = fine * sum(p.broken_promises for p in players)
+        punishers = [p for p in players if p.punisher]
+        for p in players:
+            p.transfer_balance = -fine * p.broken_promises
+        if punishers:
+            payouts = fines
+            for p in punishers:
+                p.transfer_balance += fines / len(punishers)
+        else:
+            refunds = fines
+            for p in players:
+                p.transfer_balance = 0.0
+    elif variant in FUND:
+        fine = 1.5
+        broken = sum(p.broken_promises for p in players)
+        acts = sum(p.punish_acts for p in players)
+        fines = fine * broken
+        payouts = min(fines, 0.3 * acts)
+        refunds = fines - payouts
+        for p in players:
+            p.transfer_balance = -fine * p.broken_promises
+            if broken:
+                p.transfer_balance += refunds * p.broken_promises / broken
+            if acts:
+                p.transfer_balance += payouts * p.punish_acts / acts
+    net = sum(p.transfer_balance for p in players)
+    return {"fines": fines, "payouts": payouts, "refunds": refunds,
+            "net": net}
+
+
 def _fitness(p, variant):
     if variant in ("fitness_vp",):
         return (p.vp_total,)
@@ -179,12 +242,11 @@ def _fitness(p, variant):
         resolved = p.ledger.kept + p.ledger.broken
         keep = p.ledger.kept / resolved if resolved else 0.0
         bonus += 2.0 * keep * 25  # collective dividend, VP-equivalent/game
-    if variant in ("endo_freqsub", "endo_subsidy_scalar",
-                   "endo_collective_scalar"):
+    if variant == "endo_subsidy_scalar" or variant.startswith("endo_self_"):
+        return (p.vp_total + 5 * p.wins + p.transfer_balance,)
+    if variant in ("endo_freqsub", "endo_collective_scalar"):
         score = p.vp_total + 5 * p.wins
-        if variant == "endo_subsidy_scalar":
-            score += 0.3 * p.punish_acts
-        elif variant == "endo_freqsub":
+        if variant == "endo_freqsub":
             frac = sum(q.punisher for q in p._population) / len(p._population)
             score += 0.3 * (1 - frac) * p.punish_acts
         elif p.punisher:
@@ -290,6 +352,10 @@ def _summarize(rows, arm, pressure=1.0):
         "keep_rate_all_trades": _mean([r["keep_rate_all_trades"] for r in final]),
         "adoption_final3": _mean([r.get("adoption_fraction") for r in final]),
         "punish_acts_per_game": _mean([r.get("punish_acts_per_game") for r in final]),
+        "mechanism_fines_per_game": _mean([r.get("mechanism_fines_per_game") for r in final]),
+        "mechanism_payouts_per_game": _mean([r.get("mechanism_payouts_per_game") for r in final]),
+        "mechanism_refunds_per_game": _mean([r.get("mechanism_refunds_per_game") for r in final]),
+        "mechanism_net_per_game": _mean([r.get("mechanism_net_per_game") for r in final]),
     }
 
 

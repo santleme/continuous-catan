@@ -110,3 +110,35 @@ def test_endogenous_variant_flags():
             for i in range(4)] == [True, True, True, False]
     assert _is_punisher("endo_cont", 0, [0.5, 0.0, 0.2, 0.0])
     assert not _is_punisher("endo_cont", 1, [0.5, 0.0, 0.2, 0.0])
+
+
+def test_self_funded_transfers_are_zero_sum():
+    from types import SimpleNamespace
+    from continuous_catan.experiment import _apply_transfers
+
+    def players():
+        return [SimpleNamespace(punisher=i < 2, punish_acts=a,
+                                punished_times=t, broken_promises=b,
+                                transfer_balance=0.0)
+                for i, (a, t, b) in enumerate(
+                    [(10, 2, 3), (5, 1, 0), (0, 7, 4), (0, 5, 1)])]
+
+    for variant in ("endo_self_direct10", "endo_self_split15",
+                    "endo_self_fund15",
+                    "endo_self_protect_trade_fund15"):
+        ps = players()
+        mech = _apply_transfers(ps, variant)
+        assert abs(mech["net"]) < 1e-9, variant
+        assert abs(sum(p.transfer_balance for p in ps)) < 1e-9, variant
+        assert mech["fines"] >= mech["payouts"] >= 0, variant
+
+    ps = players()
+    mech = _apply_transfers(ps, "endo_subsidy_scalar")
+    assert mech["net"] > 0 and mech["fines"] == 0  # external payer
+
+    ps = players()
+    for p in ps:
+        p.punisher = False
+    mech = _apply_transfers(ps, "endo_self_split15")
+    assert mech["payouts"] == 0 and mech["refunds"] == mech["fines"]
+    assert all(p.transfer_balance == 0 for p in ps)

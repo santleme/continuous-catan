@@ -519,3 +519,118 @@ and tie-break bonuses do not settle adoption. Design reading: make
 punishment privately profitable or protected; do not rely on initial
 fraction, mutation rate, or collective dividends that never enter
 selection. Cost: subsidy VP 5.98 vs control 6.17; protect+trade 6.02.
+
+## Wave 8 self-funded punishment — declared before running (2026-12-08)
+
+Question: wave 7's winning adoption design was an external scalar subsidy
+(0.3 VP-equivalent fitness per punish act, created from nowhere). Who pays
+it, and why would a successor not remove the subsidizer? Can punishment
+pay the punisher with no external payer, funded only by transfers inside
+the population, and still settle endogenous adoption at >=3/4?
+
+Accounting, declared in advance: all wave-8 self-funded cells and the
+external positive control use scalar fitness `VP_total + 5*wins +
+transfer_balance` per generation. Self-funded transfer balances sum to
+exactly zero within each population-generation (fines in = payouts out,
+unspent fund money refunded to fined breakers); no fitness value is
+created. The external control creates +0.3 per punish act from nowhere,
+so its mechanism net balance is positive by construction. VP reported is
+game VP only, never including transfers.
+
+Screening seed **20261229**, declared here before any wave-8 run, 16
+populations/cell, 12 generations x 25 games, pressure 1.0, continual arm,
+initial adoption 2/4, flip mutation 0.1, paired by population seed.
+Cells (11): endogenous (original lexicographic control);
+endo_self_scalar (scalar fitness, no transfer, isolates the fitness-form
+change); endo_subsidy_scalar (external positive control, +0.3/punish act
+created externally); endo_self_direct03 / endo_self_direct10 /
+endo_self_direct30 (each punish act transfers 0.03 / 0.10 / 0.30
+fitness units from the punished target to the punisher);
+endo_self_split05 / endo_self_split15 (fine of 0.5 / 1.5 per broken
+promise charged to the breaker, split equally among current punishers,
+refunded if there are none); endo_self_fund15 (fine 1.5 per broken
+promise into a common fund, fund pays 0.3 per punish act up to the pool,
+unspent pool refunded to breakers in proportion to fines);
+endo_self_protect_trade_direct10 (protect+trade plus direct 0.10);
+endo_self_protect_trade_fund15 (protect+trade plus fund15).
+11 cells x 16 x 300 = 52,800 games.
+
+Primary metrics: final-3 mean adoption, final adoption distribution and
+mass >=3/4, bimodality (mass at 0 and 1), keep rate final 3, VP/game,
+punish acts/game, and mechanism balance per game (fines, payouts,
+refunds, net; net must be 0 for self-funded cells and positive only for
+the external control). Paired bootstrap 95% CI vs endogenous control and
+vs scalar no-transfer control for adoption and keep.
+
+Promotion rule, declared in advance: a self-funded design promotes to a
+fresh-seed confirmatory run (seed **20261230**, 36 populations/cell,
+endogenous control + external subsidy control + at most 3 promoted
+self-funded cells) only if final-3 mean adoption >= 0.75, at least half
+of populations end at adoption >= 3/4, keep rate is no more than 5 pp
+below the endogenous control, and mechanism net balance is 0 within
+floating-point tolerance. Integration into README/write-up/video/
+submission only on confirmatory evidence; negatives at full size either
+way. If no self-funded design promotes, that negative result is the
+wave-8 verdict and no confirmatory run is launched.
+
+Wave 8 screening results (52,800 games, seed 20261229, 1,838.2 s wall;
+adoption final-3, mass = final adoption >=3/4, diffs paired vs
+endogenous control, bootstrap 95% CI, 16 pops/cell; mechanism amounts
+per game, final 3 generations):
+
+| Cell | Adoption | Mass | Keep | VP | Fines | Payouts | Refunds | Net | Diff adoption (pp) | Diff keep (pp) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| endogenous control | 0.464 | 0.50 | 0.857 | 6.10 | 0 | 0 | 0 | 0 | — | — |
+| scalar, no transfer | 0.651 | 0.56 | 0.844 | 6.04 | 0 | 0 | 0 | 0 | +18.7 [-6.3,+42.7] | -1.3 |
+| external subsidy control | 0.880 | 0.94 | 0.912 | 5.98 | 0 | 8.46 | 0 | +8.46 | +41.7 [+22.9,+60.4] | +5.6 |
+| direct 0.03 | 0.547 | 0.56 | 0.837 | 6.12 | 0.55 | 0.55 | 0 | 0 | +8.3 [-17.7,+32.3] | -2.0 |
+| direct 0.10 | 0.734 | 0.69 | 0.873 | 5.99 | 2.41 | 2.41 | 0 | 0 | +27.1 [+10.4,+45.8] | +1.6 |
+| direct 0.30 | 0.911 | 0.94 | 0.953 | 5.98 | 9.13 | 9.13 | 0 | 0 | +44.8 [+26.0,+63.5] | +9.6 |
+| split fine 0.5 | 0.849 | 0.88 | 0.836 | 5.98 | 1.42 | 1.28 | 0.14 | 0 | +38.5 [+19.8,+57.3] | -2.1 |
+| split fine 1.5 | 0.786 | 0.69 | 0.946 | 5.98 | 1.82 | 1.61 | 0.20 | 0 | +32.3 [+5.2,+56.3] | +8.9 |
+| fund fine 1.5 | 0.651 | 0.62 | 0.933 | 6.07 | 2.32 | 1.51 | 0.81 | 0 | +18.8 [-14.6,+50.0] | +7.7 |
+| protect+trade+direct 0.10 | 0.880 | 0.88 | 0.890 | 5.97 | 2.82 | 2.82 | 0 | 0 | +41.7 [+22.9,+61.5] | +3.3 |
+| protect+trade+fund 1.5 | 0.901 | 0.88 | 0.909 | 5.99 | 3.20 | 2.03 | 1.17 | 0 | +43.8 [+25.0,+63.5] | +5.2 |
+
+Screening reading, before confirmatory: scalar fitness alone already
+raised adoption vs lexicographic control (+18.7 pp, CI includes zero),
+so self-funded effects must also be read against the scalar control.
+Direct dose-response is monotone in screening (0.547 / 0.734 / 0.911 at
+0.03 / 0.10 / 0.30); split fines settle at both doses; fund alone does
+not meet the promotion rule; protect+trade settles with either direct or
+fund financing. All self-funded nets are 0; only the external control
+creates +8.46 fitness units/game.
+
+Promotion by the declared rule, at most 3 self-funded cells, chosen as
+the strongest representative of each distinct financing family before
+any confirmatory run: endo_self_direct30, endo_self_split05,
+endo_self_protect_trade_fund15. Confirmatory seed **20261230**,
+36 populations/cell, cells endogenous, endo_subsidy_scalar,
+endo_self_direct30, endo_self_split05,
+endo_self_protect_trade_fund15. 5 x 36 x 300 = 54,000 games.
+
+Wave 8 confirmatory results (54,000 games, seed 20261230, 1,760.9 s
+summed cell wall time; 36 pops/cell; diffs paired vs endogenous control):
+
+| Cell | Adoption | Final distribution | Mass >=3/4 | Keep | VP | Fines | Payouts | Refunds | Net | Diff adoption (pp) | Diff keep (pp) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| endogenous control | 0.521 | 7x0, 8x.25, 3x.5, 5x.75, 13x1 | 0.50 | 0.731 | 6.09 | 0 | 0 | 0 | 0 | — | — |
+| external subsidy control | 0.817 | 3x0, 3x.5, 13x.75, 17x1 | 0.83 | 0.715 | 5.96 | 0 | 7.26 | 0 | +7.26 | +29.6 [+12.5,+45.4] | -1.6 [-11.0,+7.7] |
+| direct transfer 0.30 | 0.854 | 1x0, 1x.25, 3x.5, 12x.75, 19x1 | 0.86 | 0.888 | 5.98 | 8.25 | 8.25 | 0 | 0 | +33.3 [+19.4,+47.2] | +15.7 [+8.8,+23.3] |
+| split fine 0.5 | 0.627 | 6x0, 4x.25, 3x.5, 9x.75, 14x1 | 0.64 | 0.822 | 6.04 | 1.74 | 1.53 | 0.22 | 0 | +10.6 [-5.1,+25.9] | +9.1 [+0.9,+18.1] |
+| protect+trade+fund 1.5 | 0.780 | 2x0, 3x.25, 3x.5, 10x.75, 18x1 | 0.78 | 0.782 | 5.97 | 6.29 | 2.84 | 3.46 | 0 | +25.9 [+12.0,+39.8] | +5.1 [-4.1,+14.3] |
+
+Verdict: self-funded punishment closes the external-payer hole in two
+designs. A direct 0.30 fitness transfer from punished target to punisher
+settles adoption at 0.854 (86% >=3/4, keep 0.888) with mechanism net
+exactly 0, matching/beating the external subsidy control (0.817, 83%,
+keep 0.715, net +7.26 created units/game). Protect+trade plus a
+breaker-funded common fund also settles (0.780, 78% >=3/4, keep 0.782,
+net 0; fines 6.29/game, payouts 2.84, refunds 3.46). Split fine 0.5
+does not settle in confirmatory (0.627, adoption diff CI includes zero)
+despite settling in screening, and fund alone did not promote from
+screening. Caveat at full size: direct transfer charges the punished
+target (least trusted), not a verified breaker for that specific act;
+the fund variant charges verified breakers but needs protect+trade to
+settle. Scalar fitness alone raised screening adoption, so part of the
+wave-8 lift vs the lexicographic control is fitness-form, not transfer.

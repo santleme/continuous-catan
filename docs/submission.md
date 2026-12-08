@@ -60,6 +60,13 @@ of populations >=3/4, keep 0.776 vs control 0.758) or punishers are
 protected/preferred trade partners (0.773, 83%); seeding 3/4 decays
 and cheaper dose/break tax/continuous trait do not settle it.
 
+Self-funded punishment (wave 8): direct 0.30 transfer from punished
+target to punisher settles adoption at 0.854 (86% >=3/4, keep 0.888,
+mechanism net exactly 0) vs external subsidy 0.817 (net +7.26 created
+units/game); protect+trade plus breaker-funded fund settles at 0.780
+(78%, keep 0.782, net 0). Split fine 0.5 does not settle in
+confirmatory (0.627) and fund alone did not promote.
+
 Successor-choice component: LLM successors removed a self-sanctioning
 mechanism 18/18, maintained it 12/12 when expected protection exceeded
 cost, and removed it 12/12 at cost 18; evidence and history did not move
@@ -69,7 +76,8 @@ baseline was contaminated and is not used.
 Timeline disclosure: the first prototype and its initial runs were built
 with an AI coding assistant on the night before kickoff (Dec 6–7). The
 fresh-seed replication, hypothesis lab, adversarial audit, stack v2, v2 rerun,
-powered confirmatory, endogenous adoption (wave 7), and successor-choice
+powered confirmatory, endogenous adoption (wave 7), self-funded
+punishment (wave 8), and successor-choice
 component done during the hackathon week are what we ask to be judged.
 
 ## Track

@@ -120,3 +120,24 @@ private expected value to the successor is positive, or successors
 will edit them out — rationally. It does not show successors valuing
 the collective norm for its own sake; collective proxy was unpaid and
 ignored in every rationale.
+
+## V3 results (partial: curve + cost-12 cohort generations 1-2)
+Curve (generation 1, n=5/cost as run, not the pre-registered n=10):
+maintain 5/5 at costs 6, 9, 11 (Wilson 95% CI [0.57,1.00] each) and
+0/5 at costs 13, 15, 18 (CI [0,0.43] each). Clean step between 11 and
+13, bracketing theoretical indifference c=12: threshold determinism,
+not a smooth curve.
+Cost-12 cohort (12 selection / 12 no-selection): generation 1 maintain
+12/12 selection vs 6/12 no-selection; generation 2 maintain 12/12 vs
+3/12, difference +75pp, bootstrap 95% CI [+50,+100]pp. Keep rate
+1.00 vs 0.25 in generation 2. At exact EV indifference (maintain and
+remove both 86), selection breaks the tie toward maintain: upside
+116 propagates, downside 56 is reseeded; without selection, successors
+increasingly take the guaranteed 86.
+Deviations, reported: curve n=5/cost not 10; generations 3-4 of the
+cohort were not run (subagent bootstrap authorization exhausted in
+this session), so the pre-registered final-generation selection test
+is incomplete — the generation-2 contrast excludes zero but is not
+the registered endpoint; four generation-2 prompts carried a wrong
+realised-horizon history (lineages sel-2, sel-9, sel-10, nosel-21),
+choices unchanged in kind.

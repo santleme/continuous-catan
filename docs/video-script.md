@@ -35,8 +35,8 @@ about a third of a victory point per game, measured, not assumed."
 
 **2:30–3:00 — Close.** "If a property must survive recursive
 self-improvement, don't ask the successor to remember it. Give reputation
-teeth and make punishing pay the punisher: adoption then settles above
-three quarters. Or make it pay the successor: LLM successors removed a self-sanctioning mechanism every time, and kept it only when protection beat cost. Audit your
-own numbers before someone else does. One thousand one hundred thirty lines.
+teeth and make the punished pay the punisher: adoption then settles above
+three quarters, with no external subsidizer. Or make it pay the successor: LLM successors removed a self-sanctioning mechanism every time, and kept it only when protection beat cost. Audit your
+own numbers before someone else does. One thousand two hundred forty-four lines.
 Every line earned its keep, or it was deleted."
 *Visual: AGENTS.md rule on screen; repo name.*

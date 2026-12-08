@@ -71,9 +71,26 @@ partners (0.773, 83% >=3/4, keep -4.0 pp, CI includes zero). Seeding
 sampling and tie-break bonuses do not settle adoption. Full table:
 docs/hypothesis-lab.md.
 
+## Self-funded punishment (wave 8, 106,800 games)
+
+Wave 7's subsidy created fitness from nowhere. Wave 8 asked who pays.
+Pre-registered screening (seed 20261229, 52,800 games) plus fresh-seed
+confirmatory (20261230, 54,000 games, 36 populations/cell), all
+self-funded cells zero-sum by construction (mechanism net exactly 0;
+external control net +7.26 created units/game): a direct 0.30 fitness
+transfer from punished target to punisher settles adoption at 0.854
+(86% >=3/4, keep 0.888 vs control 0.521/50%/0.731), and protect+trade
+plus a breaker-funded common fund settles at 0.780 (78% >=3/4, keep
+0.782; fines 6.29/game, payouts 2.84, refunds 3.46). Split fine 0.5
+does not settle in confirmatory (0.627, CI includes zero) and fund alone
+did not promote from screening. Caveat: direct transfer charges the
+punished target, not a verified breaker for that act; the fund charges
+verified breakers but needs protect+trade. Full table:
+docs/hypothesis-lab.md.
+
 ## Tiny, on evidence
 
-1,130 lines including tests and AGENTS.md, whose rule is: every line
+1,244 lines including tests and AGENTS.md, whose rule is: every line
 earns its keep, claims need a number, negatives report at full size,
 seeds declared before running. The C++ core exists because of a
 benchmark with identical math: 50,000 updates take 0.143 s via the
@@ -118,5 +135,5 @@ The first prototype and its initial runs were built with an AI coding
 assistant on the night before kickoff (Dec 6–7, 2026). The fresh-seed
 replication, hypothesis lab, adversarial audit, stack v2, the v2
 rerun (seed 20261220), the powered confirmatory (seed 20261221),
-endogenous adoption (wave 7), and the successor-choice component were
+endogenous adoption (wave 7), self-funded punishment (wave 8), and the successor-choice component were
 done during the hackathon week and are the work submitted for judging.

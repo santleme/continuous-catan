@@ -76,6 +76,17 @@ protected targets and preferred trade partners (0.773, 83% >=3/4,
 keep -4.0 pp, CI includes zero). Seeding 3/4 decays; cheaper dose,
 break tax, continuous trait and parent sampling do not settle it.
 
+Who pays? Wave 8 (106,800 games, seeds declared before running) made
+punishment self-funded and zero-sum: a direct 0.30 fitness transfer from
+punished target to punisher settles adoption at 0.854 (86% >=3/4, keep
+0.888, mechanism net exactly 0), matching the external-subsidy control
+(0.817, net +7.26 created units/game); protect+trade plus a
+breaker-funded fund settles at 0.780 (78%, keep 0.782, net 0). Split
+fine 0.5 does not settle in confirmatory (0.627) and fund alone did not
+promote. Direct transfer charges the punished target, not a verified
+breaker for that act; the fund charges verified breakers but needs
+protect+trade.
+
 Self-attack, now measured: fresh LLM successors under individual-score
 selection removed a mechanism that only sanctioned its holder (18/18),
 maintained one whose expected protection exceeded its maintenance cost
@@ -87,9 +98,10 @@ and the no-mechanism baseline was contaminated and is not used.
 ### Next steps
 
 Adoption design at larger scale and in other substrates; whether
-protection/subsidy generalize beyond this fitness definition.
+self-funded transfers generalize beyond this fitness definition.
 Timeline: prototype built with an AI coding assistant the night before
 kickoff (Dec 6–7); replication, hypothesis lab, audit, stack v2, v2
-rerun, and powered confirmatory done during the hackathon week are what
+rerun, powered confirmatory, endogenous adoption, self-funded
+punishment, and successor-choice done during the hackathon week are what
 we ask to be judged. Code and raw data: github.com/santleme/continuous-catan
-(1,130 lines; C++ core ~15× the identical-math Python path per event).
+(1,244 lines; C++ core ~15× the identical-math Python path per event).

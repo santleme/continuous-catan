@@ -397,3 +397,125 @@ At powered n, teeth, coalition 3/4 (and the 3/4-vs-2/4 threshold),
 teeth without inheritance, and the minimal mechanism all exclude zero.
 Coalition 2/4 remains inconclusive at full size. Cost of teeth cells:
 ~0.3 VP/game and fewer trades (34.5-37.3 vs 37.9/game).
+
+## Wave 7 endogenous adoption — declared before running (2026-12-08)
+
+Question: the mechanism needs a 3/4 punisher coalition, but endogenous
+adoption of the punish trait (initial 2/4, binary trait copied from the
+best performer with 0.1 flip mutation) fixates bimodally near 0 or 1
+instead of settling at the safe fraction. Which design intervention, one
+variable at a time vs the endogenous control, makes adoption settle at
+>=3/4 without killing keep rate?
+
+Screening seed **20261225**, declared here before any wave-7 run, 16
+populations/cell, 12 generations x 25 games, pressure 1.0, continual arm,
+paired by population seed. Cells (12): endogenous (control: initial 2/4,
+flip 0.1); endo_dose25 (punish dose 0.25, lower opportunity cost);
+endo_subsidy (+0.1 VP-equivalent fitness per punish act);
+endo_protect (non-punishing robber moves avoid punishers when an
+alternative victim exists); endo_trade (punishers preferred as trade
+partners / their offers get an acceptance bonus); endo_breaktax
+(temptation to break falls by 0.15 x punisher fraction);
+endo_init1 (initial 1/4); endo_init3 (initial 3/4);
+endo_mut02 (flip 0.02); endo_mut25 (flip 0.25);
+endo_cont (continuous adoption: inherited punish probability/dose gene,
+initial 0.5, Gaussian mutation sd 0.15, clamped [0,1]);
+endo_collective (punishers receive a fitness dividend of
+2.0 x population keep rate, partial collective score).
+12 cells x 16 x 300 = 57,600 games.
+
+Primary metrics: final-generation adoption fraction distribution across
+populations (mass at 0/.25/.5/.75/1, mass >=3/4), final-3-generation
+mean adoption and trajectory by generation, keep rate final 3
+generations, VP/game and punish acts/game. Paired bootstrap 95% CI vs
+endogenous control for adoption and keep.
+
+Promotion rule, declared in advance: an intervention promotes to a
+fresh-seed confirmatory run (seed **20261226**, 36 populations/cell,
+control plus at most 3 promoted cells) only if final-3 mean adoption
+>= 0.75, at least half of populations end at adoption >= 3/4, and keep
+rate is no more than 5 pp below the endogenous control. Integration
+into README/write-up/video/submission only on confirmatory evidence;
+negatives reported at full size either way.
+
+Wave 7 screening note (before wave 7b): no intervention met the declared
+promotion rule (final-3 adoption >= 0.75); full table below after wave 7b.
+The binary trait copied from a single best performer is structurally
+bimodal, and fitness bonuses only broke win ties. Wave 7b therefore tests
+inheritance architecture and frequency-dependent payoff, declared here
+before running: screening seed **20261227**, 16 populations/cell, 12
+generations x 25 games, paired. Cells (8): endogenous (control);
+endo_mixed (successor trait: 50% best performer's trait, 50% own
+predecessor's trait, flip 0.05); endo_parent (each successor inherits
+trait from a parent sampled proportional to VP+1, flip 0.05);
+endo_freqsub (fitness bonus 0.3 VP-equivalent per punish act scaled by
+(1 - adoption fraction), negative frequency dependence);
+endo_protect_trade (robber protection + trade preference combined);
+endo_mut02_protect (flip 0.02 + robber protection);
+endo_subsidy_scalar (scalar fitness VP + 5*wins + 0.3/punish act);
+endo_collective_scalar (scalar fitness VP + 5*wins + collective dividend
+2.0 x keep rate per game for punishers). Same promotion rule as wave 7
+to confirmatory seed **20261228**, 36 populations/cell, control plus at
+most 3 promoted cells. 8 x 16 x 300 = 38,400 screening games.
+
+Wave 7b promotion by the declared rule: endo_protect_trade (adopt3
+0.786), endo_mut02_protect (0.818), endo_subsidy_scalar (0.891) promote;
+endo_collective_scalar (0.745) does not. Confirmatory seed **20261228**,
+36 populations/cell, cells endogenous, endo_protect_trade,
+endo_mut02_protect, endo_subsidy_scalar. 4 x 36 x 300 = 43,200 games.
+
+## Wave 7 results (screening 57,600 games, seed 20261225, 1,953.5 s; wave 7b 38,400 games, seed 20261227, 1,294.1 s; confirmatory 43,200 games, seed 20261228, 1,439.2 s)
+
+Adoption = final-3-generation mean punish fraction/dose; mass = share of
+populations ending at adoption >=3/4; diffs paired vs endogenous control
+in the same seed, bootstrap 95% CI, 16 pops/cell screening.
+
+| Intervention | Adoption | Mass >=3/4 | Keep | Diff adoption (pp) | Diff keep (pp) | Verdict |
+|---|---|---|---|---|---|---|
+| endogenous control | 0.448 | 0.50 | 0.690 | — | — | bimodal: final 7x0, 1x.25, 5x.75, 3x1 |
+| dose25 (lower cost) | 0.510 | 0.50 | 0.611 | +6.3 [-21.9,+34.4] | -8.0 | no settle |
+| subsidy (tie-break) | 0.375 | 0.31 | 0.734 | -7.3 | +4.3 | dead: bonus only broke win ties |
+| protect (robber) | 0.562 | 0.62 | 0.730 | +11.5 [-15.6,+38.5] | +4.0 | direction, no settle |
+| trade preference | 0.531 | 0.50 | 0.670 | +8.3 | -2.0 | no settle |
+| break tax | 0.500 | 0.50 | 0.727 | +5.2 | +3.7 | no settle |
+| initial 1/4 | 0.385 | 0.38 | 0.660 | -6.2 | -3.1 | no climb |
+| initial 3/4 | 0.302 | 0.19 | 0.662 | -14.6 | -2.9 | seeding safe fraction decays |
+| mutation flip 0.02 | 0.672 | 0.69 | 0.683 | +22.4 [0.0,+46.9] | -0.8 | closest single knob, still bimodal |
+| mutation flip 0.25 | 0.578 | 0.44 | 0.708 | +13.0 | +1.8 | interior mass, no settle |
+| continuous dose gene | 0.432 | 0.25 | 0.730 | -1.6 | +3.9 | smooth trait, no settle |
+| collective dividend (tie-break) | 0.479 | 0.44 | 0.606 | +3.1 | -8.4 | dead as implemented |
+
+Wave 7b (inheritance architecture + payoff that actually enters fitness):
+
+| Intervention | Adoption | Mass >=3/4 | Keep | Diff adoption (pp) | Diff keep (pp) | Verdict |
+|---|---|---|---|---|---|---|
+| endogenous control | 0.432 | 0.38 | 0.748 | — | — | bimodal |
+| mixed inheritance | 0.547 | 0.50 | 0.685 | +11.5 [-16.7,+39.6] | -6.3 | interior, keep cost |
+| parent sampling | 0.391 | 0.31 | 0.767 | -4.2 | +1.8 | dead |
+| frequency-dep. subsidy | 0.661 | 0.75 | 0.727 | +22.9 [0.0,+46.9] | -2.1 | near, below rule |
+| protect + trade | 0.786 | 0.88 | 0.714 | +35.4 [+16.7,+55.2] | -3.4 | PROMOTED |
+| mutation 0.02 + protect | 0.818 | 0.81 | 0.780 | +38.5 [+11.5,+64.1] | +3.1 | PROMOTED |
+| subsidy, scalar fitness | 0.891 | 1.00 | 0.760 | +45.8 [+27.1,+64.6] | +1.2 | PROMOTED |
+| collective, scalar fitness | 0.745 | 0.81 | 0.742 | +31.2 [+6.2,+55.2] | -0.6 | below declared 0.75 rule |
+
+Confirmatory, fresh seed 20261228, 36 pops/cell:
+
+| Cell | Adoption | Final distribution | Mass >=3/4 | Keep | VP | Diff adoption (pp) | Diff keep (pp) |
+|---|---|---|---|---|---|---|---|
+| endogenous control | 0.444 | 13x0, 7x.25, 7x.75, 9x1 | 0.44 | 0.758 | 6.17 | — | — |
+| protect + trade | 0.773 | 2x0, 4x.25, 10x.75, 20x1 | 0.83 | 0.718 | 6.02 | +32.9 [+14.8,+50.0] | -4.0 [-13.4,+5.4] |
+| mutation 0.02 + protect | 0.664 | 11x0, 1x.25, 1x.75, 23x1 | 0.67 | 0.716 | 6.09 | +22.0 [+1.6,+42.1] | -4.2 [-13.5,+5.3] |
+| subsidy, scalar fitness | 0.866 | 3x.25, 11x.75, 22x1 | 0.92 | 0.776 | 5.98 | +42.1 [+25.9,+58.3] | +1.7 [-5.6,+9.1] |
+
+Verdict: adoption settles at/above the safe fraction when punishing
+pays the punisher in the fitness that actually selects successors
+(scalar subsidy 0.3 VP-equivalent per punish act: adoption 0.866, 92%
+of populations >=3/4, keep not below control), and when punishers are
+protected targets and preferred trade partners (0.773, 83% >=3/4, keep
+-4.0 pp, CI includes zero). Low mutation + protection raises adoption
+but stays bimodal (11/36 populations at zero) and does not settle.
+Seeding 3/4, cheaper dose, break tax, continuous trait, parent sampling
+and tie-break bonuses do not settle adoption. Design reading: make
+punishment privately profitable or protected; do not rely on initial
+fraction, mutation rate, or collective dividends that never enter
+selection. Cost: subsidy VP 5.98 vs control 6.17; protect+trade 6.02.

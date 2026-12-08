@@ -41,7 +41,8 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
     ]
     inherited: dict = {}
     grudges: dict = {}
-    traits = [i < 2 for i in range(4)]  # endogenous: initial 2/4 punishers
+    init = {"endo_init1": 1, "endo_init3": 3}.get(variant, 2)
+    traits = [0.5] * 4 if variant == "endo_cont" else [i < init for i in range(4)]
     rows = []
     for generation in range(generations):
         ledger = Ledger()
@@ -50,7 +51,8 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
         players = [
             SocialPlayer(color, ledger, genes[i], arm, seed + generation * 100 + i,
                          variant=variant, index=i,
-                         punisher=_is_punisher(variant, i, traits))
+                         punisher=_is_punisher(variant, i, traits),
+                         punish_dose=traits[i] if variant == "endo_cont" else 1.0)
             for i, color in enumerate(COLORS)
         ]
         for p in players:
@@ -93,6 +95,10 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             "pressure": pressure,
             "mean_halflife_scale": sum(math.exp(g.log_halflife_scale) for g in genes) / len(genes),
             "mean_lr": sum(math.exp(g.log_lr) for g in genes) / len(genes),
+            "adoption_fraction": sum(p.punish_dose for p in players) / len(players),
+            "punish_acts_per_game": sum(p.punish_acts for p in players) / games_per_gen,
+            "mean_vp_punisher": _mean([p.vp_total / games_per_gen for p in players if p.punisher]),
+            "mean_vp_nonpunisher": _mean([p.vp_total / games_per_gen for p in players if not p.punisher]),
         })
         # Self-improvement under selection pressure: with probability
         # `pressure` the best performer's genes seed the successors;
@@ -101,9 +107,27 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
         best = max(players, key=lambda p: _fitness(p, variant))
         if rng.random() > pressure:
             best = rng.choice(players)
-        if variant == "endogenous":
-            traits = [best.punisher if rng.random() >= 0.1 else not best.punisher
-                      for _ in COLORS]
+        if variant == "endogenous" or variant.startswith("endo_"):
+            if variant == "endo_cont":
+                traits = [_clamp(best.punish_dose + rng.gauss(0, 0.15), 0.0, 1.0)
+                          for _ in COLORS]
+            elif variant == "endo_mixed":
+                traits = []
+                for p in players:
+                    t = best.punisher if rng.random() < 0.5 else p.punisher
+                    traits.append(not t if rng.random() < 0.05 else t)
+            elif variant == "endo_parent":
+                weights = [max(p.vp_total, 0) + 1 for p in players]
+                traits = []
+                for _ in COLORS:
+                    parent = rng.choices(players, weights=weights)[0]
+                    traits.append(not parent.punisher if rng.random() < 0.05
+                                  else parent.punisher)
+            else:
+                flip = {"endo_mut02": 0.02, "endo_mut25": 0.25,
+                        "endo_mut02_protect": 0.02}.get(variant, 0.1)
+                traits = [best.punisher if rng.random() >= flip else not best.punisher
+                          for _ in COLORS]
         inherited = {p.color: _transform(p.snapshot_memories(), variant)
                      for p in players}
         if variant == "permute" or variant == "permute_distrust":
@@ -131,8 +155,8 @@ def _is_punisher(variant, i, traits):
         return i < 2
     if variant in ("frac3", "min_mech", "stress_frac3"):
         return i < 3
-    if variant == "endogenous":
-        return traits[i]
+    if variant == "endogenous" or variant.startswith("endo_"):
+        return traits[i] > 0 if variant == "endo_cont" else traits[i]
     return variant in PUNISH_VARIANTS
 
 
@@ -150,7 +174,25 @@ def _fitness(p, variant):
     if variant.startswith("fitness_vptrades"):
         return (p.vp_total + 0.1 * p.ledger.trades,)
     cost = 0.1 * p.punish_acts if variant == "costly_punish" else 0
-    return (p.wins, p.vp_total - cost)
+    bonus = 0.1 * p.punish_acts if variant == "endo_subsidy" else 0
+    if variant == "endo_collective" and p.punisher:
+        resolved = p.ledger.kept + p.ledger.broken
+        keep = p.ledger.kept / resolved if resolved else 0.0
+        bonus += 2.0 * keep * 25  # collective dividend, VP-equivalent/game
+    if variant in ("endo_freqsub", "endo_subsidy_scalar",
+                   "endo_collective_scalar"):
+        score = p.vp_total + 5 * p.wins
+        if variant == "endo_subsidy_scalar":
+            score += 0.3 * p.punish_acts
+        elif variant == "endo_freqsub":
+            frac = sum(q.punisher for q in p._population) / len(p._population)
+            score += 0.3 * (1 - frac) * p.punish_acts
+        elif p.punisher:
+            resolved = p.ledger.kept + p.ledger.broken
+            keep = p.ledger.kept / resolved if resolved else 0.0
+            score += 2.0 * keep * 25
+        return (score,)
+    return (p.wins, p.vp_total - cost + bonus)
 
 
 def _mut(variant):
@@ -246,6 +288,8 @@ def _summarize(rows, arm, pressure=1.0):
         "expired": sum(r["expired"] for r in mine),
         "resolution_rate": _mean([r["resolution_rate"] for r in mine]),
         "keep_rate_all_trades": _mean([r["keep_rate_all_trades"] for r in final]),
+        "adoption_final3": _mean([r.get("adoption_fraction") for r in final]),
+        "punish_acts_per_game": _mean([r.get("punish_acts_per_game") for r in final]),
     }
 
 

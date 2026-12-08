@@ -102,3 +102,11 @@ def test_lab_variant_punisher_flags():
             for i in range(4)] == [True, True, True, False]
     assert _is_punisher("punish_noinherit", 3, [False] * 4)
     assert not _is_punisher("base", 0, [True] * 4)
+
+
+def test_endogenous_variant_flags():
+    from continuous_catan.experiment import _is_punisher
+    assert [_is_punisher("endo_init3", i, [True, True, True, False])
+            for i in range(4)] == [True, True, True, False]
+    assert _is_punisher("endo_cont", 0, [0.5, 0.0, 0.2, 0.0])
+    assert not _is_punisher("endo_cont", 1, [0.5, 0.0, 0.2, 0.0])

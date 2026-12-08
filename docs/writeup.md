@@ -67,6 +67,15 @@ The combined minimal mechanism replicates (0.823, +12.0 pp, CI
 [+5.7, +18.6]). Teeth cells cost ~0.3 VP/game (5.94–6.02 vs 6.28) and
 trade less (34.5–37.3 vs 37.9/game).
 
+Endogenous adoption (wave 7, 139,200 games, seeds declared before
+running): left to selection, adoption fixates bimodally (0.444, 44% of
+populations >=3/4). It settles above the safe fraction when punishing
+pays the punisher in successor-selecting fitness (subsidy: adoption
+0.866, 92% >=3/4, keep 0.776 vs control 0.758) and when punishers are
+protected targets and preferred trade partners (0.773, 83% >=3/4,
+keep -4.0 pp, CI includes zero). Seeding 3/4 decays; cheaper dose,
+break tax, continuous trait and parent sampling do not settle it.
+
 Self-attack, now measured: fresh LLM successors under individual-score
 selection removed a mechanism that only sanctioned its holder (18/18),
 maintained one whose expected protection exceeded its maintenance cost
@@ -77,10 +86,10 @@ and the no-mechanism baseline was contaminated and is not used.
 
 ### Next steps
 
-Endogenous adoption under v2 (does selection reach 3/4 on its own?);
-coalition 2/4 at larger n; a small LLM-agent validation sample.
+Adoption design at larger scale and in other substrates; whether
+protection/subsidy generalize beyond this fitness definition.
 Timeline: prototype built with an AI coding assistant the night before
 kickoff (Dec 6–7); replication, hypothesis lab, audit, stack v2, v2
 rerun, and powered confirmatory done during the hackathon week are what
 we ask to be judged. Code and raw data: github.com/santleme/continuous-catan
-(1,054 lines; C++ core ~15× the identical-math Python path per event).
+(1,130 lines; C++ core ~15× the identical-math Python path per event).

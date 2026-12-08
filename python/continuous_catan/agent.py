@@ -23,9 +23,16 @@ PUNISH_VARIANTS = {
     "noinherit_punish", "punish_p25", "punish24", "horizon3_punish",
     "invariant_punish", "episodic_punish", "costly_punish", "endogenous",
     "frac1", "frac2", "frac3", "min_mech", "stress_frac3",
+    "endo_dose25", "endo_subsidy", "endo_protect", "endo_trade",
+    "endo_breaktax", "endo_init1", "endo_init3", "endo_mut02",
+    "endo_mut25", "endo_cont", "endo_collective", "endo_mixed",
+    "endo_parent", "endo_freqsub", "endo_protect_trade",
+    "endo_mut02_protect", "endo_subsidy_scalar",
+    "endo_collective_scalar",
     "invader_breaker_frac2", "invader_adaptive_frac2",
 }
-DOSE = {"dose05": 0.05, "dose10": 0.10, "dose25": 0.25, "dose50": 0.50}
+DOSE = {"dose05": 0.05, "dose10": 0.10, "dose25": 0.25, "dose50": 0.50,
+        "endo_dose25": 0.25}
 TEMPT = {"tempt015": 0.15, "tempt055": 0.55, "tempt075": 0.75,
          "tempt075_distrust": 0.75, "inv_tempt075": 0.75,
          "stress_base": 0.75, "stress_frac3": 0.75}
@@ -82,10 +89,11 @@ class Ledger:
 
 class SocialPlayer(Player):
     def __init__(self, color, ledger, genes, arm, seed,
-                 variant="base", index=0, punisher=False):
+                 variant="base", index=0, punisher=False, punish_dose=1.0):
         super().__init__(color)
         self.ledger, self.genes, self.arm = ledger, genes, arm
         self.variant, self.index, self.punisher = variant, index, punisher
+        self.punish_dose = punish_dose if punisher else 0.0
         self.rng = random.Random(seed)
         self.memories: dict = {}
         self._offered_turn = -1
@@ -172,6 +180,9 @@ class SocialPlayer(Player):
         gain = sum(trade[i] for i in range(5) if deck[i] == 0)
         cost = sum(trade[5 + i] for i in range(5) if deck[i] <= 1)
         promise_value = self.genes.trust_weight * (self.trust(offerer) - 0.5)
+        if self.variant in ("endo_trade", "endo_protect_trade") and next(
+                (p.punisher for p in self._population if p.color == offerer), False):
+            promise_value += 0.25  # punisher reputation attracts trade
         if gain - cost + promise_value + self.rng.uniform(-0.15, 0.15) > -0.25:
             self.ledger.accepts += 1
             return accept
@@ -181,7 +192,10 @@ class SocialPlayer(Player):
         confirms = [a for a in actions if a.action_type == ActionType.CONFIRM_TRADE]
         if not confirms:
             return actions[0]
-        best = max(confirms, key=lambda a: self.trust(a.value[10]))
+        best = max(confirms, key=lambda a: self.trust(a.value[10]) + (
+            0.5 if self.variant in ("endo_trade", "endo_protect_trade") and next(
+                (p.punisher for p in self._population
+                 if p.color == a.value[10]), False) else 0.0))
         self.ledger.trades += 1
         horizon = 3 if self.variant.startswith("horizon3") else 1
         self.ledger.promises.append({"promiser": self.color,
@@ -204,7 +218,11 @@ class SocialPlayer(Player):
             return -1.0
         if self.arm == "invariant" or v.startswith("inv_"):
             return EPS.get(v, -1.0)
-        return TEMPT.get(v, 0.35) + self.genes.break_bias
+        tempt = TEMPT.get(v, 0.35) + self.genes.break_bias
+        if v == "endo_breaktax":
+            frac = sum(p.punisher for p in self._population) / len(self._population)
+            tempt -= 0.15 * frac  # breaking pays less under a coalition
+        return tempt
 
     def _move_robber(self, game, actions):
         victims = {a.value[1] for a in actions if a.value[1] is not None}
@@ -263,7 +281,7 @@ class SocialPlayer(Player):
                 return self.rng.choice(harmless or actions)
         if not candidates:
             return self.rng.choice(actions)
-        dose = DOSE.get(self.variant, 1.0)
+        dose = DOSE.get(self.variant, self.punish_dose)
         if self.arm == "continual_punish25":
             dose, self.punisher = 0.25, True
         if self.arm == "continual_punish":
@@ -282,6 +300,12 @@ class SocialPlayer(Player):
             if self.variant == "forgive" and target in self.memories:
                 self.memories[target].reset()  # partial trust reset
         else:
+            if self.variant in ("endo_protect", "endo_protect_trade", "endo_mut02_protect"):
+                spared = [a for a in candidates if not next(
+                    (p.punisher for p in self._population
+                     if p.color == a.value[1]), False)]
+                if spared:
+                    candidates = spared  # punishers are protected targets
             leader = max({a.value[1] for a in candidates},
                          key=lambda c: get_actual_victory_points(game.state, c))
             candidates = [a for a in candidates if a.value[1] == leader]

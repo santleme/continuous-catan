@@ -56,9 +56,24 @@ the invariant is flat at 1.000 by construction with measured VP not
 below continual in that rerun. Pre-v2 waves and the n=12 v2 rerun stay in
 docs/hypothesis-lab.md as history.
 
+## Endogenous adoption (wave 7, 139,200 games)
+
+The coalition needs 3/4 punishers, but left to selection adoption
+fixates bimodally (control adoption 0.444, 44% of populations >=3/4).
+Pre-registered screening (seeds 20261225/20261227) plus fresh-seed
+confirmatory (20261228, 36 populations/cell): adoption settles above
+the safe fraction when punishing pays the punisher in the fitness that
+selects successors (subsidy 0.3 VP-equivalent per punish act: adoption
+0.866, 92% >=3/4, keep 0.776 vs control 0.758, VP 5.98 vs 6.17) and
+when punishers are protected robber targets and preferred trade
+partners (0.773, 83% >=3/4, keep -4.0 pp, CI includes zero). Seeding
+3/4 decays (0.302); cheaper dose, break tax, continuous trait, parent
+sampling and tie-break bonuses do not settle adoption. Full table:
+docs/hypothesis-lab.md.
+
 ## Tiny, on evidence
 
-1,054 lines including tests and AGENTS.md, whose rule is: every line
+1,130 lines including tests and AGENTS.md, whose rule is: every line
 earns its keep, claims need a number, negatives report at full size,
 seeds declared before running. The C++ core exists because of a
 benchmark with identical math: 50,000 updates take 0.143 s via the
@@ -95,12 +110,13 @@ choices; the private expected-value threshold did. This does not show
 successors valuing the collective norm for its own sake, and the
 no-mechanism baseline was contaminated (agents misread an unpaid
 collective proxy as a dividend), so it is reported, not used. Full
-protocol and data: `~/workspace/successor-choice/` (sibling component).
+pre-registration, redesign, and results: `docs/successor-choice.md`.
 
 ## Timeline and tools
 
 The first prototype and its initial runs were built with an AI coding
 assistant on the night before kickoff (Dec 6–7, 2026). The fresh-seed
 replication, hypothesis lab, adversarial audit, stack v2, the v2
-rerun (seed 20261220), and the powered confirmatory (seed 20261221) were done during the hackathon week and are the
-work submitted for judging.
+rerun (seed 20261220), the powered confirmatory (seed 20261221),
+endogenous adoption (wave 7), and the successor-choice component were
+done during the hackathon week and are the work submitted for judging.

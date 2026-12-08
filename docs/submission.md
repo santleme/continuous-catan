@@ -54,6 +54,12 @@ inheritance is the largest cell (0.859, +15.6 pp, CI [+8.6, +22.7]) —
 inheritance is not load-bearing — and the minimal mechanism replicates
 (+12.0 pp, CI [+5.7, +18.6]), at ~0.3 VP/game cost.
 
+Endogenous adoption (wave 7): adoption settles above 3/4 when punishing
+pays the punisher in successor-selecting fitness (adoption 0.866, 92%
+of populations >=3/4, keep 0.776 vs control 0.758) or punishers are
+protected/preferred trade partners (0.773, 83%); seeding 3/4 decays
+and cheaper dose/break tax/continuous trait do not settle it.
+
 Successor-choice component: LLM successors removed a self-sanctioning
 mechanism 18/18, maintained it 12/12 when expected protection exceeded
 cost, and removed it 12/12 at cost 18; evidence and history did not move
@@ -62,8 +68,9 @@ baseline was contaminated and is not used.
 
 Timeline disclosure: the first prototype and its initial runs were built
 with an AI coding assistant on the night before kickoff (Dec 6–7). The
-fresh-seed replication, hypothesis lab, adversarial audit, stack v2, v2 rerun, and
-powered confirmatory done during the hackathon week are what we ask to be judged.
+fresh-seed replication, hypothesis lab, adversarial audit, stack v2, v2 rerun,
+powered confirmatory, endogenous adoption (wave 7), and successor-choice
+component done during the hackathon week are what we ask to be judged.
 
 ## Track
 

@@ -1,0 +1,32 @@
+{
+  "config": {
+    "generations": 12,
+    "games_per_gen": 25,
+    "replicates": 36,
+    "seed": 20261221,
+    "out": "results-v3-power-frac3",
+    "pressures": "1",
+    "arms": "continual",
+    "variant": "frac3"
+  },
+  "total_games": 10800,
+  "wall_seconds": 407.4,
+  "arms": {
+    "continual@1.0": {
+      "promise_keep_rate_all": 0.7398918542524251,
+      "promise_keep_rate_final3": 0.8134670476875837,
+      "trade_accept_rate_final3": 0.5842427991802938,
+      "trades_per_game": 34.17435185185185,
+      "promises_resolved": 237545,
+      "final_break_bias": -0.20252927873676507,
+      "final_trust_weight": 1.0305179718229667,
+      "final_halflife_scale": 1.8901981062007625,
+      "final_lr": 0.019126587889122516,
+      "mean_vp": 6.018425925925926,
+      "win_rate": 0.25,
+      "expired": 131538,
+      "resolution_rate": 0.6494957761176772,
+      "keep_rate_all_trades": 0.5173865563554092
+    }
+  }
+}

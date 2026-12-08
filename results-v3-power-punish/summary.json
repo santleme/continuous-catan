@@ -1,0 +1,32 @@
+{
+  "config": {
+    "generations": 12,
+    "games_per_gen": 25,
+    "replicates": 36,
+    "seed": 20261221,
+    "out": "results-v3-power-punish",
+    "pressures": "1",
+    "arms": "continual",
+    "variant": "punish"
+  },
+  "total_games": 10800,
+  "wall_seconds": 324.2,
+  "arms": {
+    "continual@1.0": {
+      "promise_keep_rate_all": 0.7646108217880799,
+      "promise_keep_rate_final3": 0.8473375772087434,
+      "trade_accept_rate_final3": 0.6127194038879975,
+      "trades_per_game": 33.025925925925925,
+      "promises_resolved": 230435,
+      "final_break_bias": -0.2407895702479424,
+      "final_trust_weight": 1.0635037793252369,
+      "final_halflife_scale": 1.8596378641197462,
+      "final_lr": 0.013962292099925626,
+      "mean_vp": 5.945185185185186,
+      "win_rate": 0.25,
+      "expired": 126245,
+      "resolution_rate": 0.6560500483907312,
+      "keep_rate_all_trades": 0.542071909642226
+    }
+  }
+}

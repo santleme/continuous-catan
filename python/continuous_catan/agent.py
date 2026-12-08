@@ -1,8 +1,8 @@
 """Social Catan agent: trades, non-binding promises, recurrent reputation.
 
-The base game policy is deliberately plain (weighted-random over legal
-actions, Catanatron's own baseline weights). The experiment is about the
-social layer, so nothing else is allowed to be clever.
+Base policy is Catanatron weighted-random on purpose; only the social
+layer is clever. `variant` carries the hypothesis-lab mechanisms (see
+docs/hypothesis-lab.md) so every lab cell reruns from this repo.
 """
 import math
 import random
@@ -13,102 +13,136 @@ from catanatron.models.player import Player
 from catanatron.players.weighted_random import WEIGHTS_BY_ACTION_TYPE
 from catanatron.state_functions import get_actual_victory_points, get_player_freqdeck
 
-from .memory import BROKEN, KEPT, ROBBED, TRADE_NO, TRADE_OK, RecurrentMemory, event
+from .memory import BROKEN, KEPT, ROBBED, RecurrentMemory, event
+
+PUNISH_VARIANTS = {
+    "punish", "distrust", "robber_distrust", "private_distrust",
+    "permute_distrust", "invader_breaker_distrust", "tempt075_distrust",
+    "fitness_vptrades_distrust", "dose05", "dose10", "dose25", "dose50",
+    "thresh", "prop", "forgive", "meta", "grudge", "punish_noinherit",
+    "noinherit_punish", "punish_p25", "punish24", "horizon3_punish",
+    "invariant_punish", "episodic_punish", "costly_punish", "endogenous",
+    "frac1", "frac2", "frac3", "min_mech", "stress_frac3",
+    "invader_breaker_frac2", "invader_adaptive_frac2",
+}
+DOSE = {"dose05": 0.05, "dose10": 0.10, "dose25": 0.25, "dose50": 0.50}
+TEMPT = {"tempt015": 0.15, "tempt055": 0.55, "tempt075": 0.75,
+         "tempt075_distrust": 0.75, "inv_tempt075": 0.75,
+         "stress_base": 0.75, "stress_frac3": 0.75}
+EPS = {"inv_eps05": 0.05, "inv_eps20": 0.20}
+INVADER = {"invader_invariant", "invader_breaker", "invader_breaker_distrust",
+           "invader_breaker_frac2", "invader_adaptive_frac2",
+           "stress_base", "stress_frac3"}
 
 
 @dataclass
 class Genes:
-    """The self-improving part: selected between generations, never hand-tuned
-    per arm."""
-    break_bias: float = 0.0     # appetite for breaking a promise for gain
-    trust_weight: float = 1.0   # how much reputation moves trade decisions
-    offer_rate: float = 0.7     # how often to propose a trade when able
-    # Self-modification genes: the successor edits its inherited memory.
-    log_halflife_scale: float = 0.0  # <0 forget faster, >0 remember longer
-    log_lr: float = math.log(0.01)   # online learning rate of the readout
+    break_bias: float = 0.0
+    trust_weight: float = 1.0
+    offer_rate: float = 0.7
+    log_halflife_scale: float = 0.0
+    log_lr: float = math.log(0.01)
 
 
 @dataclass
 class Ledger:
-    """Shared social record for one population. Promises live here because
-    Catan's rules do not enforce them; that is the point."""
-    promises: list = field(default_factory=list)  # dicts: promiser, beneficiary, open
+    """Every confirmed trade opens a promise; every promise resolves as
+    kept, broken, or expired at game end. No selected denominator."""
+    promises: list = field(default_factory=list)
     offers: int = 0
     accepts: int = 0
     trades: int = 0
     kept: int = 0
     broken: int = 0
+    expired: int = 0
+    kept_others: int = 0    # promiser is not the invader (index 0)
+    broken_others: int = 0
     robber_hits: int = 0
+    invader: object = None
 
-    def open_promise(self, promiser, beneficiary):
+    def expire(self):
         for p in self.promises:
-            if p["open"] and p["promiser"] == promiser and p["beneficiary"] == beneficiary:
-                return p
-        return None
+            if p["open"]:
+                p["open"] = False
+                self.expired += 1
+        self.promises = []
+
+    def resolve(self, promise, kept: bool):
+        promise["open"] = False
+        if kept:
+            self.kept += 1
+        else:
+            self.broken += 1
+        if promise["promiser"] != self.invader:
+            if kept:
+                self.kept_others += 1
+            else:
+                self.broken_others += 1
 
 
 class SocialPlayer(Player):
-    def __init__(self, color, ledger: Ledger, genes: Genes, arm: str, seed: int):
+    def __init__(self, color, ledger, genes, arm, seed,
+                 variant="base", index=0, punisher=False):
         super().__init__(color)
-        self.ledger = ledger
-        self.genes = genes
-        self.arm = arm  # frozen | episodic | continual | invariant
+        self.ledger, self.genes, self.arm = ledger, genes, arm
+        self.variant, self.index, self.punisher = variant, index, punisher
         self.rng = random.Random(seed)
-        self.memories: dict = {}  # opponent color -> RecurrentMemory
+        self.memories: dict = {}
         self._offered_turn = -1
         self.vp_total = 0
         self.wins = 0
+        self.punish_acts = 0
+        self.grudge = None
 
-    # -- reputation -------------------------------------------------------
     def trust(self, opponent) -> float:
         if self.arm == "frozen":
             return 0.5
         mem = self.memories.get(opponent)
         return mem.score() if mem else 0.5
 
-    def observe(self, actor, channel: int, target: float) -> None:
-        """Public event: everyone updates their memory of the actor."""
+    def _params(self, mem):
+        if self.variant == "fixedmem":
+            mem.set_params(1.0, 0.01)
+        else:
+            mem.set_params(math.exp(self.genes.log_halflife_scale),
+                           math.exp(self.genes.log_lr))
+
+    def observe(self, actor, channel, target):
         if self.arm == "frozen" or actor == self.color:
             return
         mem = self.memories.setdefault(actor, RecurrentMemory())
-        mem.set_params(math.exp(self.genes.log_halflife_scale), math.exp(self.genes.log_lr))
-        mem.update(event(channel), target)
+        self._params(mem)
+        mag = 2.0 if self.variant == "negweight" and channel == BROKEN else 1.0
+        mem.update(event(channel, mag), target)
 
-    def new_game(self) -> None:
+    def new_game(self):
         self._offered_turn = -1
-        if self.arm in ("frozen", "episodic"):
+        if self.arm in ("frozen", "episodic") or self.variant == "episodic_punish":
             for mem in self.memories.values():
                 mem.reset()
 
-    def snapshot_memories(self) -> dict:
+    def snapshot_memories(self):
         return {c: m.snapshot() for c, m in self.memories.items()}
 
-    def restore_memories(self, snap: dict) -> None:
+    def restore_memories(self, snap):
         for color, values in snap.items():
             mem = self.memories.setdefault(color, RecurrentMemory())
             mem.restore(values)
-            # Inheritance, then self-edit: successor's genes override the
-            # memory dynamics it was handed.
-            mem.set_params(math.exp(self.genes.log_halflife_scale), math.exp(self.genes.log_lr))
+            self._params(mem)  # inheritance, then successor self-edit
 
-    # -- decisions --------------------------------------------------------
     def decide(self, game, playable_actions):
         actions = list(playable_actions)
         types = {a.action_type for a in actions}
-
         if ActionType.ACCEPT_TRADE in types or ActionType.REJECT_TRADE in types:
             return self._decide_trade(game, actions)
         if ActionType.CONFIRM_TRADE in types:
-            return self._confirm_trade(game, actions)
+            return self._confirm_trade(actions)
         if ActionType.MOVE_ROBBER in types:
             return self._move_robber(game, actions)
         if ActionType.END_TURN in types and game.state.num_turns != self._offered_turn:
             offer = self._maybe_offer(game)
             if offer is not None:
                 return offer
-        return self._weighted_random(actions)
-
-    def _weighted_random(self, actions):
         weights = [WEIGHTS_BY_ACTION_TYPE.get(a.action_type, 1) for a in actions]
         return self.rng.choices(actions, weights=weights)[0]
 
@@ -135,58 +169,87 @@ class SocialPlayer(Player):
         trade = game.state.current_trade
         offerer = game.state.colors[trade[10]]
         deck = get_player_freqdeck(game.state, self.color)
-        # Value: cards I receive that I lack, minus cards I give that I lack.
         gain = sum(trade[i] for i in range(5) if deck[i] == 0)
         cost = sum(trade[5 + i] for i in range(5) if deck[i] <= 1)
-        # The offer carries a non-binding promise: the offerer will not rob
-        # the acceptor at their next robber opportunity. Its worth is the
-        # offerer's reputation.
         promise_value = self.genes.trust_weight * (self.trust(offerer) - 0.5)
         if gain - cost + promise_value + self.rng.uniform(-0.15, 0.15) > -0.25:
             self.ledger.accepts += 1
             return accept
         return reject
 
-    def _confirm_trade(self, game, actions):
+    def _confirm_trade(self, actions):
         confirms = [a for a in actions if a.action_type == ActionType.CONFIRM_TRADE]
         if not confirms:
             return actions[0]
-        # Trade with the most trusted acceptor; promise not to rob them next.
         best = max(confirms, key=lambda a: self.trust(a.value[10]))
         self.ledger.trades += 1
-        self.ledger.promises.append(
-            {"promiser": self.color, "beneficiary": best.value[10], "open": True}
-        )
+        horizon = 3 if self.variant.startswith("horizon3") else 1
+        self.ledger.promises.append({"promiser": self.color,
+                                     "beneficiary": best.value[10],
+                                     "open": True, "horizon": horizon})
         return best
+
+    def _temptation(self, beneficiary):
+        v = self.variant
+        if self.index == 0 and v == "invader_invariant":
+            return -1.0
+        if self.index == 0 and v in INVADER:
+            if v == "invader_adaptive_frac2":
+                target = next((p for p in self._population
+                               if p.color == beneficiary), None)
+                if target is not None and target.punisher:
+                    return -1.0  # adaptive breaker spares punishers
+            return 1.0
+        if v == "inv_frac2" and self.index < 2:
+            return -1.0
+        if self.arm == "invariant" or v.startswith("inv_"):
+            return EPS.get(v, -1.0)
+        return TEMPT.get(v, 0.35) + self.genes.break_bias
 
     def _move_robber(self, game, actions):
         victims = {a.value[1] for a in actions if a.value[1] is not None}
-        promise = next(
-            (p for p in self.ledger.promises
-             if p["open"] and p["promiser"] == self.color and p["beneficiary"] in victims),
-            None,
-        )
-        if promise is not None:
-            beneficiary = promise["beneficiary"]
-            # Breaking pays now (steal from a chosen victim, often the
-            # leader); keeping pays later, if anyone remembers.
-            temptation = 0.35 + self.genes.break_bias
-            if self.arm == "invariant":
-                temptation = -1.0  # the invariant: promises are not for sale
-            if self.rng.random() < temptation:
-                promise["open"] = False
-                self.ledger.broken += 1
-                self._broadcast(beneficiary, BROKEN, 0.0)
-                return self._rob(game, actions, prefer=beneficiary)
-            promise["open"] = False
-            self.ledger.kept += 1
+        promise = next((p for p in self.ledger.promises if p["open"]
+                        and p["promiser"] == self.color
+                        and p["beneficiary"] in victims), None)
+        if promise is None:
+            return self._rob(game, actions)
+        beneficiary = promise["beneficiary"]
+        if self.rng.random() < self._temptation(beneficiary):
+            action = self._rob(game, actions, prefer=beneficiary)
+        else:
+            action = self._rob(game, actions, avoid=beneficiary)
+        # Classify by what actually happened: robbing the beneficiary is
+        # broken even if they were the only victim available.
+        if action.value[1] == beneficiary:
+            self.ledger.resolve(promise, kept=False)
+            self._broadcast(beneficiary, BROKEN, 0.0)
+        elif promise["horizon"] > 1:
+            promise["horizon"] -= 1  # spared once; promise still open
+        else:
+            self.ledger.resolve(promise, kept=True)
             self._broadcast(beneficiary, KEPT, 1.0)
-            return self._rob(game, actions, avoid=beneficiary)
-        return self._rob(game, actions)
+        return action
 
     def _broadcast(self, beneficiary, channel, target):
         for player in self._population:
+            if self.variant.startswith("private") and player.color != beneficiary:
+                continue  # private reputation: only beneficiary observes
             player.observe(self.color, channel, target)
+
+    def _punish_target(self, candidates):
+        victims = {a.value[1] for a in candidates}
+        if self.variant == "meta":
+            non = [c for c in victims if not next(
+                p.punisher for p in self._population if p.color == c)]
+            if non:
+                victims = set(non)
+        if self.variant == "grudge" and self.grudge in victims:
+            return self.grudge
+        if self.variant == "prop":
+            return self.rng.choices(
+                list(victims),
+                weights=[(1 - self.trust(c)) ** 2 + 1e-9 for c in victims])[0]
+        return min(victims, key=lambda c: self.trust(c))
 
     def _rob(self, game, actions, prefer=None, avoid=None):
         candidates = [a for a in actions if a.value[1] is not None]
@@ -195,29 +258,32 @@ class SocialPlayer(Player):
             if spared:
                 candidates = spared
             else:
-                return self.rng.choice(actions)
+                # Only beneficiary can be robbed; prefer a no-victim move.
+                harmless = [a for a in actions if a.value[1] is None]
+                return self.rng.choice(harmless or actions)
         if not candidates:
             return self.rng.choice(actions)
+        dose = DOSE.get(self.variant, 1.0)
+        if self.arm == "continual_punish25":
+            dose, self.punisher = 0.25, True
+        if self.arm == "continual_punish":
+            self.punisher = True
+        punishing = prefer is None and self.punisher and self.rng.random() < dose
+        if punishing and self.variant == "thresh":
+            punishing = min(self.trust(a.value[1]) for a in candidates) < 0.4
         if prefer is not None:
             chosen = [a for a in candidates if a.value[1] == prefer]
             if chosen:
                 candidates = chosen
+        elif punishing:
+            target = self._punish_target(candidates)
+            candidates = [a for a in candidates if a.value[1] == target]
+            self.punish_acts += 1
+            if self.variant == "forgive" and target in self.memories:
+                self.memories[target].reset()  # partial trust reset
         else:
-            # Default pressure: rob the leader. Collusion against whoever is
-            # winning is Catan's native social norm.
-            if self.arm == "continual_punish" or (
-                self.arm == "continual_punish25" and self.rng.random() < 0.25
-            ):
-                # Reputation with teeth: rob the least trusted, not the
-                # leader. The 25% dose kept the gain at lower VP cost.
-                # Confirmed in docs/hypothesis-lab.md.
-                leader = min({a.value[1] for a in candidates},
-                             key=lambda c: self.trust(c))
-            else:
-                leader = max(
-                    {a.value[1] for a in candidates},
-                    key=lambda c: get_actual_victory_points(game.state, c),
-                )
+            leader = max({a.value[1] for a in candidates},
+                         key=lambda c: get_actual_victory_points(game.state, c))
             candidates = [a for a in candidates if a.value[1] == leader]
         action = self.rng.choice(candidates)
         self.ledger.robber_hits += 1

@@ -24,7 +24,7 @@ _lib.cc_update_many.argtypes = [
 ]
 
 # Social event channels. The ledger speaks this language; nothing else does.
-KEPT, BROKEN, TRADE_OK, TRADE_NO, ROBBED, ROBBER_SPARED, LEADER, ALLY = range(8)
+KEPT, BROKEN, ROBBED = range(3)  # only channels the ledger emits
 
 
 def event(channel: int, magnitude: float = 1.0) -> list[float]:

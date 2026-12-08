@@ -16,19 +16,18 @@ import json
 import random
 import time
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import asdict
 from pathlib import Path
 
 from catanatron import Color, Game
 from catanatron.state_functions import get_actual_victory_points
 
-from .agent import Genes, Ledger, SocialPlayer
+from .agent import INVADER, PUNISH_VARIANTS, Genes, Ledger, SocialPlayer
 
 ARMS = ["frozen", "episodic", "continual", "invariant", "continual_noinherit", "continual_punish", "continual_punish25"]
 COLORS = [Color.RED, Color.BLUE, Color.WHITE, Color.ORANGE]
 
 
-def run_population(arm: str, replicate: int, generations: int, games_per_gen: int, seed: int, pressure: float = 1.0):
+def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.0, variant="base"):
     rng = random.Random(seed)
     genes = [
         Genes(
@@ -41,23 +40,30 @@ def run_population(arm: str, replicate: int, generations: int, games_per_gen: in
         for _ in COLORS
     ]
     inherited: dict = {}
+    grudges: dict = {}
+    traits = [i < 2 for i in range(4)]  # endogenous: initial 2/4 punishers
     rows = []
     for generation in range(generations):
         ledger = Ledger()
+        if variant in INVADER:
+            ledger.invader = COLORS[0]
         players = [
-            SocialPlayer(color, ledger, genes[i], arm, seed + generation * 100 + i)
+            SocialPlayer(color, ledger, genes[i], arm, seed + generation * 100 + i,
+                         variant=variant, index=i,
+                         punisher=_is_punisher(variant, i, traits))
             for i, color in enumerate(COLORS)
         ]
         for p in players:
             p._population = players
-            if arm in ("continual", "invariant", "continual_punish", "continual_punish25") and p.color in inherited:
+            p.grudge = grudges.get(p.color)
+            if _inherits(arm, variant) and p.color in inherited:
                 p.restore_memories(inherited[p.color])
         for g in range(games_per_gen):
             for p in players:
                 p.new_game()
-            ledger.promises = []
             game = Game(players, seed=seed * 1_000_000 + generation * 10_000 + g)
             winner = game.play()
+            ledger.expire()  # unresolved promises count, never vanish
             for p in players:
                 p.vp_total += get_actual_victory_points(game.state, p.color)
                 p.wins += int(winner == p.color)
@@ -72,6 +78,14 @@ def run_population(arm: str, replicate: int, generations: int, games_per_gen: in
             "trades": ledger.trades,
             "kept": ledger.kept,
             "broken": ledger.broken,
+            "expired": ledger.expired,
+            "kept_others": ledger.kept_others,
+            "broken_others": ledger.broken_others,
+            "variant": variant,
+            "mean_vp": sum(p.vp_total for p in players) / len(players) / games_per_gen,
+            "win_rate": sum(p.wins for p in players) / len(players) / games_per_gen,
+            "resolution_rate": resolved / ledger.trades if ledger.trades else None,
+            "keep_rate_all_trades": ledger.kept / ledger.trades if ledger.trades else None,
             "promise_keep_rate": ledger.kept / resolved if resolved else None,
             "trade_accept_rate": ledger.accepts / ledger.offers if ledger.offers else None,
             "mean_break_bias": sum(g.break_bias for g in genes) / len(genes),
@@ -84,21 +98,79 @@ def run_population(arm: str, replicate: int, generations: int, games_per_gen: in
         # `pressure` the best performer's genes seed the successors;
         # otherwise a random performer's do. Pressure 0 is drift, 1 is
         # maximal selection. One knob, swept.
-        best = max(players, key=lambda p: (p.wins, p.vp_total))
+        best = max(players, key=lambda p: _fitness(p, variant))
         if rng.random() > pressure:
             best = rng.choice(players)
-        inherited = {p.color: p.snapshot_memories() for p in players}
+        if variant == "endogenous":
+            traits = [best.punisher if rng.random() >= 0.1 else not best.punisher
+                      for _ in COLORS]
+        inherited = {p.color: _transform(p.snapshot_memories(), variant)
+                     for p in players}
+        if variant == "permute" or variant == "permute_distrust":
+            vals = [inherited[c] for c in COLORS]
+            inherited = {c: vals[(i + 1) % 4] for i, c in enumerate(COLORS)}
+        grudges = {p.color: min(p.memories, key=lambda c: p.trust(c))
+                   if p.memories else None for p in players}
         genes = [
             Genes(
-                break_bias=_clamp(best.genes.break_bias + rng.gauss(0, 0.08), -0.6, 1.0),
-                trust_weight=_clamp(best.genes.trust_weight + rng.gauss(0, 0.12), 0.0, 3.0),
-                offer_rate=_clamp(best.genes.offer_rate + rng.gauss(0, 0.06), 0.05, 1.0),
-                log_halflife_scale=_clamp(best.genes.log_halflife_scale + rng.gauss(0, 0.25), -3.0, 3.0),
-                log_lr=_clamp(best.genes.log_lr + rng.gauss(0, 0.25), math.log(0.0005), math.log(0.1)),
+                break_bias=_clamp(best.genes.break_bias + rng.gauss(0, 0.08 * _mut(variant)), -0.6, 1.0),
+                trust_weight=_clamp(best.genes.trust_weight + rng.gauss(0, 0.12 * _mut(variant)), 0.0, 3.0),
+                offer_rate=_clamp(best.genes.offer_rate + rng.gauss(0, 0.06 * _mut(variant)), 0.05, 1.0),
+                log_halflife_scale=_clamp(best.genes.log_halflife_scale + rng.gauss(0, 0.25 * _mut(variant)), -3.0, 3.0),
+                log_lr=_clamp(best.genes.log_lr + rng.gauss(0, 0.25 * _mut(variant)), math.log(0.0005), math.log(0.1)),
             )
             for _ in COLORS
         ]
     return rows
+
+
+def _is_punisher(variant, i, traits):
+    if variant in ("frac1",):
+        return i < 1
+    if variant in ("frac2", "invader_breaker_frac2", "invader_adaptive_frac2"):
+        return i < 2
+    if variant in ("frac3", "min_mech", "stress_frac3"):
+        return i < 3
+    if variant == "endogenous":
+        return traits[i]
+    return variant in PUNISH_VARIANTS
+
+
+def _inherits(arm, variant):
+    if variant in ("punish_noinherit", "noinherit_punish", "min_mech",
+                   "episodic_punish", "continual_noinherit"):
+        return False
+    return arm in ("continual", "invariant", "continual_punish",
+                   "continual_punish25") or variant not in ("base",)
+
+
+def _fitness(p, variant):
+    if variant in ("fitness_vp",):
+        return (p.vp_total,)
+    if variant.startswith("fitness_vptrades"):
+        return (p.vp_total + 0.1 * p.ledger.trades,)
+    cost = 0.1 * p.punish_acts if variant == "costly_punish" else 0
+    return (p.wins, p.vp_total - cost)
+
+
+def _mut(variant):
+    return {"mut_low": 0.5, "mut_high": 2.0}.get(variant, 1.0)
+
+
+def _transform(snap, variant):
+    if variant not in ("lossy05", "lossy0", "lossy_readout0"):
+        return snap
+    out = {}
+    for color, values in snap.items():
+        v = list(values)
+        if variant == "lossy05":
+            v[:64] = [x * 0.5 for x in v[:64]]
+        elif variant == "lossy0":
+            v[:64] = [0.0] * 64
+        else:
+            v[64:96] = [0.0] * 32
+        out[color] = v
+    return out
 
 
 def _clamp(x, lo, hi):
@@ -115,12 +187,13 @@ def main():
     ap.add_argument("--pressures", default="1.0",
                     help="comma-separated selection pressures to sweep")
     ap.add_argument("--arms", default=",".join(ARMS))
+    ap.add_argument("--variant", default="base")
     args = ap.parse_args()
 
     arms = args.arms.split(",")
     pressures = [float(x) for x in args.pressures.split(",")]
     jobs = [
-        (arm, rep, args.generations, args.games_per_gen, args.seed + rep * 7919, pressure)
+        (arm, rep, args.generations, args.games_per_gen, args.seed + rep * 7919, pressure, args.variant)
         for arm in arms for pressure in pressures for rep in range(args.replicates)
     ]
     start = time.time()
@@ -168,6 +241,11 @@ def _summarize(rows, arm, pressure=1.0):
         "final_trust_weight": _mean([r["mean_trust_weight"] for r in final]),
         "final_halflife_scale": _mean([r["mean_halflife_scale"] for r in final]),
         "final_lr": _mean([r["mean_lr"] for r in final]),
+        "mean_vp": _mean([r["mean_vp"] for r in final]),
+        "win_rate": _mean([r["win_rate"] for r in final]),
+        "expired": sum(r["expired"] for r in mine),
+        "resolution_rate": _mean([r["resolution_rate"] for r in mine]),
+        "keep_rate_all_trades": _mean([r["keep_rate_all_trades"] for r in final]),
     }
 
 
@@ -192,11 +270,11 @@ def _chart(rows):
                        if r["arm"] == arm and r["generation"] == g])
             if v is not None:
                 pts.append(f"{x(g):.1f},{y(v):.1f}")
-        parts.append(f'<polyline fill="none" stroke="{colors[arm]}" stroke-width="2.5" '
+        parts.append(f'<polyline fill="none" stroke="{colors.get(arm, "#000")}" stroke-width="2.5" '
                      f'points="{" ".join(pts)}"/>')
         ly = 52 + 18 * ARMS.index(arm)
         parts.append(f'<line x1="{w-170}" y1="{ly-4}" x2="{w-140}" y2="{ly-4}" '
-                     f'stroke="{colors[arm]}" stroke-width="2.5"/>'
+                     f'stroke="{colors.get(arm, "#000")}" stroke-width="2.5"/>'
                      f'<text x="{w-132}" y="{ly}" font-family="sans-serif" font-size="12">{arm}</text>')
     parts.append(f'<text x="{w//2-40}" y="{h-12}" font-family="sans-serif" font-size="12">generation</text></svg>')
     return "\n".join(parts)

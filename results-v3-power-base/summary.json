@@ -1,0 +1,64 @@
+{
+  "config": {
+    "generations": 12,
+    "games_per_gen": 25,
+    "replicates": 36,
+    "seed": 20261221,
+    "out": "results-v3-power-base",
+    "pressures": "1",
+    "arms": "frozen,episodic,continual",
+    "variant": "base"
+  },
+  "total_games": 32400,
+  "wall_seconds": 1050.1,
+  "arms": {
+    "frozen@1.0": {
+      "promise_keep_rate_all": 0.4692108321070223,
+      "promise_keep_rate_final3": 0.4347965906399718,
+      "trade_accept_rate_final3": 0.6448596454698574,
+      "trades_per_game": 40.612037037037034,
+      "promises_resolved": 273498,
+      "final_break_bias": 0.2160732229192228,
+      "final_trust_weight": 0.9294112095967856,
+      "final_halflife_scale": 1.8953610842072397,
+      "final_lr": 0.01799748575000405,
+      "mean_vp": 6.2343518518518515,
+      "win_rate": 0.25,
+      "expired": 165112,
+      "resolution_rate": 0.6281900156186754,
+      "keep_rate_all_trades": 0.2759971615555686
+    },
+    "episodic@1.0": {
+      "promise_keep_rate_all": 0.5630218645912436,
+      "promise_keep_rate_final3": 0.5838585801806537,
+      "trade_accept_rate_final3": 0.624050649344126,
+      "trades_per_game": 41.271203703703705,
+      "promises_resolved": 276217,
+      "final_break_bias": 0.06175722112302439,
+      "final_trust_weight": 0.9300064484471888,
+      "final_halflife_scale": 1.645861560410766,
+      "final_lr": 0.019483734556425387,
+      "mean_vp": 6.2437962962962965,
+      "win_rate": 0.25,
+      "expired": 169512,
+      "resolution_rate": 0.623206703324171,
+      "keep_rate_all_trades": 0.3618996182154238
+    },
+    "continual@1.0": {
+      "promise_keep_rate_all": 0.6608280408409101,
+      "promise_keep_rate_final3": 0.7028664281082024,
+      "trade_accept_rate_final3": 0.5739155255777142,
+      "trades_per_game": 36.97259259259259,
+      "promises_resolved": 254478,
+      "final_break_bias": -0.05832307876313611,
+      "final_trust_weight": 1.0818942620844392,
+      "final_halflife_scale": 1.7804840409591165,
+      "final_lr": 0.014300177292803641,
+      "mean_vp": 6.278611111111111,
+      "win_rate": 0.25,
+      "expired": 144826,
+      "resolution_rate": 0.6441502394534834,
+      "keep_rate_all_trades": 0.44812959399057134
+    }
+  }
+}

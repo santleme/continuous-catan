@@ -70,3 +70,35 @@ def test_successor_edits_inherited_memory_dynamics():
         parent.observe(Color.BLUE, BROKEN, 0.0)
         child.observe(Color.BLUE, BROKEN, 0.0)
     assert child.trust(Color.BLUE) < parent.trust(Color.BLUE)
+
+
+def test_expired_promises_count():
+    ledger = Ledger()
+    ledger.promises = [{"promiser": Color.RED, "beneficiary": Color.BLUE,
+                        "open": True, "horizon": 1}]
+    ledger.expire()
+    assert ledger.expired == 1 and ledger.promises == []
+
+
+def test_sole_victim_rob_is_broken_not_kept():
+    from types import SimpleNamespace
+    from catanatron.models.enums import Action, ActionType
+    ledger = Ledger()
+    player = SocialPlayer(Color.RED, ledger, Genes(break_bias=-1.0),
+                          "invariant", seed=1)
+    other = SocialPlayer(Color.BLUE, ledger, Genes(), "invariant", seed=2)
+    player._population = [player, other]
+    ledger.promises = [{"promiser": Color.RED, "beneficiary": Color.BLUE,
+                        "open": True, "horizon": 1}]
+    action = Action(Color.RED, ActionType.MOVE_ROBBER, (0, Color.BLUE))
+    game = SimpleNamespace(state=SimpleNamespace(colors=[Color.RED, Color.BLUE]))
+    player._move_robber(game, [action])
+    assert ledger.broken == 1 and ledger.kept == 0
+
+
+def test_lab_variant_punisher_flags():
+    from continuous_catan.experiment import _is_punisher
+    assert [_is_punisher("frac3", i, [True, True, False, False])
+            for i in range(4)] == [True, True, True, False]
+    assert _is_punisher("punish_noinherit", 3, [False] * 4)
+    assert not _is_punisher("base", 0, [True] * 4)

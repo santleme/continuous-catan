@@ -260,3 +260,140 @@ Self-attack addendum: a successor that drops memory inheritance keeps
 the norm if punishment targeting survives; a successor generation where
 only half the population punishes loses it. The attack surface is the
 punishment rule and its adoption fraction, not the memory snapshot.
+
+## Wave 6 — declared before running
+
+Screening seed **20261218**, 8 populations/cell, 12 generations x 25
+games, pressure 1.0, paired by population seed, metric keep rate final
+~75 games (non-invader keep for invader cells). Cells: base, frac3,
+stress_base (breaker invader + temptation 0.75, no punishment),
+stress_frac3 (3/4 punishers vs breaker invader + temptation 0.75),
+min_mech (teeth without inherited memory + 3/4 coalition),
+endogenous (punish trait evolvable, initial 2/4, mutation flip 0.1),
+costly_punish (all punish, explicit 0.1 VP fitness cost per punishment
+act), episodic_punish (memory resets per game + teeth),
+noinherit_punish (continual memory, no inheritance + teeth), invariant,
+invariant_punish. Only strong screening effects promote to a fresh-seed
+confirmatory run; integration only if paired bootstrap CI excludes zero.
+Variant code lives in the isolated lab copy.
+
+Wave 6 screening done (26,400 games, 860.3 s). Confirmatory declared
+before running: seed **20261219**, 12 populations/cell, cells base,
+stress_base, stress_frac3, min_mech, endogenous, costly_punish,
+episodic_punish, noinherit_punish.
+
+## Wave 6 results (screening 26,400 games, 860.3 s; confirmatory 28,800 games, 942.4 s)
+
+Keep final ~75 games; pooled diff vs base paired within seed, bootstrap
+95% CI, 20 populations unless noted.
+
+| Cell | Screen keep | Confirm keep | Pooled diff vs base (pp) | CI | Verdict |
+|---|---|---|---|---|---|
+| base | 0.630 | 0.554 | — | — | reference |
+| frac3 | 0.658 | — | +2.8 (screen only) | [-14.4, +16.7] | weak this seed |
+| stress_base (others) | 0.246 | 0.156 | — | — | invader + temptation collapses norm |
+| stress_frac3 (others) | 0.247 | 0.435 | +16.8 vs stress_base | [+5.0, +28.1] | partial rescue, far below base |
+| min_mech (no inherit + 3/4) | 0.848 | 0.760 | +21.1 | [+13.4, +28.6] | CONFIRMED minimal mechanism |
+| endogenous punish gene | 0.705 | 0.889 | +23.1 | [+11.8, +34.3] | keep confirmed; adoption bimodal, see below |
+| costly_punish (0.1 VP/act) | 0.746 | 0.854 | +22.6 | [+11.3, +33.0] | CONFIRMED: survives explicit second-order cost |
+| episodic_punish | 0.517 | 0.701 | +4.3 | [-13.0, +21.2] | episodic memory NOT enough |
+| noinherit_punish | 0.751 | 0.853 | +22.8 | [+12.4, +32.6] | reference teeth |
+| invariant / invariant_punish | 1.000 | — | — | — | teeth add nothing to invariant; VP 6.43 -> 5.98 |
+
+Episodic+dentes vs continual-noinherit+dentes: -18.5 pp pooled (CI
+[-30.2, -7.7]) — memory must persist across games within a generation;
+inheritance across generations is not required (min_mech vs
+noinherit_punish -1.8 pp, CI [-10.7, +7.9]). Endogenous adoption did NOT
+climb smoothly from 2/4 to 3/4: final punish fraction was bimodal
+(populations fixed near 0 or near 1; mean final generation 0.38 screen,
+0.33 confirmatory), yet keep rate beat base — fixation dynamics, not a
+stable interior coalition. Stress test: 3/4 punishers partially rescue
+non-invader keep under breaker invader + temptation 0.75 pooled, but
+screening alone showed zero rescue (0.247 vs 0.246) and confirmatory
+others (0.435) stayed well below base (0.554): combined stress mostly
+wins. Invariant+teeth is pure cost: same 1.000 keep, lower VP, fewer
+trades (39.4 vs 43.6/game).
+
+Self-attack addendum: the minimal load-bearing mechanism is now
+within-generation persistent memory + punishment targeting adopted by
+most of the population. A successor can kill it by resetting memory
+every game (episodic+dentes fails) or by dropping adoption below the
+coalition threshold; endogenous adoption fixates bimodally rather than
+settling at the safe fraction, so leaving adoption to selection alone
+is not reliable protection.
+
+## V2 rerun — declared before running
+
+Stack v2 (reproducible lab variants in-repo, expired promises counted,
+VP/win cost recorded, honest benchmark) ported in. All headline claims
+rerun under v2 before being restated. Seed **20261220**, 12 populations
+per cell, 12 generations x 25 games, paired by population seed,
+bootstrap 95% CI. Cells: pressure arms frozen/episodic/continual/
+invariant at pressure 0/0.25/1.0 (variant base); continual at pressure
+1.0 with variants punish (teeth), frac2, frac3, punish_noinherit,
+min_mech. Metric: promise-keep rate over resolved promises, final 3
+generations, with resolution rate and keep-per-all-trades reported
+alongside (no selected denominator hidden). Old numbers stay above as
+history; docs restate only what v2 measures.
+
+## V2 rerun results (61,200 games, seed 20261220, 12 populations/cell)
+
+Keep rate over resolved promises, final 3 generations; paired diff vs
+continual base at pressure 1.0 (keep 0.708, resolution rate 0.643,
+keep-per-all-trades 0.457, VP 6.26) unless noted. Bootstrap 95% CI.
+
+| Cell | Keep | Diff (pp) | CI | VP | Verdict under v2 |
+|---|---|---|---|---|---|
+| frozen @1.0 | 0.512 | continual-frozen +19.6 | [-0.6, +39.9] | 6.22 | direction survives, CI includes zero at n=12 |
+| episodic @1.0 | 0.588 | continual-episodic +12.0 | [-6.3, +32.2] | 6.28 | not established |
+| continual @0 / @0.25 | 0.751 / 0.755 | +0.4 vs drift | [-1.9, +2.4] | 6.37/6.33 | no weak-pressure trough |
+| invariant @1.0 | 1.000 | — | — | 6.34 | flat by construction; VP not below continual, trades 43.0 vs 36.5/game |
+| punish (teeth) | 0.770 | +6.2 | [-8.2, +22.3] | 5.91 | inconclusive alone under v2 |
+| frac2 | 0.834 | +12.6 | [-1.8, +27.5] | 6.05 | coalition threshold NOT reproduced |
+| frac3 | 0.811 | +10.3 | [-4.9, +26.4] | 6.01 | frac3-frac2 -2.4 pp, CI [-18.9, +13.7] |
+| punish_noinherit | 0.783 | +7.5 | [-7.3, +22.6] | 5.88 | inconclusive alone under v2 |
+| min_mech (no inherit + 3/4) | 0.868 | +16.0 | [+7.7, +24.5] | 5.94 | only cell excluding zero; 9/12 wins |
+
+Resolution rates 0.61-0.67 across cells; expired promises are counted
+and reported, keep-per-all-trades in results-v2-*/summary.json. The
+reconstructed v2 variants do not reproduce every pre-v2 wave effect at
+n=12: teeth, coalition threshold, and teeth-without-inheritance are
+downgraded to inconclusive under v2; the combined minimal mechanism
+is the one effect that survives. Inheritance remains not load-bearing.
+
+## V2 power confirmatory — declared before running (2026-12-07 night)
+
+The v2 rerun at n=12 left every effect except min_mech inconclusive.
+Fresh seed **20261221**, declared here before any run, 36 populations
+per cell, 12 generations x 25 games, pressure 1.0, paired by population
+seed, bootstrap 95% CI. Cells: base arms frozen/episodic/continual;
+continual with variants punish, frac2, frac3, punish_noinherit,
+min_mech. 8 cells x 36 x 300 = 86,400 games. Primary comparisons vs
+continual base; frac3-frac2 secondary. Whatever excludes zero gets
+promoted in the docs; whatever does not stays downgraded at full size.
+Run: base arms in one call (`--arms frozen,episodic,continual
+--variant base --out results-v3-power-base`), then each variant with
+`--arms continual --variant <v> --out results-v3-power-<v>`, all with
+`--generations 12 --games-per-gen 25 --replicates 36 --seed 20261221
+--pressures 1`. Declared 2026-12-07 night; run 2026-12-08.
+
+## V2 power confirmatory results (86,400 games, seed 20261221, 36 populations/cell)
+
+Keep over resolved promises, final 3 generations; paired diff vs
+continual base (keep 0.703, resolution 0.642, keep-per-all-trades 0.447,
+VP 6.28, trades 37.9/game). Bootstrap 95% CI. Wall time 2,991 s total.
+
+| Cell | Keep | Diff (pp) | CI | VP | Verdict |
+|---|---|---|---|---|---|
+| frozen | 0.435 | continual-frozen +26.7 | [+16.1, +37.3] | 6.23 | continual > no memory, established |
+| episodic | 0.584 | continual-episodic +11.8 | [+2.3, +22.0] | 6.24 | continual > episodic, established |
+| teeth (punish) | 0.848 | +14.6 | [+6.0, +22.6] | 5.95 | established |
+| coalition 2/4 | 0.726 | +2.3 | [-5.8, +10.6] | 6.09 | inconclusive, stays downgraded |
+| coalition 3/4 | 0.814 | +11.2 | [+3.0, +19.1] | 6.02 | established; frac3-frac2 +8.8 [+0.7, +16.9] |
+| teeth, no inheritance | 0.859 | +15.6 | [+8.6, +22.7] | 5.94 | established; inheritance not load-bearing |
+| minimal mechanism | 0.823 | +12.0 | [+5.7, +18.6] | 6.01 | established, replicated |
+
+At powered n, teeth, coalition 3/4 (and the 3/4-vs-2/4 threshold),
+teeth without inheritance, and the minimal mechanism all exclude zero.
+Coalition 2/4 remains inconclusive at full size. Cost of teeth cells:
+~0.3 VP/game and fewer trades (34.5-37.3 vs 37.9/game).

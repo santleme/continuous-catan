@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540"><rect width="960" height="540" fill="white"/>
+<text x="70" y="36" font-family="sans-serif" font-size="22" font-weight="bold">Promise-keep rate vs selection pressure (pooled, 120,000 games)</text>
+<line x1="70" y1="470" x2="890" y2="470" stroke="#ddd"/><text x="18" y="475" font-family="sans-serif" font-size="14">0.00</text>
+<line x1="70" y1="370.0" x2="890" y2="370.0" stroke="#ddd"/><text x="18" y="375.0" font-family="sans-serif" font-size="14">0.25</text>
+<line x1="70" y1="270.0" x2="890" y2="270.0" stroke="#ddd"/><text x="18" y="275.0" font-family="sans-serif" font-size="14">0.50</text>
+<line x1="70" y1="170.0" x2="890" y2="170.0" stroke="#ddd"/><text x="18" y="175.0" font-family="sans-serif" font-size="14">0.75</text>
+<line x1="70" y1="70" x2="890" y2="70" stroke="#ddd"/><text x="18" y="75" font-family="sans-serif" font-size="14">1.00</text>
+<polyline fill="none" stroke="#888" stroke-width="3.5" points="70,259 275,296 480,318 685,309 890,304"/>
+<circle cx="70" cy="259" r="5" fill="#888"/>
+<circle cx="275" cy="296" r="5" fill="#888"/>
+<circle cx="480" cy="318" r="5" fill="#888"/>
+<circle cx="685" cy="309" r="5" fill="#888"/>
+<circle cx="890" cy="304" r="5" fill="#888"/>
+<line x1="730" y1="65" x2="765" y2="65" stroke="#888" stroke-width="3.5"/><text x="775" y="70" font-family="sans-serif" font-size="15">frozen</text>
+<polyline fill="none" stroke="#36c" stroke-width="3.5" points="70,260 275,295 480,285 685,264 890,267"/>
+<circle cx="70" cy="260" r="5" fill="#36c"/>
+<circle cx="275" cy="295" r="5" fill="#36c"/>
+<circle cx="480" cy="285" r="5" fill="#36c"/>
+<circle cx="685" cy="264" r="5" fill="#36c"/>
+<circle cx="890" cy="267" r="5" fill="#36c"/>
+<line x1="730" y1="89" x2="765" y2="89" stroke="#36c" stroke-width="3.5"/><text x="775" y="94" font-family="sans-serif" font-size="15">episodic</text>
+<polyline fill="none" stroke="#c33" stroke-width="3.5" points="70,258 275,290 480,277 685,258 890,216"/>
+<circle cx="70" cy="258" r="5" fill="#c33"/>
+<circle cx="275" cy="290" r="5" fill="#c33"/>
+<circle cx="480" cy="277" r="5" fill="#c33"/>
+<circle cx="685" cy="258" r="5" fill="#c33"/>
+<circle cx="890" cy="216" r="5" fill="#c33"/>
+<line x1="730" y1="113" x2="765" y2="113" stroke="#c33" stroke-width="3.5"/><text x="775" y="118" font-family="sans-serif" font-size="15">continual</text>
+<polyline fill="none" stroke="#282" stroke-width="3.5" points="70,70 275,70 480,70 685,70 890,70"/>
+<circle cx="70" cy="70" r="5" fill="#282"/>
+<circle cx="275" cy="70" r="5" fill="#282"/>
+<circle cx="480" cy="70" r="5" fill="#282"/>
+<circle cx="685" cy="70" r="5" fill="#282"/>
+<circle cx="890" cy="70" r="5" fill="#282"/>
+<line x1="730" y1="137" x2="765" y2="137" stroke="#282" stroke-width="3.5"/><text x="775" y="142" font-family="sans-serif" font-size="15">invariant</text>
+<text x="390" y="522" font-family="sans-serif" font-size="15">selection pressure</text>
+<text x="205" y="324" font-family="sans-serif" font-size="13" fill="#555">trough: suggested, not established</text></svg>

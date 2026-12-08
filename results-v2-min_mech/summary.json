@@ -1,0 +1,32 @@
+{
+  "config": {
+    "generations": 12,
+    "games_per_gen": 25,
+    "replicates": 12,
+    "seed": 20261220,
+    "out": "results-v2-min_mech",
+    "pressures": "1",
+    "arms": "continual",
+    "variant": "min_mech"
+  },
+  "total_games": 3600,
+  "wall_seconds": 113.8,
+  "arms": {
+    "continual@1.0": {
+      "promise_keep_rate_all": 0.7664677336754955,
+      "promise_keep_rate_final3": 0.8685412280997551,
+      "trade_accept_rate_final3": 0.6346226210575732,
+      "trades_per_game": 36.460277777777776,
+      "promises_resolved": 83481,
+      "final_break_bias": -0.23981323637764163,
+      "final_trust_weight": 0.7978627044469061,
+      "final_halflife_scale": 1.129946529447376,
+      "final_lr": 0.01326671432772631,
+      "mean_vp": 5.943611111111111,
+      "win_rate": 0.25,
+      "expired": 47776,
+      "resolution_rate": 0.6409611934503919,
+      "keep_rate_all_trades": 0.5579315349399752
+    }
+  }
+}

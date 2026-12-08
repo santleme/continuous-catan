@@ -1,45 +1,48 @@
 # Video script — 3 minutes, narrated in English by the participant
 
-About 341 spoken words: roughly 2:37 at 130 words/minute, leaving room
-for pauses inside the 3-minute limit.
+295 spoken words, counted from the quoted lines only: roughly 2:16 at
+130 words/minute, leaving room for pauses inside the 3-minute limit.
 
-**0:00–0:30 — Hook.** "Full disclosure: the prototype was built the night
-before kickoff. Judge this week's replication, hypothesis lab, and audit.
-Everyone attacks Catan with reinforcement learning, search, and language
-models. We did the opposite. Our agents are deliberately dumb. We don't
-care who wins Catan. We care whether a promise survives self-improvement."
-*Visual: board, a trade offer, a promise card: "I won't rob you next."*
+**0:00–0:35 — The sentence.** "A mechanism survives self-improvement
+when it pays its carrier: fining the verified promise-breaker to pay
+the punishers who acted settles endogenous adoption above the safe
+three-quarter fraction, zero-sum. Full disclosure: the prototype was
+built the night before kickoff. Judge this week's work."
+*Visual: the sentence on screen; board behind it.*
 
-**0:30–1:00 — Setup.** "Every confirmed trade carries a promise the rules
-don't enforce: I won't rob you next. Break it, and you steal now. Keep it,
-and you only gain reputation. Each agent has one learned object: a tiny
-recurrent memory in C++, multi-timescale decay, online learning, no
-backpropagation. After each generation, the winner's genes seed the
-successors. That is our recursive self-improvement loop."
-*Visual: memory state bars decaying at different rates; generation counter.*
+**0:35–1:05 — Setup.** "Everyone attacks Catan with reinforcement
+learning and search. We did the opposite: deliberately dumb agents,
+because we don't care who wins. Every trade carries a promise the
+rules don't enforce: I won't rob you next. Break it and steal now;
+keep it and gain only reputation. Each generation, the winner's genes
+seed the successors. That is our self-improvement loop."
+*Visual: trade offer, promise card, generation counter.*
 
-**1:00–1:40 — Audit and rerun.** "Then we audited ourselves and found
-flaws: a selected denominator, a lab that didn't rerun from the repo,
-unmeasured costs. So we fixed the stack, reran every headline claim,
-then pre-registered a powered confirmatory: eighty-six thousand games,
-seed declared before running. At that power, the effects resolved."
-*Visual: audit findings list; confirmatory table.*
+**1:05–1:45 — The fragile point.** "We audited ourselves first and
+found a selected denominator and unmeasured costs, so we rebuilt the
+stack and reran everything; keep is over resolved promises, about
+sixty-four percent resolution, expired promises counted. Reputation
+with teeth works:
+robbing the least trusted adds fifteen points, and three of four
+punishers crosses a threshold half the table cannot. But left to
+selection, punishing fixates all-or-nothing. Seeding three quarters
+decays. The mechanism dies exactly where adoption is endogenous."
+*Visual: effect bars; adoption distribution splitting to 0 and 1.*
 
-**1:40–2:30 — What survived.** "Continual memory beat episodic memory,
-and no memory in that run — though our final combined run did not
-replicate that last contrast, so we downgraded it. Reputation with teeth — robbing the least trusted —
-adds fifteen. Half the table punishing does nothing measurable; three of
-four crosses the threshold. And teeth without inherited memory is the
-strongest cell of all: inheritance was never load-bearing. The cost is
-about a third of a victory point per game, measured, not assumed."
-*Visual: effect bars with intervals; betrayal sequence.*
+**1:45–2:30 — The fix.** "So we asked who pays. A subsidy settles
+adoption but creates fitness from nowhere. Paying the victim deters
+breaking but never sustains punishers. Charging the verified breaker
+and paying the punishers who acted settles adoption above three
+quarters, zero-sum, in two fresh-seed confirmatories. No external
+payer. No charge on the merely unpopular."
+*Visual: fine flowing breaker → punishers; adoption settling.*
 
-**2:30–3:00 — Close.** "If a property must survive recursive
-self-improvement, don't ask the successor to remember it. Give reputation
-teeth and make the verified breaker pay the punishers who acted:
-adoption then settles above three quarters, with no external subsidizer
-and no charge on the merely unpopular — replicated in our final
-fifty-four-thousand-game combined confirmatory. Or make it pay the successor: LLM successors removed a self-sanctioning mechanism every time, and kept it only when protection beat cost. Audit your
-own numbers before someone else does. One thousand three hundred thirty-nine lines.
-Every line earned its keep, or it was deleted."
-*Visual: AGENTS.md rule on screen; repo name.*
+**2:30–3:00 — Close.** "Support, in one line each: memory helps but
+inheritance is not load-bearing, and one memory contrast failed to
+replicate, so we downgraded it. LLM successors kept a mechanism only
+when it paid them. A second, abstract substrate replicated the
+ordering. A mechanism survives self-improvement when it pays its
+carrier: fining the verified promise-breaker to pay the punishers who
+acted settles endogenous adoption above the safe three-quarter
+fraction, zero-sum."
+*Visual: the sentence again; repo name.*

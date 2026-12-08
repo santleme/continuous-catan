@@ -67,10 +67,13 @@ The combined minimal mechanism replicates (0.823, +12.0 pp, CI
 [+5.7, +18.6]). Teeth cells cost ~0.3 VP/game (5.94–6.02 vs 6.28) and
 trade less (34.5–37.3 vs 37.9/game).
 
-Self-attack: a successor kills this mechanism by resetting memory every
-game or dropping punishment adoption; nothing measured shows a successor
-*choosing* to keep it — persistence here is imposed by the selection loop,
-and that is the honest boundary of the claim.
+Self-attack, now measured: fresh LLM successors under individual-score
+selection removed a mechanism that only sanctioned its holder (18/18),
+maintained one whose expected protection exceeded its maintenance cost
+(12/12), and removed it at high cost (12/12). Evidence briefings and
+realised history did not move choices; private expected value did. This
+does not show successors valuing the collective norm for its own sake,
+and the no-mechanism baseline was contaminated and is not used.
 
 ### Next steps
 

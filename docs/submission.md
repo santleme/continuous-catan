@@ -54,6 +54,12 @@ inheritance is the largest cell (0.859, +15.6 pp, CI [+8.6, +22.7]) —
 inheritance is not load-bearing — and the minimal mechanism replicates
 (+12.0 pp, CI [+5.7, +18.6]), at ~0.3 VP/game cost.
 
+Successor-choice component: LLM successors removed a self-sanctioning
+mechanism 18/18, maintained it 12/12 when expected protection exceeded
+cost, and removed it 12/12 at cost 18; evidence and history did not move
+choices, and no collective-norm valuation is claimed. The no-mechanism
+baseline was contaminated and is not used.
+
 Timeline disclosure: the first prototype and its initial runs were built
 with an AI coding assistant on the night before kickoff (Dec 6–7). The
 fresh-seed replication, hypothesis lab, adversarial audit, stack v2, v2 rerun, and

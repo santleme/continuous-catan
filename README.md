@@ -83,6 +83,20 @@ PYTHONPATH=python .venv/bin/python -m continuous_catan.experiment \
 Game engine: [Catanatron](https://github.com/bcollazo/catanatron)
 (GPL-3.0), used as a library. This project's code is MIT; see `LICENSE`.
 
+## Successor choice (LLM component)
+
+Would a self-modifying successor keep this mechanism if it could edit
+it? Fresh LLM successors chose maintain/weaken/remove under individual-
+score selection. When the mechanism only sanctioned its holder, they
+removed it 18/18. When it also protected the holder and expected
+protection exceeded maintenance cost, they maintained 12/12; at cost 18
+they removed 12/12. Evidence briefings and realised history did not move
+choices; the private expected-value threshold did. This does not show
+successors valuing the collective norm for its own sake, and the
+no-mechanism baseline was contaminated (agents misread an unpaid
+collective proxy as a dividend), so it is reported, not used. Full
+protocol and data: `~/workspace/successor-choice/` (sibling component).
+
 ## Timeline and tools
 
 The first prototype and its initial runs were built with an AI coding

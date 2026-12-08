@@ -35,7 +35,7 @@ about a third of a victory point per game, measured, not assumed."
 
 **2:30–3:00 — Close.** "If a property must survive recursive
 self-improvement, don't ask the successor to remember it. Give reputation
-teeth, adopt it widely, or make the property uneditable — and audit your
+teeth, adopt it widely, or make it pay the successor: LLM successors removed a self-sanctioning mechanism every time, and kept it only when protection beat cost. Audit your
 own numbers before someone else does. One thousand fifty-four lines.
 Every line earned its keep, or it was deleted."
 *Visual: AGENTS.md rule on screen; repo name.*

@@ -1,0 +1,38 @@
+{
+  "config": {
+    "generations": 12,
+    "games_per_gen": 25,
+    "replicates": 16,
+    "seed": 20261229,
+    "out": "results-lab/wave8-endo_self_direct30",
+    "pressures": "1",
+    "arms": "continual",
+    "variant": "endo_self_direct30"
+  },
+  "total_games": 4800,
+  "wall_seconds": 155.5,
+  "arms": {
+    "continual@1.0": {
+      "promise_keep_rate_all": 0.81549044065335,
+      "promise_keep_rate_final3": 0.9525072660915722,
+      "trade_accept_rate_final3": 0.6165090847178121,
+      "trades_per_game": 37.09520833333333,
+      "promises_resolved": 111271,
+      "final_break_bias": -0.37243728890078726,
+      "final_trust_weight": 0.9683076484318723,
+      "final_halflife_scale": 1.228078334525266,
+      "final_lr": 0.012376916677985211,
+      "mean_vp": 5.9785416666666675,
+      "win_rate": 0.25,
+      "expired": 66786,
+      "resolution_rate": 0.6309191963311616,
+      "keep_rate_all_trades": 0.5860423686721096,
+      "adoption_final3": 0.9114583333333334,
+      "punish_acts_per_game": 30.444166666666664,
+      "mechanism_fines_per_game": 9.13325,
+      "mechanism_payouts_per_game": 9.13325,
+      "mechanism_refunds_per_game": 0.0,
+      "mechanism_net_per_game": -3.099372610411896e-18
+    }
+  }
+}

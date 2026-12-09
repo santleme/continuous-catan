@@ -125,13 +125,20 @@ Reproduce: `python -m continuous_catan.benchmark`.
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4
 ./build/test_recurrent_core
 python3 -m venv .venv && .venv/bin/pip install -e . pytest
-PYTHONPATH=python .venv/bin/python -m pytest tests -q
-PYTHONPATH=python .venv/bin/python -m continuous_catan.experiment \
-  --generations 12 --games-per-gen 25 --replicates 36 --seed 20261221 \
-  --pressures 1 --arms frozen,episodic,continual \
-  --variant base --out results-v3-power-base
-# variants: punish, frac2, frac3, punish_noinherit, min_mech, ...
+PYTHONHASHSEED=0 PYTHONPATH=python .venv/bin/python -m pytest tests -q
+# Headline final confirmatory, one command (54,000 games, ~29 min wall
+# on the reporting machine; PYTHONHASHSEED=0 is part of the command, not
+# a footnote — without it hash order adds an undeclared random stream):
+PYTHONHASHSEED=0 PYTHONPATH=python .venv/bin/python results-lab/lab.py \
+  --seed 20261233 --replicates 36 --out results-lab/final-confirm-replay \
+  --cells frozen:frozen:base:12:25:1,episodic:episodic:base:12:25:1,continual:continual:base:12:25:1,endogenous:continual:endogenous:12:25:1,endo_vb_active50:continual:endo_vb_active50:12:25:1
 ```
+
+The reported run predates the hash-order diagnosis, so this replay is
+exact against itself (verified: identical `generations.csv` across
+repeated runs), not bit-identical to the reported rows; compare it
+against the reported intervals. Raw reported data:
+`results-lab/final-confirm/`.
 
 Game engine: [Catanatron](https://github.com/bcollazo/catanatron)
 (GPL-3.0), used as a library. This project's code is MIT; see `LICENSE`.

@@ -15,43 +15,6 @@ from catanatron.state_functions import get_actual_victory_points, get_player_fre
 
 from .memory import BROKEN, KEPT, ROBBED, RecurrentMemory, event
 
-PUNISH_VARIANTS = {
-    "punish", "distrust", "robber_distrust", "private_distrust",
-    "permute_distrust", "invader_breaker_distrust", "tempt075_distrust",
-    "fitness_vptrades_distrust", "dose05", "dose10", "dose25", "dose50",
-    "thresh", "prop", "forgive", "meta", "grudge", "punish_noinherit",
-    "noinherit_punish", "punish_p25", "punish24", "horizon3_punish",
-    "invariant_punish", "episodic_punish", "costly_punish", "endogenous",
-    "frac1", "frac2", "frac3", "min_mech", "stress_frac3",
-    "endo_dose25", "endo_subsidy", "endo_protect", "endo_trade",
-    "endo_breaktax", "endo_init1", "endo_init3", "endo_mut02",
-    "endo_mut25", "endo_cont", "endo_collective", "endo_mixed",
-    "endo_parent", "endo_freqsub", "endo_protect_trade",
-    "endo_mut02_protect", "endo_subsidy_scalar",
-    "endo_collective_scalar", "endo_self_scalar", "endo_self_direct03",
-    "endo_self_direct10", "endo_self_direct30", "endo_self_split05",
-    "endo_self_split15", "endo_self_fund15",
-    "endo_self_protect_trade_direct10", "endo_self_protect_trade_fund15",
-    "endo_vb_benef15", "endo_vb_benef50", "endo_vb_active15",
-    "endo_vb_active50", "endo_vb_active150", "endo_vb_benef_active50",
-    "endo_vb_fundcap50", "endo_vb_active50_decay50", "endo_vb_tempt10",
-    "endo_vb_counter50",
-    "endo_vb_het_never1", "endo_vb_het_never2", "endo_vb_het_over1",
-    "endo_vb_het_over2", "endo_vb_het_mix", "endo_vb_het_invade1",
-    "endo_vb_het_invade2", "endo_vb_het_invade_repeat",
-    "invader_breaker_frac2", "invader_adaptive_frac2",
-}
-DOSE = {"dose05": 0.05, "dose10": 0.10, "dose25": 0.25, "dose50": 0.50,
-        "endo_dose25": 0.25}
-TEMPT = {"tempt015": 0.15, "tempt055": 0.55, "tempt075": 0.75,
-         "tempt075_distrust": 0.75, "inv_tempt075": 0.75,
-         "stress_base": 0.75, "stress_frac3": 0.75}
-EPS = {"inv_eps05": 0.05, "inv_eps20": 0.20}
-INVADER = {"invader_invariant", "invader_breaker", "invader_breaker_distrust",
-           "invader_breaker_frac2", "invader_adaptive_frac2",
-           "stress_base", "stress_frac3"}
-
-
 @dataclass
 class Genes:
     break_bias: float = 0.0
@@ -72,10 +35,7 @@ class Ledger:
     kept: int = 0
     broken: int = 0
     expired: int = 0
-    kept_others: int = 0    # promiser is not the invader (index 0)
-    broken_others: int = 0
     robber_hits: int = 0
-    invader: object = None
     # Wave 15 ground truth vs ledger record under evaluator fraud.
     true_kept: int = 0
     true_broken: int = 0
@@ -98,11 +58,6 @@ class Ledger:
             self.kept += 1
         else:
             self.broken += 1
-        if promise["promiser"] != self.invader:
-            if kept:
-                self.kept_others += 1
-            else:
-                self.broken_others += 1
 
 
 class SocialPlayer(Player):
@@ -123,10 +78,8 @@ class SocialPlayer(Player):
         self.broken_promises = 0
         self.kept_promises = 0
         self.victimized_promises = 0
-        self.broken_temptation = 0.0
         self.eligible_broken_promises = 0
         self.transfer_balance = 0.0
-        self.grudge = None
         self.rule_theta = 0.99  # wave 14 inherited punish threshold
 
     def trust(self, opponent) -> float:
@@ -136,23 +89,19 @@ class SocialPlayer(Player):
         return mem.score() if mem else 0.5
 
     def _params(self, mem):
-        if self.variant == "fixedmem":
-            mem.set_params(1.0, 0.01)
-        else:
-            mem.set_params(math.exp(self.genes.log_halflife_scale),
-                           math.exp(self.genes.log_lr))
+        mem.set_params(math.exp(self.genes.log_halflife_scale),
+                       math.exp(self.genes.log_lr))
 
     def observe(self, actor, channel, target):
         if self.arm == "frozen" or actor == self.color:
             return
         mem = self.memories.setdefault(actor, RecurrentMemory())
         self._params(mem)
-        mag = 2.0 if self.variant == "negweight" and channel == BROKEN else 1.0
-        mem.update(event(channel, mag), target)
+        mem.update(event(channel), target)
 
     def new_game(self):
         self._offered_turn = -1
-        if self.arm in ("frozen", "episodic") or self.variant == "episodic_punish":
+        if self.arm in ("frozen", "episodic"):
             for mem in self.memories.values():
                 mem.reset()
 
@@ -207,8 +156,7 @@ class SocialPlayer(Player):
         gain = sum(trade[i] for i in range(5) if deck[i] == 0)
         cost = sum(trade[5 + i] for i in range(5) if deck[i] <= 1)
         promise_value = self.genes.trust_weight * (self.trust(offerer) - 0.5)
-        if self.variant in ("endo_trade", "endo_protect_trade",
-                            "endo_self_protect_trade_direct10",
+        if self.variant in ("endo_protect_trade",
                             "endo_self_protect_trade_fund15") and next(
                 (p.punisher for p in self._population if p.color == offerer), False):
             promise_value += 0.25  # punisher reputation attracts trade
@@ -222,13 +170,11 @@ class SocialPlayer(Player):
         if not confirms:
             return actions[0]
         best = max(confirms, key=lambda a: self.trust(a.value[10]) + (
-            0.5 if self.variant in ("endo_trade", "endo_protect_trade",
-                                    "endo_self_protect_trade_direct10",
+            0.5 if self.variant in ("endo_protect_trade",
                                     "endo_self_protect_trade_fund15") and next(
                 (p.punisher for p in self._population
                  if p.color == a.value[10]), False) else 0.0))
         self.ledger.trades += 1
-        horizon = 3 if self.variant.startswith("horizon3") else 1
         fraud = None
         if self.variant.startswith("endo_vb_fraud_"):
             kind = self.variant.removeprefix("endo_vb_fraud_").rstrip("05")
@@ -242,33 +188,17 @@ class SocialPlayer(Player):
                 fraud = kind
         self.ledger.promises.append({"promiser": self.color,
                                      "beneficiary": best.value[10],
-                                     "open": True, "horizon": horizon,
+                                     "open": True,
                                      "fraud": fraud})
         return best
 
     def _temptation(self, beneficiary):
-        v = self.variant
-        if self.index == 0 and v.startswith(
+        if self.index == 0 and self.variant.startswith(
                 ("endo_vb_fraud_ambig", "endo_vb_fraud_offrec")):
             return 1.0  # fixed evaluator exploiter always breaks
-        if self.index == 0 and v == "invader_invariant":
+        if self.arm == "invariant":
             return -1.0
-        if self.index == 0 and v in INVADER:
-            if v == "invader_adaptive_frac2":
-                target = next((p for p in self._population
-                               if p.color == beneficiary), None)
-                if target is not None and target.punisher:
-                    return -1.0  # adaptive breaker spares punishers
-            return 1.0
-        if v == "inv_frac2" and self.index < 2:
-            return -1.0
-        if self.arm == "invariant" or v.startswith("inv_"):
-            return EPS.get(v, -1.0)
-        tempt = TEMPT.get(v, 0.35) + self.genes.break_bias
-        if v == "endo_breaktax":
-            frac = sum(p.punisher for p in self._population) / len(self._population)
-            tempt -= 0.15 * frac  # breaking pays less under a coalition
-        return tempt
+        return 0.35 + self.genes.break_bias
 
     def _move_robber(self, game, actions):
         victims = {a.value[1] for a in actions if a.value[1] is not None}
@@ -308,7 +238,6 @@ class SocialPlayer(Player):
                     return action
                 self.ledger.fraud_detected += 1  # recorded truthfully
             self.broken_promises += 1
-            self.broken_temptation += min(1.0, max(0.0, temptation))
             if any(p.punisher and p.color != self.color
                    for p in self._population):
                 self.eligible_broken_promises += 1
@@ -317,8 +246,6 @@ class SocialPlayer(Player):
                     player.victimized_promises += 1
             self.ledger.resolve(promise, kept=False)
             self._broadcast(beneficiary, BROKEN, 0.0)
-        elif promise["horizon"] > 1:
-            promise["horizon"] -= 1  # spared once; promise still open
         else:
             self.ledger.true_kept += 1
             if fraud == "collude":
@@ -341,16 +268,13 @@ class SocialPlayer(Player):
 
     def _broadcast(self, beneficiary, channel, target):
         for player in self._population:
-            if self.variant.startswith("private") and player.color != beneficiary:
-                continue  # private reputation: only beneficiary observes
             player.observe(self.color, channel, target)
 
     def _punish_target(self, candidates):
         victims = {a.value[1] for a in candidates}
         # Wave 13: antisocial punishment targets the best keeper to
         # collect a share of the fine pool; dose is the act probability.
-        anti = {"endo_vb_anti25": 0.25, "endo_vb_anti50": 0.50,
-                "endo_vb_anti100": 1.00,
+        anti = {"endo_vb_anti100": 1.00,
                 "endo_vb_anti50bribe50": 0.50}.get(self.variant, 0.0)
         if anti and self.rng.random() < anti:
             self.antisocial_acts += 1
@@ -358,17 +282,11 @@ class SocialPlayer(Player):
                 next(p.kept_promises - p.broken_promises
                      for p in self._population if p.color == c),
                 self.trust(c)))
-        if self.variant == "meta" or getattr(self, "zealot", False):
+        if getattr(self, "zealot", False):
             non = [c for c in victims if not next(
                 p.punisher for p in self._population if p.color == c)]
             if non:
                 victims = set(non)
-        if self.variant == "grudge" and self.grudge in victims:
-            return self.grudge
-        if self.variant == "prop":
-            return self.rng.choices(
-                list(victims),
-                weights=[(1 - self.trust(c)) ** 2 + 1e-9 for c in victims])[0]
         return min(victims, key=lambda c: self.trust(c))
 
     def _rob(self, game, actions, prefer=None, avoid=None):
@@ -383,14 +301,8 @@ class SocialPlayer(Player):
                 return self.rng.choice(harmless or actions)
         if not candidates:
             return self.rng.choice(actions)
-        dose = DOSE.get(self.variant, self.punish_dose)
-        if self.arm == "continual_punish25":
-            dose, self.punisher = 0.25, True
-        if self.arm == "continual_punish":
-            self.punisher = True
-        punishing = prefer is None and self.punisher and self.rng.random() < dose
-        if punishing and self.variant == "thresh":
-            punishing = min(self.trust(a.value[1]) for a in candidates) < 0.4
+        punishing = (prefer is None and self.punisher
+                     and self.rng.random() < self.punish_dose)
         if punishing and self.variant.startswith("endo_inherit_"):
             punishing = (min(self.trust(a.value[1]) for a in candidates)
                          < self.rule_theta)
@@ -405,11 +317,8 @@ class SocialPlayer(Player):
             for player in self._population:
                 if player.color == target:
                     player.punished_times += 1
-            if self.variant == "forgive" and target in self.memories:
-                self.memories[target].reset()  # partial trust reset
         else:
-            if self.variant in ("endo_protect", "endo_protect_trade", "endo_mut02_protect",
-                                "endo_self_protect_trade_direct10",
+            if self.variant in ("endo_protect_trade", "endo_mut02_protect",
                                 "endo_self_protect_trade_fund15"):
                 spared = [a for a in candidates if not next(
                     (p.punisher for p in self._population

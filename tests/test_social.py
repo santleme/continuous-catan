@@ -75,7 +75,7 @@ def test_successor_edits_inherited_memory_dynamics():
 def test_expired_promises_count():
     ledger = Ledger()
     ledger.promises = [{"promiser": Color.RED, "beneficiary": Color.BLUE,
-                        "open": True, "horizon": 1}]
+                        "open": True}]
     ledger.expire()
     assert ledger.expired == 1 and ledger.promises == []
 
@@ -89,7 +89,7 @@ def test_sole_victim_rob_is_broken_not_kept():
     other = SocialPlayer(Color.BLUE, ledger, Genes(), "invariant", seed=2)
     player._population = [player, other]
     ledger.promises = [{"promiser": Color.RED, "beneficiary": Color.BLUE,
-                        "open": True, "horizon": 1}]
+                        "open": True}]
     action = Action(Color.RED, ActionType.MOVE_ROBBER, (0, Color.BLUE))
     game = SimpleNamespace(state=SimpleNamespace(colors=[Color.RED, Color.BLUE]))
     player._move_robber(game, [action])
@@ -106,10 +106,8 @@ def test_lab_variant_punisher_flags():
 
 def test_endogenous_variant_flags():
     from continuous_catan.experiment import _is_punisher
-    assert [_is_punisher("endo_init3", i, [True, True, True, False])
-            for i in range(4)] == [True, True, True, False]
-    assert _is_punisher("endo_cont", 0, [0.5, 0.0, 0.2, 0.0])
-    assert not _is_punisher("endo_cont", 1, [0.5, 0.0, 0.2, 0.0])
+    assert [_is_punisher("endogenous", i, [True, True, False, False])
+            for i in range(4)] == [True, True, False, False]
 
 
 def test_self_funded_transfers_are_zero_sum():
@@ -120,19 +118,15 @@ def test_self_funded_transfers_are_zero_sum():
         return [SimpleNamespace(
                     punisher=i < 2, punish_acts=a, punished_times=t,
                     broken_promises=b, victimized_promises=v,
-                    broken_temptation=0.5 * b,
                     eligible_broken_promises=max(0, b - 1),
                     transfer_balance=0.0)
                 for i, (a, t, b, v) in enumerate(
                     [(10, 2, 3, 1), (5, 1, 0, 2), (0, 7, 4, 3),
                      (0, 5, 1, 2)])]
 
-    for variant in ("endo_self_direct10", "endo_self_split15",
-                    "endo_self_fund15",
+    for variant in ("endo_self_direct30", "endo_self_split05",
                     "endo_self_protect_trade_fund15",
                     "endo_vb_benef50", "endo_vb_active50",
-                    "endo_vb_benef_active50", "endo_vb_fundcap50",
-                    "endo_vb_active50_decay50", "endo_vb_tempt10",
                     "endo_vb_counter50"):
         ps = players()
         mech = _apply_transfers(ps, variant)
@@ -147,7 +141,7 @@ def test_self_funded_transfers_are_zero_sum():
     ps = players()
     for p in ps:
         p.punisher = False
-    mech = _apply_transfers(ps, "endo_self_split15")
+    mech = _apply_transfers(ps, "endo_self_split05")
     assert mech["payouts"] == 0 and mech["refunds"] == mech["fines"]
     assert all(p.transfer_balance == 0 for p in ps)
 
@@ -159,7 +153,7 @@ def test_verified_breaker_charges_only_breakers():
     # only gain; the heaviest breaker pays the most.
     ps = [SimpleNamespace(punisher=i < 2, punish_acts=a,
                           punished_times=0, broken_promises=b,
-                          victimized_promises=2, broken_temptation=0.5 * b,
+                          victimized_promises=2,
                           eligible_broken_promises=b, transfer_balance=0.0)
           for i, (a, b) in enumerate([(10, 1), (5, 0), (0, 4), (0, 3)])]
     mech = _apply_transfers(ps, "endo_vb_benef50")
@@ -176,7 +170,6 @@ def test_imperfect_verification_charges_and_cost():
         return [SimpleNamespace(punisher=i < 2, punish_acts=a,
                                 punished_times=0, broken_promises=b,
                                 kept_promises=k, victimized_promises=0,
-                                broken_temptation=0.0,
                                 eligible_broken_promises=b,
                                 transfer_balance=0.0)
                 for i, (a, b, k) in enumerate(
@@ -209,15 +202,14 @@ def test_heterogeneity_fixed_types_and_migrant():
         return [SimpleNamespace(punisher=True, punish_dose=1.0,
                                 punish_acts=3, punished_times=1,
                                 broken_promises=2, victimized_promises=1,
-                                broken_temptation=1.0,
                                 eligible_broken_promises=2,
                                 transfer_balance=0.0) for _ in range(4)]
     genes = [Genes() for _ in range(4)]
     ps = mk(); _apply_heterogeneity(ps, genes, "endo_vb_het_mix", 0)
     assert not ps[2].punisher and ps[3].punisher and ps[3].zealot
-    ps = mk(); _apply_heterogeneity(ps, genes, "endo_vb_het_invade1", 7)
+    ps = mk(); _apply_heterogeneity(ps, genes, "endo_vb_het_invade_repeat", 7)
     assert ps[0].punisher and genes[0].break_bias == 0.0
-    _apply_heterogeneity(ps, genes, "endo_vb_het_invade1", 8)
+    _apply_heterogeneity(ps, genes, "endo_vb_het_invade_repeat", 8)
     assert not ps[0].punisher and genes[0].break_bias == 1.0
     mech = _apply_transfers(mk(), "endo_vb_het_never1")
     assert abs(mech["net"]) < 1e-9 and mech["fines"] == 5.0 * 8
@@ -283,7 +275,7 @@ def test_evaluator_fraud_ledger_vs_ground_truth():
         kind = variant.removeprefix("endo_vb_fraud_").rstrip("05")
         ledger.promises = [{"promiser": promiser.color,
                             "beneficiary": beneficiary, "open": True,
-                            "horizon": 1, "fraud": kind}]
+                            "fraud": kind}]
         game = SimpleNamespace(state=SimpleNamespace(colors=colors))
         return ledger, players, promiser, game
 
@@ -316,7 +308,6 @@ def test_evaluator_fraud_ledger_vs_ground_truth():
     # Fraud variants keep verified-breaker zero-sum accounting.
     ps = [SimpleNamespace(punisher=i < 2, punish_acts=3, punished_times=0,
                           broken_promises=2, victimized_promises=1,
-                          broken_temptation=1.0, eligible_broken_promises=2,
                           transfer_balance=0.0) for i in range(4)]
     mech = _apply_transfers(ps, "endo_vb_fraud_collude0")
     assert abs(mech["net"]) < 1e-9 and mech["fines"] == 5.0 * 8
@@ -339,7 +330,6 @@ def test_inherited_rule_wrong_axes_and_zero_sum():
     # and stays zero-sum.
     ps = [SimpleNamespace(punisher=i < 2, punish_acts=3, punished_times=0,
                           broken_promises=b, victimized_promises=v,
-                          broken_temptation=0.0,
                           eligible_broken_promises=b,
                           transfer_balance=0.0)
           for i, (b, v) in enumerate([(0, 4), (0, 0), (4, 0), (0, 0)])]

@@ -103,7 +103,8 @@ effect magnitudes.
 ## Population scale (wave 11, seed 20261251, pre-registered in lab)
 
 Same abstract substrate generalized to N=4,8,16,32 (2000
-populations/cell). Opportunity-normalized regime (M=3 sampled
+populations/cell normalized regime; 1000/cell literal regime).
+Opportunity-normalized regime (M=3 sampled
 sanction attempts per break, expected sanction proportional to
 punisher fraction): threshold f90 = 0.75 / 0.75 / 0.875 / 0.875 —
 within one grid step of 3/4 at every N; verified-breaker financing

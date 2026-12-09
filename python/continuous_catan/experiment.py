@@ -176,7 +176,7 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
 
 
 def _apply_heterogeneity(players, genes, variant, generation):
-    """Wave 10 fixed types and migrant; see docs/hypothesis-lab.md."""
+    """Wave 10 fixed types and migrant; see docs/record.md."""
     kind = variant.removeprefix("endo_vb_het_")
     never = {"never1": [3], "mix": [2]}.get(kind, [])
     zealot = {"over1": [3], "mix": [3]}.get(kind, [])
@@ -230,7 +230,7 @@ def _fraud_indices(variant):
 
 
 def _inherit_rule(variant):
-    """Wave 14 inherited rule state; see docs/hypothesis-lab.md."""
+    """Wave 14 inherited rule state; see docs/record.md."""
     if not variant.startswith("endo_inherit_"):
         return None, None, None
     rest = variant.removeprefix("endo_inherit_")

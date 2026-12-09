@@ -38,7 +38,7 @@ settles but creates fitness from nowhere; paying only the beneficiary
 does not settle adoption. Teeth/threshold: least-trusted targeting
 +9.5 pp keep/trades; 3/4 established, 2/4 inconclusive.
 
-Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in the external-validation and successor-choice docs in the repo.
+Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in `docs/record.md` in the repo.
 
 Negatives: continual > frozen did not replicate at criterion
 (+8.7 pp [-1.3, +18.9]), downgraded; frozen run range ~0.41–0.60;

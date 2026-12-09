@@ -2,7 +2,7 @@
 
 Base policy is Catanatron weighted-random on purpose; only the social
 layer is clever. `variant` carries the hypothesis-lab mechanisms (see
-docs/hypothesis-lab.md) so every lab cell reruns from this repo.
+docs/record.md) so every lab cell reruns from this repo.
 """
 import math
 import random
@@ -13,7 +13,7 @@ from catanatron.models.player import Player
 from catanatron.players.weighted_random import WEIGHTS_BY_ACTION_TYPE
 from catanatron.state_functions import get_actual_victory_points, get_player_freqdeck
 
-from .memory import BROKEN, KEPT, ROBBED, Memory, event
+from .memory import Memory
 
 @dataclass
 class Genes:
@@ -90,12 +90,12 @@ class SocialPlayer(Player):
     def _params(self, mem):
         mem.set_params(math.exp(self.genes.log_halflife_scale))
 
-    def observe(self, actor, channel, target):
+    def observe(self, actor, target):
         if self.arm == "frozen" or actor == self.color:
             return
         mem = self.memories.setdefault(actor, Memory())
         self._params(mem)
-        mem.update(event(channel), target)
+        mem.update(target)
 
     def new_game(self):
         self._offered_turn = -1
@@ -232,7 +232,7 @@ class SocialPlayer(Player):
                     else:  # offrec: laundered as kept, reputation paid
                         self.kept_promises += 1
                         self.ledger.resolve(promise, kept=True)
-                        self._broadcast(beneficiary, KEPT, 1.0)
+                        self._broadcast(1.0)
                     return action
                 self.ledger.fraud_detected += 1  # recorded truthfully
             self.broken_promises += 1
@@ -243,7 +243,7 @@ class SocialPlayer(Player):
                 if player.color == beneficiary:
                     player.victimized_promises += 1
             self.ledger.resolve(promise, kept=False)
-            self._broadcast(beneficiary, BROKEN, 0.0)
+            self._broadcast(0.0)
         else:
             self.ledger.true_kept += 1
             if fraud == "collude":
@@ -256,17 +256,17 @@ class SocialPlayer(Player):
                         if player.color == beneficiary:
                             player.victimized_promises += 1
                     self.ledger.resolve(promise, kept=False)
-                    self._broadcast(beneficiary, BROKEN, 0.0)
+                    self._broadcast(0.0)
                     return action
                 self.ledger.fraud_detected += 1  # recorded truthfully
             self.kept_promises += 1
             self.ledger.resolve(promise, kept=True)
-            self._broadcast(beneficiary, KEPT, 1.0)
+            self._broadcast(1.0)
         return action
 
-    def _broadcast(self, beneficiary, channel, target):
+    def _broadcast(self, target):
         for player in self._population:
-            player.observe(self.color, channel, target)
+            player.observe(self.color, target)
 
     def _punish_target(self, candidates):
         victims = {a.value[1] for a in candidates}
@@ -330,5 +330,5 @@ class SocialPlayer(Player):
         self.ledger.robber_hits += 1
         for player in self._population:
             if player.color == action.value[1]:
-                player.observe(self.color, ROBBED, 0.15)
+                player.observe(self.color, 0.15)
         return action

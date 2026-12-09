@@ -55,7 +55,7 @@ settles it alone, zero-sum.
 
 ### Support
 
-Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in the external-validation and successor-choice docs in the repo.
+Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in `docs/record.md` in the repo.
 
 ### Negatives and downgrades
 
@@ -76,4 +76,4 @@ Timeline: prototype built with an AI coding assistant the night before
 kickoff (Dec 6–7); replication, audit, stack v2, waves 7–15,
 successor-choice, external validation, and the final confirmatory,
 done during hackathon week, are what we ask to be judged.
-github.com/santleme/continuous-catan (1,218 lines core, tests, AGENTS.md).
+github.com/santleme/continuous-catan (1,214 lines core, tests, AGENTS.md).

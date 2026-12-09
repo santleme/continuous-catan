@@ -6,14 +6,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 from catanatron import Color
 
 from continuous_catan.agent import Genes, Ledger, SocialPlayer
-from continuous_catan.memory import BROKEN, KEPT, Memory, event
+from continuous_catan.memory import Memory
 
 
 def test_memory_learns_and_inherits():
     mem = Memory()
     assert abs(mem.score() - 0.5) < 1e-9
     for _ in range(20):
-        mem.update(event(KEPT), 1.0)
+        mem.update(1.0)
     trusted = mem.score()
     assert trusted > 0.75
     snap = mem.snapshot()
@@ -22,7 +22,7 @@ def test_memory_learns_and_inherits():
     mem.restore(snap)
     assert abs(mem.score() - trusted) < 1e-12
     for _ in range(10):
-        mem.update(event(BROKEN), 0.0)
+        mem.update(0.0)
     assert mem.score() < trusted - 0.15
 
 
@@ -31,7 +31,7 @@ def test_frozen_arm_has_no_reputation():
     player = SocialPlayer(Color.RED, ledger, Genes(), "frozen", seed=1)
     player._population = [player]
     for _ in range(30):
-        player.observe(Color.BLUE, BROKEN, 0.0)
+        player.observe(Color.BLUE, 0.0)
     assert player.trust(Color.BLUE) == 0.5
 
 
@@ -39,7 +39,7 @@ def test_episodic_memory_resets_between_games():
     ledger = Ledger()
     player = SocialPlayer(Color.RED, ledger, Genes(), "episodic", seed=1)
     for _ in range(20):
-        player.observe(Color.BLUE, KEPT, 1.0)
+        player.observe(Color.BLUE, 1.0)
     assert player.trust(Color.BLUE) > 0.75
     player.new_game()
     assert abs(player.trust(Color.BLUE) - 0.5) < 1e-9
@@ -49,7 +49,7 @@ def test_continual_memory_survives_new_game():
     ledger = Ledger()
     player = SocialPlayer(Color.RED, ledger, Genes(), "continual", seed=1)
     for _ in range(20):
-        player.observe(Color.BLUE, KEPT, 1.0)
+        player.observe(Color.BLUE, 1.0)
     before = player.trust(Color.BLUE)
     player.new_game()
     assert player.trust(Color.BLUE) == before
@@ -60,15 +60,15 @@ def test_successor_edits_inherited_memory_dynamics():
     ledger = Ledger()
     parent = SocialPlayer(Color.RED, ledger, Genes(), "continual", seed=1)
     for _ in range(20):
-        parent.observe(Color.BLUE, KEPT, 1.0)
+        parent.observe(Color.BLUE, 1.0)
     snap = parent.snapshot_memories()
     child = SocialPlayer(
         Color.RED, ledger,
         Genes(log_halflife_scale=math.log(0.05)), "continual", seed=2)
     child.restore_memories(snap)
     for _ in range(3):
-        parent.observe(Color.BLUE, BROKEN, 0.0)
-        child.observe(Color.BLUE, BROKEN, 0.0)
+        parent.observe(Color.BLUE, 0.0)
+        child.observe(Color.BLUE, 0.0)
     assert child.trust(Color.BLUE) < parent.trust(Color.BLUE)
 
 
@@ -338,3 +338,10 @@ def test_inherited_rule_wrong_axes_and_zero_sum():
     assert ps[0].transfer_balance == 20.0  # beneficiary, not punisher
     assert ps[1].transfer_balance == 0.0   # punisher who acted: unpaid
     assert ps[2].transfer_balance == -20.0
+
+
+def test_main_reproduce_command_only_claim_cells():
+    readme = (Path(__file__).resolve().parents[1] / "README.md").read_text()
+    command = readme.split("--cells ", 1)[1].splitlines()[0]
+    assert command == ("endogenous:continual:endogenous:12:25:1,"
+                       "endo_vb_active50:continual:endo_vb_active50:12:25:1")

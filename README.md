@@ -45,7 +45,7 @@ dashed line is the safe fraction 3/4 (36 populations/cell).*
 
 ## Support
 
-Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in `docs/external-validation.md` and `docs/successor-choice.md`.
+Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in `docs/record.md`.
 
 ## Negatives and downgrades
 
@@ -60,8 +60,7 @@ Support: replicated outside Catan and kept by successors only when it pays its c
 - Invariant is 1.000 by construction; not evidence.
 - Punishment/reciprocity are established game theory (Sigmund et al.,
   Nature 2010); measured here is which financing design settles
-  enforcement under successor selection. Lethal questions:
-  `docs/judge-qa.md`; full record: `docs/hypothesis-lab.md`.
+  enforcement under successor selection. Lethal questions and full record: `docs/record.md`.
 
 ## Reproduce
 
@@ -73,14 +72,18 @@ python3 -m venv .venv && .venv/bin/pip install -e . pytest
 PYTHONHASHSEED=0 PYTHONPATH=python .venv/bin/python -m pytest tests -q
 PYTHONHASHSEED=0 PYTHONPATH=python .venv/bin/python results-lab/lab.py \
   --seed 20261233 --replicates 36 --out results-lab/final-confirm-replay \
-  --cells frozen:frozen:base:12:25:1,episodic:episodic:base:12:25:1,continual:continual:base:12:25:1,endogenous:continual:endogenous:12:25:1,endo_vb_active50:continual:endo_vb_active50:12:25:1
+  --cells endogenous:continual:endogenous:12:25:1,endo_vb_active50:continual:endo_vb_active50:12:25:1
 ```
 
-54,000 games, ~29 min (smoke first: `--replicates 1`, 1,500 games).
+21,600 games, ~12 min (smoke first: `--replicates 1`, 600 games).
+This is the claim contrast only: no-fine endogenous control vs
+verified-breaker fine. The frozen/episodic/continual/invariant arms
+are out of the main command; their negatives stay recorded above and
+in `docs/record.md`, and their code stays for audit.
 Reported run predates the hash-order diagnosis and used a C++
 recurrent memory since deleted after a scalar-memory ablation left
 the main contrast intact (adoption +44.9 pp, keep/trades +18.9 pp;
-`docs/hypothesis-lab.md`): replay runs the scalar memory and is
+`docs/record.md`): replay runs the scalar memory and is
 compared against reported intervals.
 Raw data: `results-lab/final-confirm/`. Engine:
 [Catanatron](https://github.com/bcollazo/catanatron) (GPL-3.0), library
@@ -92,4 +95,4 @@ Prototype built with an AI coding assistant the night before kickoff
 (Dec 6–7, 2026). Replication, audit, stack v2, waves 7–15,
 successor-choice, external validation, and the final confirmatory,
 done during hackathon week, are the work submitted for judging.
-1,218 lines of core code, tests, and AGENTS.md.
+1,214 lines of core code, tests, and AGENTS.md.

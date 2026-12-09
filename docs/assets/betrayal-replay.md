@@ -2,7 +2,7 @@
 
 One `continual_punish` game, event log extracted by wrapping promise
 confirmation, promise resolution, and robber moves. This is an illustration
-for the video, not evidence; the evidence is in the powered confirmatory (`results-v3-power-*/`, docs/hypothesis-lab.md).
+for the video, not evidence; the evidence is in the powered confirmatory (`results-v3-power-*/`, docs/record.md).
 
 | Event # | What happened |
 |---|---|

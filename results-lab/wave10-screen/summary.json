@@ -1,0 +1,1556 @@
+{
+  "seed": 20261235,
+  "replicates": 12,
+  "total_games": 64800,
+  "wall_seconds": 4397.4,
+  "cells": {
+    "endogenous": {
+      "0": {
+        "keep_final75": 0.9100473435034192,
+        "trades_per_game": 31.533333333333335,
+        "mean_vp": 6.113333333333333,
+        "final_break_bias": -0.24670918474961634,
+        "keep_others": 0.9100473435034192
+      },
+      "1": {
+        "keep_final75": 0.526060606060606,
+        "trades_per_game": 35.486666666666665,
+        "mean_vp": 5.906666666666666,
+        "final_break_bias": 0.11709876583370547,
+        "keep_others": 0.526060606060606
+      },
+      "2": {
+        "keep_final75": 0.7589796980739199,
+        "trades_per_game": 35.14333333333333,
+        "mean_vp": 6.233333333333333,
+        "final_break_bias": -0.12006067452552495,
+        "keep_others": 0.7589796980739199
+      },
+      "3": {
+        "keep_final75": 0.6473029045643154,
+        "trades_per_game": 25.196666666666665,
+        "mean_vp": 5.836666666666667,
+        "final_break_bias": 0.006112299569941987,
+        "keep_others": 0.6473029045643154
+      },
+      "4": {
+        "keep_final75": 0.7540983606557377,
+        "trades_per_game": 33.626666666666665,
+        "mean_vp": 6.346666666666667,
+        "final_break_bias": -0.11487470525752592,
+        "keep_others": 0.7540983606557377
+      },
+      "5": {
+        "keep_final75": 0.9433091628213579,
+        "trades_per_game": 27.876666666666665,
+        "mean_vp": 6.09,
+        "final_break_bias": -0.3216231083853274,
+        "keep_others": 0.9433091628213579
+      },
+      "6": {
+        "keep_final75": 0.62088772845953,
+        "trades_per_game": 39.43666666666667,
+        "mean_vp": 6.246666666666667,
+        "final_break_bias": 0.03742954704495211,
+        "keep_others": 0.62088772845953
+      },
+      "7": {
+        "keep_final75": 0.9076664801343033,
+        "trades_per_game": 35.06333333333333,
+        "mean_vp": 5.996666666666667,
+        "final_break_bias": -0.255015775667442,
+        "keep_others": 0.9076664801343033
+      },
+      "8": {
+        "keep_final75": 0.5671554252199413,
+        "trades_per_game": 37.776666666666664,
+        "mean_vp": 6.37,
+        "final_break_bias": 0.09266319310130647,
+        "keep_others": 0.5671554252199413
+      },
+      "9": {
+        "keep_final75": 0.9077277970011534,
+        "trades_per_game": 40.07333333333333,
+        "mean_vp": 5.92,
+        "final_break_bias": -0.2695248448598884,
+        "keep_others": 0.9077277970011534
+      },
+      "10": {
+        "keep_final75": 0.9679695982627579,
+        "trades_per_game": 37.82,
+        "mean_vp": 5.863333333333333,
+        "final_break_bias": -0.3457580216740983,
+        "keep_others": 0.9679695982627579
+      },
+      "11": {
+        "keep_final75": 0.99900149775337,
+        "trades_per_game": 39.51,
+        "mean_vp": 6.286666666666666,
+        "final_break_bias": -0.4483403720186407,
+        "keep_others": 0.99900149775337
+      }
+    },
+    "perfect": {
+      "0": {
+        "keep_final75": 0.9499715747583855,
+        "trades_per_game": 31.81,
+        "mean_vp": 6.053333333333334,
+        "final_break_bias": -0.30288838178667843,
+        "keep_others": 0.9499715747583855
+      },
+      "1": {
+        "keep_final75": 0.9915700737618546,
+        "trades_per_game": 39.31333333333333,
+        "mean_vp": 6.1,
+        "final_break_bias": -0.42649990605603266,
+        "keep_others": 0.9915700737618546
+      },
+      "2": {
+        "keep_final75": 0.4370179948586118,
+        "trades_per_game": 11.46,
+        "mean_vp": 5.873333333333334,
+        "final_break_bias": 0.2413168236814638,
+        "keep_others": 0.4370179948586118
+      },
+      "3": {
+        "keep_final75": 1.0,
+        "trades_per_game": 34.07666666666667,
+        "mean_vp": 6.220000000000001,
+        "final_break_bias": -0.4992465657906081,
+        "keep_others": 1.0
+      },
+      "4": {
+        "keep_final75": 0.994535519125683,
+        "trades_per_game": 25.403333333333332,
+        "mean_vp": 5.763333333333334,
+        "final_break_bias": -0.3941967849777434,
+        "keep_others": 0.994535519125683
+      },
+      "5": {
+        "keep_final75": 0.9807177289769684,
+        "trades_per_game": 39.20666666666666,
+        "mean_vp": 6.123333333333333,
+        "final_break_bias": -0.3975895454122,
+        "keep_others": 0.9807177289769684
+      },
+      "6": {
+        "keep_final75": 0.2889944576405384,
+        "trades_per_game": 24.826666666666668,
+        "mean_vp": 6.033333333333333,
+        "final_break_bias": 0.3304415301714955,
+        "keep_others": 0.2889944576405384
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 28.11,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.5599571346117214,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.8305084745762712,
+        "trades_per_game": 32.49666666666667,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.18331895523043854,
+        "keep_others": 0.8305084745762712
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.60666666666667,
+        "mean_vp": 6.0,
+        "final_break_bias": -0.5315764150729876,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9743729552889858,
+        "trades_per_game": 35.17333333333333,
+        "mean_vp": 5.86,
+        "final_break_bias": -0.3825445642234827,
+        "keep_others": 0.9743729552889858
+      },
+      "11": {
+        "keep_final75": 0.9907223326706428,
+        "trades_per_game": 29.256666666666668,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.4079298762164967,
+        "keep_others": 0.9907223326706428
+      }
+    },
+    "fp01": {
+      "0": {
+        "keep_final75": 0.9499715747583855,
+        "trades_per_game": 31.81,
+        "mean_vp": 6.053333333333334,
+        "final_break_bias": -0.30288838178667843,
+        "keep_others": 0.9499715747583855
+      },
+      "1": {
+        "keep_final75": 0.9915700737618546,
+        "trades_per_game": 39.31333333333333,
+        "mean_vp": 6.1,
+        "final_break_bias": -0.42649990605603266,
+        "keep_others": 0.9915700737618546
+      },
+      "2": {
+        "keep_final75": 0.4370179948586118,
+        "trades_per_game": 11.46,
+        "mean_vp": 5.873333333333334,
+        "final_break_bias": 0.2413168236814638,
+        "keep_others": 0.4370179948586118
+      },
+      "3": {
+        "keep_final75": 0.9975683890577508,
+        "trades_per_game": 33.653333333333336,
+        "mean_vp": 5.953333333333333,
+        "final_break_bias": -0.516036144963786,
+        "keep_others": 0.9975683890577508
+      },
+      "4": {
+        "keep_final75": 0.994535519125683,
+        "trades_per_game": 25.403333333333332,
+        "mean_vp": 5.763333333333334,
+        "final_break_bias": -0.3941967849777434,
+        "keep_others": 0.994535519125683
+      },
+      "5": {
+        "keep_final75": 0.9935672514619883,
+        "trades_per_game": 37.61666666666667,
+        "mean_vp": 5.843333333333333,
+        "final_break_bias": -0.4612586063139689,
+        "keep_others": 0.9935672514619883
+      },
+      "6": {
+        "keep_final75": 0.2889944576405384,
+        "trades_per_game": 24.826666666666668,
+        "mean_vp": 6.033333333333333,
+        "final_break_bias": 0.3304415301714955,
+        "keep_others": 0.2889944576405384
+      },
+      "7": {
+        "keep_final75": 0.9993894993894994,
+        "trades_per_game": 28.606666666666666,
+        "mean_vp": 6.003333333333333,
+        "final_break_bias": -0.41284452349547124,
+        "keep_others": 0.9993894993894994
+      },
+      "8": {
+        "keep_final75": 0.8305084745762712,
+        "trades_per_game": 32.49666666666667,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.18331895523043854,
+        "keep_others": 0.8305084745762712
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.60666666666667,
+        "mean_vp": 6.0,
+        "final_break_bias": -0.5315764150729876,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9828277046365197,
+        "trades_per_game": 27.803333333333335,
+        "mean_vp": 5.833333333333333,
+        "final_break_bias": -0.38061444654009674,
+        "keep_others": 0.9828277046365197
+      },
+      "11": {
+        "keep_final75": 0.9973297730307076,
+        "trades_per_game": 28.213333333333335,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.44042246067356317,
+        "keep_others": 0.9973297730307076
+      }
+    },
+    "fp03": {
+      "0": {
+        "keep_final75": 0.9862357869539198,
+        "trades_per_game": 31.65,
+        "mean_vp": 6.013333333333334,
+        "final_break_bias": -0.37271705765363033,
+        "keep_others": 0.9862357869539198
+      },
+      "1": {
+        "keep_final75": 0.9915700737618546,
+        "trades_per_game": 39.31333333333333,
+        "mean_vp": 6.1,
+        "final_break_bias": -0.42649990605603266,
+        "keep_others": 0.9915700737618546
+      },
+      "2": {
+        "keep_final75": 0.4370179948586118,
+        "trades_per_game": 11.46,
+        "mean_vp": 5.873333333333334,
+        "final_break_bias": 0.2413168236814638,
+        "keep_others": 0.4370179948586118
+      },
+      "3": {
+        "keep_final75": 0.9975683890577508,
+        "trades_per_game": 33.653333333333336,
+        "mean_vp": 5.953333333333333,
+        "final_break_bias": -0.516036144963786,
+        "keep_others": 0.9975683890577508
+      },
+      "4": {
+        "keep_final75": 0.9994453688297282,
+        "trades_per_game": 29.956666666666667,
+        "mean_vp": 6.1466666666666665,
+        "final_break_bias": -0.4655199313690716,
+        "keep_others": 0.9994453688297282
+      },
+      "5": {
+        "keep_final75": 0.9977839335180055,
+        "trades_per_game": 37.46,
+        "mean_vp": 5.866666666666666,
+        "final_break_bias": -0.4901935593227528,
+        "keep_others": 0.9977839335180055
+      },
+      "6": {
+        "keep_final75": 0.2889944576405384,
+        "trades_per_game": 24.826666666666668,
+        "mean_vp": 6.033333333333333,
+        "final_break_bias": 0.3304415301714955,
+        "keep_others": 0.2889944576405384
+      },
+      "7": {
+        "keep_final75": 0.9993894993894994,
+        "trades_per_game": 28.606666666666666,
+        "mean_vp": 6.003333333333333,
+        "final_break_bias": -0.41284452349547124,
+        "keep_others": 0.9993894993894994
+      },
+      "8": {
+        "keep_final75": 0.8305084745762712,
+        "trades_per_game": 32.49666666666667,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.18331895523043854,
+        "keep_others": 0.8305084745762712
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.79333333333334,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.5315000181913561,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9828277046365197,
+        "trades_per_game": 27.803333333333335,
+        "mean_vp": 5.833333333333333,
+        "final_break_bias": -0.38061444654009674,
+        "keep_others": 0.9828277046365197
+      },
+      "11": {
+        "keep_final75": 0.9973297730307076,
+        "trades_per_game": 28.213333333333335,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.44042246067356317,
+        "keep_others": 0.9973297730307076
+      }
+    },
+    "fp05": {
+      "0": {
+        "keep_final75": 0.9653916211293261,
+        "trades_per_game": 31.173333333333332,
+        "mean_vp": 5.966666666666667,
+        "final_break_bias": -0.32876376339800734,
+        "keep_others": 0.9653916211293261
+      },
+      "1": {
+        "keep_final75": 1.0,
+        "trades_per_game": 40.05,
+        "mean_vp": 5.973333333333333,
+        "final_break_bias": -0.553954642760065,
+        "keep_others": 1.0
+      },
+      "2": {
+        "keep_final75": 0.3090909090909091,
+        "trades_per_game": 11.036666666666667,
+        "mean_vp": 5.806666666666667,
+        "final_break_bias": 0.3361104767627177,
+        "keep_others": 0.3090909090909091
+      },
+      "3": {
+        "keep_final75": 0.9993220338983051,
+        "trades_per_game": 32.55,
+        "mean_vp": 5.866666666666666,
+        "final_break_bias": -0.4753307431073995,
+        "keep_others": 0.9993220338983051
+      },
+      "4": {
+        "keep_final75": 0.9994453688297282,
+        "trades_per_game": 29.956666666666667,
+        "mean_vp": 6.1466666666666665,
+        "final_break_bias": -0.4655199313690716,
+        "keep_others": 0.9994453688297282
+      },
+      "5": {
+        "keep_final75": 0.9676434676434676,
+        "trades_per_game": 35.596666666666664,
+        "mean_vp": 5.883333333333333,
+        "final_break_bias": -0.38382687715868685,
+        "keep_others": 0.9676434676434676
+      },
+      "6": {
+        "keep_final75": 0.2889944576405384,
+        "trades_per_game": 24.826666666666668,
+        "mean_vp": 6.033333333333333,
+        "final_break_bias": 0.3304415301714955,
+        "keep_others": 0.2889944576405384
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 29.60333333333333,
+        "mean_vp": 5.8533333333333335,
+        "final_break_bias": -0.5856373009591094,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.8305084745762712,
+        "trades_per_game": 32.49666666666667,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.18331895523043854,
+        "keep_others": 0.8305084745762712
+      },
+      "9": {
+        "keep_final75": 0.9741741741741742,
+        "trades_per_game": 33.22666666666667,
+        "mean_vp": 6.05,
+        "final_break_bias": -0.36286411108500616,
+        "keep_others": 0.9741741741741742
+      },
+      "10": {
+        "keep_final75": 0.9828277046365197,
+        "trades_per_game": 27.803333333333335,
+        "mean_vp": 5.833333333333333,
+        "final_break_bias": -0.38061444654009674,
+        "keep_others": 0.9828277046365197
+      },
+      "11": {
+        "keep_final75": 0.9973297730307076,
+        "trades_per_game": 28.213333333333335,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.44042246067356317,
+        "keep_others": 0.9973297730307076
+      }
+    },
+    "fp10": {
+      "0": {
+        "keep_final75": 0.9446116797110174,
+        "trades_per_game": 30.236666666666668,
+        "mean_vp": 6.04,
+        "final_break_bias": -0.29779290006419734,
+        "keep_others": 0.9446116797110174
+      },
+      "1": {
+        "keep_final75": 0.9610311750599521,
+        "trades_per_game": 35.52,
+        "mean_vp": 5.776666666666666,
+        "final_break_bias": -0.33647654854281966,
+        "keep_others": 0.9610311750599521
+      },
+      "2": {
+        "keep_final75": 0.3090909090909091,
+        "trades_per_game": 11.036666666666667,
+        "mean_vp": 5.806666666666667,
+        "final_break_bias": 0.3361104767627177,
+        "keep_others": 0.3090909090909091
+      },
+      "3": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.876666666666665,
+        "mean_vp": 6.180000000000001,
+        "final_break_bias": -0.5214800840654026,
+        "keep_others": 1.0
+      },
+      "4": {
+        "keep_final75": 0.994535519125683,
+        "trades_per_game": 25.403333333333332,
+        "mean_vp": 5.763333333333334,
+        "final_break_bias": -0.3941967849777434,
+        "keep_others": 0.994535519125683
+      },
+      "5": {
+        "keep_final75": 0.999421965317919,
+        "trades_per_game": 36.343333333333334,
+        "mean_vp": 5.886666666666667,
+        "final_break_bias": -0.5237062408862295,
+        "keep_others": 0.999421965317919
+      },
+      "6": {
+        "keep_final75": 0.26425855513307983,
+        "trades_per_game": 23.84,
+        "mean_vp": 5.8,
+        "final_break_bias": 0.35044995270773266,
+        "keep_others": 0.26425855513307983
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 26.766666666666666,
+        "mean_vp": 5.836666666666667,
+        "final_break_bias": -0.5787432405270762,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.8305084745762712,
+        "trades_per_game": 32.49666666666667,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.18331895523043854,
+        "keep_others": 0.8305084745762712
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 30.086666666666666,
+        "mean_vp": 5.946666666666667,
+        "final_break_bias": -0.5272204762918722,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9802555168408827,
+        "trades_per_game": 27.403333333333332,
+        "mean_vp": 5.82,
+        "final_break_bias": -0.3529526440277883,
+        "keep_others": 0.9802555168408827
+      },
+      "11": {
+        "keep_final75": 0.804140127388535,
+        "trades_per_game": 17.27,
+        "mean_vp": 5.82,
+        "final_break_bias": -0.18360818552225053,
+        "keep_others": 0.804140127388535
+      }
+    },
+    "fp20": {
+      "0": {
+        "keep_final75": 0.5835889570552147,
+        "trades_per_game": 23.583333333333332,
+        "mean_vp": 6.116666666666667,
+        "final_break_bias": 0.06097696754044628,
+        "keep_others": 0.5835889570552147
+      },
+      "1": {
+        "keep_final75": 1.0,
+        "trades_per_game": 37.96666666666667,
+        "mean_vp": 5.85,
+        "final_break_bias": -0.5217423238872902,
+        "keep_others": 1.0
+      },
+      "2": {
+        "keep_final75": 0.3090909090909091,
+        "trades_per_game": 11.036666666666667,
+        "mean_vp": 5.806666666666667,
+        "final_break_bias": 0.3361104767627177,
+        "keep_others": 0.3090909090909091
+      },
+      "3": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.876666666666665,
+        "mean_vp": 6.180000000000001,
+        "final_break_bias": -0.5214800840654026,
+        "keep_others": 1.0
+      },
+      "4": {
+        "keep_final75": 0.9652650822669104,
+        "trades_per_game": 21.76,
+        "mean_vp": 6.16,
+        "final_break_bias": -0.3839786834603124,
+        "keep_others": 0.9652650822669104
+      },
+      "5": {
+        "keep_final75": 0.9939293598233996,
+        "trades_per_game": 36.96333333333333,
+        "mean_vp": 6.056666666666667,
+        "final_break_bias": -0.4582047392668352,
+        "keep_others": 0.9939293598233996
+      },
+      "6": {
+        "keep_final75": 0.21153846153846154,
+        "trades_per_game": 22.286666666666665,
+        "mean_vp": 5.77,
+        "final_break_bias": 0.45179338691525345,
+        "keep_others": 0.21153846153846154
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 26.766666666666666,
+        "mean_vp": 5.836666666666667,
+        "final_break_bias": -0.5787432405270762,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.8439849624060151,
+        "trades_per_game": 33.05,
+        "mean_vp": 5.8966666666666665,
+        "final_break_bias": -0.21477987590004943,
+        "keep_others": 0.8439849624060151
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 30.486666666666668,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.4584657105092811,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9668630338733432,
+        "trades_per_game": 24.393333333333334,
+        "mean_vp": 5.846666666666667,
+        "final_break_bias": -0.33183272242857326,
+        "keep_others": 0.9668630338733432
+      },
+      "11": {
+        "keep_final75": 0.7850655903128153,
+        "trades_per_game": 21.486666666666668,
+        "mean_vp": 5.943333333333333,
+        "final_break_bias": -0.13817415053925572,
+        "keep_others": 0.7850655903128153
+      }
+    },
+    "fn25": {
+      "0": {
+        "keep_final75": 0.9552715654952076,
+        "trades_per_game": 33.28333333333333,
+        "mean_vp": 5.97,
+        "final_break_bias": -0.3256366865955071,
+        "keep_others": 0.9552715654952076
+      },
+      "1": {
+        "keep_final75": 0.9895591647331786,
+        "trades_per_game": 35.873333333333335,
+        "mean_vp": 6.193333333333333,
+        "final_break_bias": -0.4992010997309573,
+        "keep_others": 0.9895591647331786
+      },
+      "2": {
+        "keep_final75": 0.2760416666666667,
+        "trades_per_game": 11.286666666666667,
+        "mean_vp": 5.786666666666667,
+        "final_break_bias": 0.3786545194589834,
+        "keep_others": 0.2760416666666667
+      },
+      "3": {
+        "keep_final75": 0.986232790988736,
+        "trades_per_game": 33.53333333333333,
+        "mean_vp": 5.933333333333334,
+        "final_break_bias": -0.3703888519904069,
+        "keep_others": 0.986232790988736
+      },
+      "4": {
+        "keep_final75": 0.9994453688297282,
+        "trades_per_game": 29.956666666666667,
+        "mean_vp": 6.1466666666666665,
+        "final_break_bias": -0.4655199313690716,
+        "keep_others": 0.9994453688297282
+      },
+      "5": {
+        "keep_final75": 0.9807177289769684,
+        "trades_per_game": 39.20666666666666,
+        "mean_vp": 6.123333333333333,
+        "final_break_bias": -0.3975895454122,
+        "keep_others": 0.9807177289769684
+      },
+      "6": {
+        "keep_final75": 0.26425855513307983,
+        "trades_per_game": 23.84,
+        "mean_vp": 5.8,
+        "final_break_bias": 0.35044995270773266,
+        "keep_others": 0.26425855513307983
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 28.11,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.5599571346117214,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.8305084745762712,
+        "trades_per_game": 32.49666666666667,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.18331895523043854,
+        "keep_others": 0.8305084745762712
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.60666666666667,
+        "mean_vp": 6.0,
+        "final_break_bias": -0.5315764150729876,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9780645161290322,
+        "trades_per_game": 25.743333333333332,
+        "mean_vp": 5.956666666666667,
+        "final_break_bias": -0.365573598972737,
+        "keep_others": 0.9780645161290322
+      },
+      "11": {
+        "keep_final75": 0.9907223326706428,
+        "trades_per_game": 29.256666666666668,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.4079298762164967,
+        "keep_others": 0.9907223326706428
+      }
+    },
+    "fn50": {
+      "0": {
+        "keep_final75": 0.9379541643376188,
+        "trades_per_game": 32.22,
+        "mean_vp": 5.963333333333333,
+        "final_break_bias": -0.2990343968549188,
+        "keep_others": 0.9379541643376188
+      },
+      "1": {
+        "keep_final75": 0.9915700737618546,
+        "trades_per_game": 39.31333333333333,
+        "mean_vp": 6.1,
+        "final_break_bias": -0.42649990605603266,
+        "keep_others": 0.9915700737618546
+      },
+      "2": {
+        "keep_final75": 0.2760416666666667,
+        "trades_per_game": 11.286666666666667,
+        "mean_vp": 5.786666666666667,
+        "final_break_bias": 0.3786545194589834,
+        "keep_others": 0.2760416666666667
+      },
+      "3": {
+        "keep_final75": 0.986232790988736,
+        "trades_per_game": 33.53333333333333,
+        "mean_vp": 5.933333333333334,
+        "final_break_bias": -0.3703888519904069,
+        "keep_others": 0.986232790988736
+      },
+      "4": {
+        "keep_final75": 0.9994453688297282,
+        "trades_per_game": 29.956666666666667,
+        "mean_vp": 6.1466666666666665,
+        "final_break_bias": -0.4655199313690716,
+        "keep_others": 0.9994453688297282
+      },
+      "5": {
+        "keep_final75": 0.9807177289769684,
+        "trades_per_game": 39.20666666666666,
+        "mean_vp": 6.123333333333333,
+        "final_break_bias": -0.3975895454122,
+        "keep_others": 0.9807177289769684
+      },
+      "6": {
+        "keep_final75": 0.41261829652996845,
+        "trades_per_game": 29.323333333333334,
+        "mean_vp": 5.92,
+        "final_break_bias": 0.2592274300493429,
+        "keep_others": 0.41261829652996845
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 28.11,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.5599571346117214,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.671201814058957,
+        "trades_per_game": 33.04666666666667,
+        "mean_vp": 6.09,
+        "final_break_bias": -0.033973416783536464,
+        "keep_others": 0.671201814058957
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.60666666666667,
+        "mean_vp": 6.0,
+        "final_break_bias": -0.5315764150729876,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9780645161290322,
+        "trades_per_game": 25.743333333333332,
+        "mean_vp": 5.956666666666667,
+        "final_break_bias": -0.365573598972737,
+        "keep_others": 0.9780645161290322
+      },
+      "11": {
+        "keep_final75": 0.9907223326706428,
+        "trades_per_game": 29.256666666666668,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.4079298762164967,
+        "keep_others": 0.9907223326706428
+      }
+    },
+    "fn75": {
+      "0": {
+        "keep_final75": 0.8577852726250703,
+        "trades_per_game": 27.73,
+        "mean_vp": 6.083333333333334,
+        "final_break_bias": -0.19848145537780343,
+        "keep_others": 0.8577852726250703
+      },
+      "1": {
+        "keep_final75": 0.9937694704049844,
+        "trades_per_game": 33.873333333333335,
+        "mean_vp": 5.8966666666666665,
+        "final_break_bias": -0.4183968978376063,
+        "keep_others": 0.9937694704049844
+      },
+      "2": {
+        "keep_final75": 0.31125827814569534,
+        "trades_per_game": 12.216666666666667,
+        "mean_vp": 5.923333333333333,
+        "final_break_bias": 0.36407860562903527,
+        "keep_others": 0.31125827814569534
+      },
+      "3": {
+        "keep_final75": 0.9270462633451957,
+        "trades_per_game": 33.153333333333336,
+        "mean_vp": 6.026666666666666,
+        "final_break_bias": -0.26489172706992775,
+        "keep_others": 0.9270462633451957
+      },
+      "4": {
+        "keep_final75": 0.9976825028968713,
+        "trades_per_game": 29.773333333333333,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.4384457130544595,
+        "keep_others": 0.9976825028968713
+      },
+      "5": {
+        "keep_final75": 0.9807177289769684,
+        "trades_per_game": 39.20666666666666,
+        "mean_vp": 6.123333333333333,
+        "final_break_bias": -0.3975895454122,
+        "keep_others": 0.9807177289769684
+      },
+      "6": {
+        "keep_final75": 0.4154798761609907,
+        "trades_per_game": 29.84,
+        "mean_vp": 5.83,
+        "final_break_bias": 0.2186960180478675,
+        "keep_others": 0.4154798761609907
+      },
+      "7": {
+        "keep_final75": 0.9476902173913043,
+        "trades_per_game": 28.796666666666667,
+        "mean_vp": 5.863333333333333,
+        "final_break_bias": -0.3066780889200498,
+        "keep_others": 0.9476902173913043
+      },
+      "8": {
+        "keep_final75": 0.6364152013613159,
+        "trades_per_game": 33.11333333333334,
+        "mean_vp": 6.023333333333333,
+        "final_break_bias": 0.007064048418529468,
+        "keep_others": 0.6364152013613159
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.60666666666667,
+        "mean_vp": 6.0,
+        "final_break_bias": -0.5315764150729876,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9640018700327255,
+        "trades_per_game": 39.17333333333333,
+        "mean_vp": 5.91,
+        "final_break_bias": -0.330259454711635,
+        "keep_others": 0.9640018700327255
+      },
+      "11": {
+        "keep_final75": 0.7328635490070468,
+        "trades_per_game": 29.15,
+        "mean_vp": 5.763333333333334,
+        "final_break_bias": -0.08371684042832479,
+        "keep_others": 0.7328635490070468
+      }
+    },
+    "fn90": {
+      "0": {
+        "keep_final75": 0.9100473435034192,
+        "trades_per_game": 31.533333333333335,
+        "mean_vp": 6.113333333333333,
+        "final_break_bias": -0.24670918474961634,
+        "keep_others": 0.9100473435034192
+      },
+      "1": {
+        "keep_final75": 0.967741935483871,
+        "trades_per_game": 33.54333333333334,
+        "mean_vp": 5.916666666666667,
+        "final_break_bias": -0.36000398530089506,
+        "keep_others": 0.967741935483871
+      },
+      "2": {
+        "keep_final75": 0.3416506717850288,
+        "trades_per_game": 21.4,
+        "mean_vp": 5.796666666666667,
+        "final_break_bias": 0.3120273646104577,
+        "keep_others": 0.3416506717850288
+      },
+      "3": {
+        "keep_final75": 0.7292852624920936,
+        "trades_per_game": 32.663333333333334,
+        "mean_vp": 6.33,
+        "final_break_bias": -0.053783022261817096,
+        "keep_others": 0.7292852624920936
+      },
+      "4": {
+        "keep_final75": 0.47692307692307695,
+        "trades_per_game": 30.27,
+        "mean_vp": 5.923333333333334,
+        "final_break_bias": 0.1615483410561322,
+        "keep_others": 0.47692307692307695
+      },
+      "5": {
+        "keep_final75": 0.9807177289769684,
+        "trades_per_game": 39.20666666666666,
+        "mean_vp": 6.123333333333333,
+        "final_break_bias": -0.3975895454122,
+        "keep_others": 0.9807177289769684
+      },
+      "6": {
+        "keep_final75": 0.2832512315270936,
+        "trades_per_game": 26.863333333333333,
+        "mean_vp": 5.9399999999999995,
+        "final_break_bias": 0.37963022753475906,
+        "keep_others": 0.2832512315270936
+      },
+      "7": {
+        "keep_final75": 0.9342258440046566,
+        "trades_per_game": 32.25333333333333,
+        "mean_vp": 6.006666666666667,
+        "final_break_bias": -0.2892843470953528,
+        "keep_others": 0.9342258440046566
+      },
+      "8": {
+        "keep_final75": 0.6898914905768132,
+        "trades_per_game": 34.35666666666667,
+        "mean_vp": 6.03,
+        "final_break_bias": -0.048059059112653894,
+        "keep_others": 0.6898914905768132
+      },
+      "9": {
+        "keep_final75": 0.9077277970011534,
+        "trades_per_game": 40.07333333333333,
+        "mean_vp": 5.92,
+        "final_break_bias": -0.2695248448598884,
+        "keep_others": 0.9077277970011534
+      },
+      "10": {
+        "keep_final75": 0.8814512008175779,
+        "trades_per_game": 35.4,
+        "mean_vp": 5.863333333333333,
+        "final_break_bias": -0.21789464303188477,
+        "keep_others": 0.8814512008175779
+      },
+      "11": {
+        "keep_final75": 0.9687092568448501,
+        "trades_per_game": 29.233333333333334,
+        "mean_vp": 5.823333333333333,
+        "final_break_bias": -0.34307972763380096,
+        "keep_others": 0.9687092568448501
+      }
+    },
+    "cost25": {
+      "0": {
+        "keep_final75": 0.9827904118008605,
+        "trades_per_game": 31.616666666666667,
+        "mean_vp": 5.9399999999999995,
+        "final_break_bias": -0.3718310735521536,
+        "keep_others": 0.9827904118008605
+      },
+      "1": {
+        "keep_final75": 0.9915700737618546,
+        "trades_per_game": 39.31333333333333,
+        "mean_vp": 6.1,
+        "final_break_bias": -0.42649990605603266,
+        "keep_others": 0.9915700737618546
+      },
+      "2": {
+        "keep_final75": 0.4370179948586118,
+        "trades_per_game": 11.46,
+        "mean_vp": 5.873333333333334,
+        "final_break_bias": 0.2413168236814638,
+        "keep_others": 0.4370179948586118
+      },
+      "3": {
+        "keep_final75": 1.0,
+        "trades_per_game": 34.07666666666667,
+        "mean_vp": 6.220000000000001,
+        "final_break_bias": -0.4992465657906081,
+        "keep_others": 1.0
+      },
+      "4": {
+        "keep_final75": 0.994535519125683,
+        "trades_per_game": 25.403333333333332,
+        "mean_vp": 5.763333333333334,
+        "final_break_bias": -0.3941967849777434,
+        "keep_others": 0.994535519125683
+      },
+      "5": {
+        "keep_final75": 0.9807177289769684,
+        "trades_per_game": 39.20666666666666,
+        "mean_vp": 6.123333333333333,
+        "final_break_bias": -0.3975895454122,
+        "keep_others": 0.9807177289769684
+      },
+      "6": {
+        "keep_final75": 0.26425855513307983,
+        "trades_per_game": 23.84,
+        "mean_vp": 5.8,
+        "final_break_bias": 0.35044995270773266,
+        "keep_others": 0.26425855513307983
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 28.11,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.5599571346117214,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.8305084745762712,
+        "trades_per_game": 32.49666666666667,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.18331895523043854,
+        "keep_others": 0.8305084745762712
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.60666666666667,
+        "mean_vp": 6.0,
+        "final_break_bias": -0.5315764150729876,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9743729552889858,
+        "trades_per_game": 35.17333333333333,
+        "mean_vp": 5.86,
+        "final_break_bias": -0.3825445642234827,
+        "keep_others": 0.9743729552889858
+      },
+      "11": {
+        "keep_final75": 0.9907223326706428,
+        "trades_per_game": 29.256666666666668,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.4079298762164967,
+        "keep_others": 0.9907223326706428
+      }
+    },
+    "cost50": {
+      "0": {
+        "keep_final75": 0.971830985915493,
+        "trades_per_game": 31.35333333333333,
+        "mean_vp": 5.8966666666666665,
+        "final_break_bias": -0.32849872423933624,
+        "keep_others": 0.971830985915493
+      },
+      "1": {
+        "keep_final75": 0.9895591647331786,
+        "trades_per_game": 35.873333333333335,
+        "mean_vp": 6.193333333333333,
+        "final_break_bias": -0.4992010997309573,
+        "keep_others": 0.9895591647331786
+      },
+      "2": {
+        "keep_final75": 0.4370179948586118,
+        "trades_per_game": 11.46,
+        "mean_vp": 5.873333333333334,
+        "final_break_bias": 0.2413168236814638,
+        "keep_others": 0.4370179948586118
+      },
+      "3": {
+        "keep_final75": 0.9290730337078652,
+        "trades_per_game": 33.696666666666665,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.27828116537375785,
+        "keep_others": 0.9290730337078652
+      },
+      "4": {
+        "keep_final75": 0.994535519125683,
+        "trades_per_game": 25.403333333333332,
+        "mean_vp": 5.763333333333334,
+        "final_break_bias": -0.3941967849777434,
+        "keep_others": 0.994535519125683
+      },
+      "5": {
+        "keep_final75": 0.9807177289769684,
+        "trades_per_game": 39.20666666666666,
+        "mean_vp": 6.123333333333333,
+        "final_break_bias": -0.3975895454122,
+        "keep_others": 0.9807177289769684
+      },
+      "6": {
+        "keep_final75": 0.2025974025974026,
+        "trades_per_game": 22.44333333333333,
+        "mean_vp": 5.84,
+        "final_break_bias": 0.4761228893062776,
+        "keep_others": 0.2025974025974026
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 28.11,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.5599571346117214,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.8305084745762712,
+        "trades_per_game": 32.49666666666667,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.18331895523043854,
+        "keep_others": 0.8305084745762712
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.60666666666667,
+        "mean_vp": 6.0,
+        "final_break_bias": -0.5315764150729876,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9828277046365197,
+        "trades_per_game": 27.803333333333335,
+        "mean_vp": 5.833333333333333,
+        "final_break_bias": -0.38061444654009674,
+        "keep_others": 0.9828277046365197
+      },
+      "11": {
+        "keep_final75": 0.9907223326706428,
+        "trades_per_game": 29.256666666666668,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.4079298762164967,
+        "keep_others": 0.9907223326706428
+      }
+    },
+    "cost75": {
+      "0": {
+        "keep_final75": 0.971830985915493,
+        "trades_per_game": 31.35333333333333,
+        "mean_vp": 5.8966666666666665,
+        "final_break_bias": -0.32849872423933624,
+        "keep_others": 0.971830985915493
+      },
+      "1": {
+        "keep_final75": 0.9895591647331786,
+        "trades_per_game": 35.873333333333335,
+        "mean_vp": 6.193333333333333,
+        "final_break_bias": -0.4992010997309573,
+        "keep_others": 0.9895591647331786
+      },
+      "2": {
+        "keep_final75": 0.4370179948586118,
+        "trades_per_game": 11.46,
+        "mean_vp": 5.873333333333334,
+        "final_break_bias": 0.2413168236814638,
+        "keep_others": 0.4370179948586118
+      },
+      "3": {
+        "keep_final75": 0.9290730337078652,
+        "trades_per_game": 33.696666666666665,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.27828116537375785,
+        "keep_others": 0.9290730337078652
+      },
+      "4": {
+        "keep_final75": 0.994535519125683,
+        "trades_per_game": 25.403333333333332,
+        "mean_vp": 5.763333333333334,
+        "final_break_bias": -0.3941967849777434,
+        "keep_others": 0.994535519125683
+      },
+      "5": {
+        "keep_final75": 0.9807177289769684,
+        "trades_per_game": 39.20666666666666,
+        "mean_vp": 6.123333333333333,
+        "final_break_bias": -0.3975895454122,
+        "keep_others": 0.9807177289769684
+      },
+      "6": {
+        "keep_final75": 0.9800844900422451,
+        "trades_per_game": 35.86333333333334,
+        "mean_vp": 5.773333333333333,
+        "final_break_bias": -0.4090439331946365,
+        "keep_others": 0.9800844900422451
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 28.11,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.5599571346117214,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.8305084745762712,
+        "trades_per_game": 32.49666666666667,
+        "mean_vp": 5.84,
+        "final_break_bias": -0.18331895523043854,
+        "keep_others": 0.8305084745762712
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.60666666666667,
+        "mean_vp": 6.0,
+        "final_break_bias": -0.5315764150729876,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9828277046365197,
+        "trades_per_game": 27.803333333333335,
+        "mean_vp": 5.833333333333333,
+        "final_break_bias": -0.38061444654009674,
+        "keep_others": 0.9828277046365197
+      },
+      "11": {
+        "keep_final75": 0.9907223326706428,
+        "trades_per_game": 29.256666666666668,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.4079298762164967,
+        "keep_others": 0.9907223326706428
+      }
+    },
+    "cost90": {
+      "0": {
+        "keep_final75": 0.5255255255255256,
+        "trades_per_game": 29.303333333333335,
+        "mean_vp": 6.023333333333333,
+        "final_break_bias": 0.12544031846486722,
+        "keep_others": 0.5255255255255256
+      },
+      "1": {
+        "keep_final75": 0.976884975233902,
+        "trades_per_game": 40.10333333333333,
+        "mean_vp": 6.006666666666667,
+        "final_break_bias": -0.4884908179628787,
+        "keep_others": 0.976884975233902
+      },
+      "2": {
+        "keep_final75": 0.09302325581395349,
+        "trades_per_game": 17.996666666666666,
+        "mean_vp": 5.793333333333333,
+        "final_break_bias": 0.5709634799515597,
+        "keep_others": 0.09302325581395349
+      },
+      "3": {
+        "keep_final75": 0.9846285226302306,
+        "trades_per_game": 22.35333333333333,
+        "mean_vp": 5.8966666666666665,
+        "final_break_bias": -0.4072208757702635,
+        "keep_others": 0.9846285226302306
+      },
+      "4": {
+        "keep_final75": 0.994535519125683,
+        "trades_per_game": 25.403333333333332,
+        "mean_vp": 5.763333333333334,
+        "final_break_bias": -0.3941967849777434,
+        "keep_others": 0.994535519125683
+      },
+      "5": {
+        "keep_final75": 1.0,
+        "trades_per_game": 28.92,
+        "mean_vp": 6.193333333333333,
+        "final_break_bias": -0.491619710067445,
+        "keep_others": 1.0
+      },
+      "6": {
+        "keep_final75": 0.9800844900422451,
+        "trades_per_game": 35.86333333333334,
+        "mean_vp": 5.773333333333333,
+        "final_break_bias": -0.4090439331946365,
+        "keep_others": 0.9800844900422451
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 28.11,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.5599571346117214,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.9970326409495549,
+        "trades_per_game": 31.58,
+        "mean_vp": 5.926666666666667,
+        "final_break_bias": -0.4798664153315243,
+        "keep_others": 0.9970326409495549
+      },
+      "9": {
+        "keep_final75": 0.965230166503428,
+        "trades_per_game": 42.47666666666667,
+        "mean_vp": 6.296666666666667,
+        "final_break_bias": -0.32813871763742364,
+        "keep_others": 0.965230166503428
+      },
+      "10": {
+        "keep_final75": 0.9479166666666666,
+        "trades_per_game": 29.37,
+        "mean_vp": 6.316666666666666,
+        "final_break_bias": -0.31005947874502743,
+        "keep_others": 0.9479166666666666
+      },
+      "11": {
+        "keep_final75": 0.9687092568448501,
+        "trades_per_game": 29.233333333333334,
+        "mean_vp": 5.823333333333333,
+        "final_break_bias": -0.34307972763380096,
+        "keep_others": 0.9687092568448501
+      }
+    },
+    "comb_mild": {
+      "0": {
+        "keep_final75": 0.9379541643376188,
+        "trades_per_game": 32.22,
+        "mean_vp": 5.963333333333333,
+        "final_break_bias": -0.2990343968549188,
+        "keep_others": 0.9379541643376188
+      },
+      "1": {
+        "keep_final75": 0.9915700737618546,
+        "trades_per_game": 39.31333333333333,
+        "mean_vp": 6.1,
+        "final_break_bias": -0.42649990605603266,
+        "keep_others": 0.9915700737618546
+      },
+      "2": {
+        "keep_final75": 0.30914826498422715,
+        "trades_per_game": 20.35,
+        "mean_vp": 6.01,
+        "final_break_bias": 0.309410866250318,
+        "keep_others": 0.30914826498422715
+      },
+      "3": {
+        "keep_final75": 0.9976218787158145,
+        "trades_per_game": 34.18,
+        "mean_vp": 5.983333333333333,
+        "final_break_bias": -0.42981593327435963,
+        "keep_others": 0.9976218787158145
+      },
+      "4": {
+        "keep_final75": 0.9885476314419573,
+        "trades_per_game": 30.89,
+        "mean_vp": 5.943333333333333,
+        "final_break_bias": -0.40491537453032656,
+        "keep_others": 0.9885476314419573
+      },
+      "5": {
+        "keep_final75": 0.9919404835709857,
+        "trades_per_game": 35.13333333333333,
+        "mean_vp": 5.81,
+        "final_break_bias": -0.4506318986083642,
+        "keep_others": 0.9919404835709857
+      },
+      "6": {
+        "keep_final75": 0.30729502905100065,
+        "trades_per_game": 28.33,
+        "mean_vp": 5.8566666666666665,
+        "final_break_bias": 0.3132906952152537,
+        "keep_others": 0.30729502905100065
+      },
+      "7": {
+        "keep_final75": 0.9993894993894994,
+        "trades_per_game": 28.606666666666666,
+        "mean_vp": 6.003333333333333,
+        "final_break_bias": -0.41284452349547124,
+        "keep_others": 0.9993894993894994
+      },
+      "8": {
+        "keep_final75": 0.626791277258567,
+        "trades_per_game": 32.57,
+        "mean_vp": 6.023333333333333,
+        "final_break_bias": -0.0040035553715906105,
+        "keep_others": 0.626791277258567
+      },
+      "9": {
+        "keep_final75": 1.0,
+        "trades_per_game": 33.79333333333334,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": -0.5315000181913561,
+        "keep_others": 1.0
+      },
+      "10": {
+        "keep_final75": 0.9768250289687138,
+        "trades_per_game": 28.66,
+        "mean_vp": 5.87,
+        "final_break_bias": -0.35464193001223016,
+        "keep_others": 0.9768250289687138
+      },
+      "11": {
+        "keep_final75": 0.9973297730307076,
+        "trades_per_game": 28.213333333333335,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.44042246067356317,
+        "keep_others": 0.9973297730307076
+      }
+    },
+    "comb_fp05": {
+      "0": {
+        "keep_final75": 0.2537313432835821,
+        "trades_per_game": 23.66,
+        "mean_vp": 6.073333333333333,
+        "final_break_bias": 0.3909562763550198,
+        "keep_others": 0.2537313432835821
+      },
+      "1": {
+        "keep_final75": 0.9890042761148442,
+        "trades_per_game": 35.78333333333333,
+        "mean_vp": 6.096666666666667,
+        "final_break_bias": -0.5069380301507825,
+        "keep_others": 0.9890042761148442
+      },
+      "2": {
+        "keep_final75": 0.30914826498422715,
+        "trades_per_game": 20.35,
+        "mean_vp": 6.01,
+        "final_break_bias": 0.309410866250318,
+        "keep_others": 0.30914826498422715
+      },
+      "3": {
+        "keep_final75": 0.9993220338983051,
+        "trades_per_game": 32.55,
+        "mean_vp": 5.866666666666666,
+        "final_break_bias": -0.4753307431073995,
+        "keep_others": 0.9993220338983051
+      },
+      "4": {
+        "keep_final75": 1.0,
+        "trades_per_game": 29.523333333333333,
+        "mean_vp": 5.876666666666667,
+        "final_break_bias": -0.5261932374864745,
+        "keep_others": 1.0
+      },
+      "5": {
+        "keep_final75": 0.9919404835709857,
+        "trades_per_game": 35.13333333333333,
+        "mean_vp": 5.81,
+        "final_break_bias": -0.4506318986083642,
+        "keep_others": 0.9919404835709857
+      },
+      "6": {
+        "keep_final75": 0.30729502905100065,
+        "trades_per_game": 28.33,
+        "mean_vp": 5.8566666666666665,
+        "final_break_bias": 0.3132906952152537,
+        "keep_others": 0.30729502905100065
+      },
+      "7": {
+        "keep_final75": 1.0,
+        "trades_per_game": 29.60333333333333,
+        "mean_vp": 5.8533333333333335,
+        "final_break_bias": -0.5856373009591094,
+        "keep_others": 1.0
+      },
+      "8": {
+        "keep_final75": 0.626791277258567,
+        "trades_per_game": 32.57,
+        "mean_vp": 6.023333333333333,
+        "final_break_bias": -0.0040035553715906105,
+        "keep_others": 0.626791277258567
+      },
+      "9": {
+        "keep_final75": 0.9741741741741742,
+        "trades_per_game": 33.22666666666667,
+        "mean_vp": 6.05,
+        "final_break_bias": -0.36286411108500616,
+        "keep_others": 0.9741741741741742
+      },
+      "10": {
+        "keep_final75": 0.8929866989117291,
+        "trades_per_game": 28.293333333333333,
+        "mean_vp": 5.8533333333333335,
+        "final_break_bias": -0.23104078013025817,
+        "keep_others": 0.8929866989117291
+      },
+      "11": {
+        "keep_final75": 0.9973297730307076,
+        "trades_per_game": 28.213333333333335,
+        "mean_vp": 5.79,
+        "final_break_bias": -0.44042246067356317,
+        "keep_others": 0.9973297730307076
+      }
+    },
+    "comb_hard": {
+      "0": {
+        "keep_final75": 0.3572679509632224,
+        "trades_per_game": 22.423333333333332,
+        "mean_vp": 6.016666666666667,
+        "final_break_bias": 0.2686696341476911,
+        "keep_others": 0.3572679509632224
+      },
+      "1": {
+        "keep_final75": 0.984375,
+        "trades_per_game": 35.13,
+        "mean_vp": 5.993333333333333,
+        "final_break_bias": -0.3983199595569327,
+        "keep_others": 0.984375
+      },
+      "2": {
+        "keep_final75": 0.3,
+        "trades_per_game": 20.53,
+        "mean_vp": 6.023333333333333,
+        "final_break_bias": 0.35672319119019874,
+        "keep_others": 0.3
+      },
+      "3": {
+        "keep_final75": 0.9270462633451957,
+        "trades_per_game": 33.153333333333336,
+        "mean_vp": 6.026666666666666,
+        "final_break_bias": -0.26489172706992775,
+        "keep_others": 0.9270462633451957
+      },
+      "4": {
+        "keep_final75": 0.9252217997465145,
+        "trades_per_game": 27.793333333333333,
+        "mean_vp": 5.826666666666667,
+        "final_break_bias": -0.2612846378072241,
+        "keep_others": 0.9252217997465145
+      },
+      "5": {
+        "keep_final75": 0.961564396493594,
+        "trades_per_game": 27.85,
+        "mean_vp": 5.956666666666667,
+        "final_break_bias": -0.35486447912594593,
+        "keep_others": 0.961564396493594
+      },
+      "6": {
+        "keep_final75": 0.35125448028673834,
+        "trades_per_game": 26.37,
+        "mean_vp": 5.956666666666667,
+        "final_break_bias": 0.3137767084310763,
+        "keep_others": 0.35125448028673834
+      },
+      "7": {
+        "keep_final75": 0.9342258440046566,
+        "trades_per_game": 32.25333333333333,
+        "mean_vp": 6.006666666666667,
+        "final_break_bias": -0.2892843470953528,
+        "keep_others": 0.9342258440046566
+      },
+      "8": {
+        "keep_final75": 0.5548677546426561,
+        "trades_per_game": 34.61666666666667,
+        "mean_vp": 6.14,
+        "final_break_bias": 0.10073222865423834,
+        "keep_others": 0.5548677546426561
+      },
+      "9": {
+        "keep_final75": 0.9884538152610441,
+        "trades_per_game": 41.903333333333336,
+        "mean_vp": 6.3933333333333335,
+        "final_break_bias": -0.358077954206125,
+        "keep_others": 0.9884538152610441
+      },
+      "10": {
+        "keep_final75": 0.9768250289687138,
+        "trades_per_game": 28.66,
+        "mean_vp": 5.87,
+        "final_break_bias": -0.35464193001223016,
+        "keep_others": 0.9768250289687138
+      },
+      "11": {
+        "keep_final75": 0.7660668380462725,
+        "trades_per_game": 28.323333333333334,
+        "mean_vp": 6.406666666666667,
+        "final_break_bias": -0.1377659724970772,
+        "keep_others": 0.7660668380462725
+      }
+    }
+  }
+}

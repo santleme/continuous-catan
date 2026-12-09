@@ -90,6 +90,18 @@ not settle when 90% of true breaks are missed (0.715) — missed breaks,
 not false alarms, are the binding constraint (`README.md`, Supporting
 components).
 
+## What if agents fraud the ledger itself?
+
+Unaudited, it breaks in three places (wave 15 confirmatory, 50,400
+games, seed 20261261): ambiguous promises break settling (adoption
+0.747, keep/trades -19.0 pp), off-record breaks launder the record
+(ledger keep/trades 0.521 vs true 0.313), and collusive false fines
+extract +9.14/game per colluder.
+Fifty-percent audit rescues ambiguous settling (0.899) but not
+off-record/collude divergence (+7.4/-8.8 pp); adoption alone is
+fooled, ledger-vs-true divergence catches it
+(`docs/hypothesis-lab.md`, wave 15).
+
 ## Does it scale beyond four?
 
 At Catan every population is four agents; scaling is measured in the
@@ -99,3 +111,33 @@ within one grid step of 3/4 (f90 0.75-0.875) and adoption settles
 (0.875-0.906), while literal every-punisher-sanctions scaling
 collapses both — 3/4 is a property of the opportunity/cost structure,
 not a universal constant (`docs/external-validation.md`).
+
+## Would agents choose the institution?
+
+Under binding majority vote, yes for coverage: 56.6% live under the
+fine and keep is +9.7 pp vs free migration, where only 40.1% stay
+(34.7% with a running-cost fee), abstract N=32 confirmatory.
+But neither regime sustains the enforcement trait there: adoption
+collapses to 0.27-0.31 in every cell under literal sanction scaling
+(`docs/hypothesis-lab.md`, wave 12).
+
+## What if successors inherit the wrong rule?
+
+It does not self-correct at this scale: an inherited 10x-too-low fine
+dose under keep/trades feedback ends at 91% of initial error
+(3.021 vs 3.322 log2 units, CI includes 0), adoption 0.671 unsettled,
+confirmatory seed 20261282.
+Feedback from the correct dose also wanders (error 1.419) while
+keep/trades stays 0.641 vs 0.643, so errors freeze and correct rules
+drift (`docs/hypothesis-lab.md`, wave 14).
+
+## What if punishers go antisocial, or breakers bribe them?
+
+Wave 13 confirmatory (36,000 games, seed 20261272, net 0): even 100%
+antisocial targeting of the best keeper settles adoption (0.799, 79%
+>=3/4, keep/trades 0.560 vs 0.474 no-fine), and 50% antisocial +
+50% bribery settles (0.826, 88%).
+Ninety-percent bribe suppression at a 1.0 bribe does not settle by
+criterion (0.715, 75%) but keep/trades stays 0.559; perfect itself
+did not settle in this seed (0.701, 71%), so paired contrasts are the
+tolerance evidence (`docs/hypothesis-lab.md`, wave 13).

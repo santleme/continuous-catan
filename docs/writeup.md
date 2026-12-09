@@ -87,7 +87,9 @@ undisclosed, successors inferred the sign from noisy history alone
 (maintain 10/10 hidden low cost vs 0/10 high; shuffled history
 collapsed choice; beliefs calibrated to true +6/-6), and they
 delete the fining rule itself when it is net-negative for its
-carrier (remove 10/10 high cost, maintain 10/10 low).
+carrier (remove 10/10 high cost, maintain 10/10 low), and choose
+keep-selection only where it pays their continuation (keep 10/10
+low cost, individual 10/10 high).
 
 External validation: in a clean abstract promise game with no trust,
 reputation, or inheritance, coal3 > coal2 > no teeth (abstract keep
@@ -109,6 +111,15 @@ settled populations at generation 8 breaks both adoption
 control): fixed types break adoption-settling, not the norm;
 repeated invasion breaks the norm too.
 
+Institution choice, in the abstract substrate at N=32 (confirmatory
+seed 20261262, 2,000 replicates/cell): binding majority vote keeps
+56.6% of agents living under the fine (56.0% choosing it, keep
++9.7 pp [+7.8,+11.5]) where free migration sorts them out (40.1%
+under, 34.7% with a running-cost fee). Neither regime meets the
+declared sustain criterion, because punisher adoption collapses to
+0.27-0.31 in every cell under literal sanction scaling at N=32:
+vote sustains the institution's coverage, not the enforcement trait.
+
 Verification is imperfect and costly in wave 10 (confirmatory, 86,400
 games, seed 20261236): adoption still settles at 20% false positives
 on kept promises (0.910, 100% >=3/4, fines 27.39/game) and with half
@@ -117,7 +128,36 @@ the fine pool burned as verification cost (0.794, 81%, net
 keep/trades 0.541 vs 0.461 control). It does not settle when 90% of
 true breaks are missed (0.715) or at FP3+FN75+cost75 (0.655):
 false alarms are tolerated, missed breaks and cost are the binding
-constraints.
+constraints. Strategic fraud against the record itself is wave 15
+(confirmatory, 50,400 games, seed 20261261, net 0): unaudited
+ambiguous promises break settling (adoption 0.747, 71% >=3/4,
+keep/trades -19.0 pp vs control), off-record breaks launder it
+(adoption settles 0.788 while ledger keep/trades 0.521 hides true
+0.313, +20.8 pp divergence), and collusive false fines extract
++9.14/game per colluder at -15.3 pp divergence. Fifty-percent audit
+rescues ambiguous settling (0.899) but leaves off-record/collude
+divergence at +7.4/-8.8 pp and colluders still profiting
++5.41/game: adoption alone is fooled, ledger-vs-true divergence is
+the metric that catches it.
+
+Enforcement capture in wave 13 (confirmatory, 36,000 games, seed
+20261272, net 0): even 100% antisocial targeting of the best keeper
+settles adoption (0.799, 79% >=3/4, keep/trades 0.560 vs 0.474
+no-fine), and combined 50% antisocial + 50% bribery settles (0.826,
+88%). Ninety-percent bribe suppression at a 1.0 bribe does not settle
+by criterion (0.715, 75%) but keep/trades stays 0.559. Perfect itself
+did not settle in this seed (0.701, 71%), so paired contrasts, not
+settle labels alone, are the tolerance evidence.
+
+Inherited rule errors do not self-correct in wave 14 (confirmatory,
+27,000 games, seed 20261282): successors inheriting a 10x-too-low
+fine dose under keep/trades hill-climbing feedback end at 91% of the
+initial log2 dose error (3.021 vs 3.322, paired CI includes 0) with
+adoption 0.671, not settled; blind mutation moves error further on
+average (2.697) with CI including 0. Feedback starting from the
+correct dose wanders to error 1.419 while keep/trades stays 0.641 vs
+0.643 correct-frozen, so the norm metric cannot see the drift:
+errors freeze, and a correct rule drifts.
 
 ### Negatives and downgrades
 

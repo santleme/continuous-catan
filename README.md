@@ -85,7 +85,9 @@ Full wave-by-wave record, including every dead hypothesis:
   (maintain 10/10 hidden low cost vs 0/10 high; shuffled history
   collapsed choice), and delete the fining rule itself when it is
   net-negative for its carrier (remove 10/10 high cost, maintain
-  10/10 low) (`docs/successor-choice.md`).
+  10/10 low), and choose keep-selection only where it pays their
+  continuation (keep 10/10 low cost, individual 10/10 high)
+  (`docs/successor-choice.md`).
 - External validation: in a clean abstract promise game, coal3 > coal2 >
   no teeth and breaker-pays-punishers settles adoption at 0.901 vs 0.210
   with no fine; scaled to N=8/16/32 under per-capita enforcement
@@ -101,12 +103,52 @@ Full wave-by-wave record, including every dead hypothesis:
   generation 8 breaks both (adoption 0.861 -> 0.663, keep/trades
   -8.3 pp [-11.2,-5.9] vs control).
 
+- Institution choice (abstract substrate, N=32, confirmatory seed
+  20261262, 2,000 replicates/cell): binding majority vote sustains
+  institution coverage where free migration does not (56.6% living
+  under the fine vs 40.1%, keep +9.7 pp [+7.8,+11.5]), but neither
+  regime meets the declared sustain criterion — punisher adoption
+  collapses to 0.27-0.31 in every cell under literal N=32 sanction
+  scaling. Vote sustains the institution's coverage, not the trait.
+
+- Trait-selection decomposition (abstract substrate, seed 20261252,
+  2,000 pops/cell): cumulative payoff selection +0.583 [+0.570,+0.597]
+  under breaker-pays-punishers vs -0.422 without a fine, transmission
+  (mutation toward 1/2) opposing it (-0.185/+0.128), drift mean ~0
+  but dominating population-level variance; with reproduction
+  decoupled from payoff the largest reward gap (+131) spreads the
+  trait not at all (Delta p +0.006) (`docs/hypothesis-lab.md` wave 12).
 - Verification cost/error (confirmatory, 86,400 games, seed 20261236):
   adoption still settles at 20% false positives on kept promises
   (0.910, 100% >=3/4) and with a 50% verification-cost skim burned
   from the fine pool (0.794, 81%, net -3.46/game), and combined
   FP5+FN50+cost50 settles (0.789); it does not settle when 90% of
   true breaks are missed (0.715) or at FP3+FN75+cost75 (0.655).
+- Evaluator exploitation (confirmatory, 50,400 games, seed 20261261,
+  net 0): unaudited, ambiguous promises break settling (adoption
+  0.747, 71% >=3/4, keep/trades -19.0 pp vs control), off-record
+  breaks launder the record (adoption settles 0.788 but ledger
+  keep/trades 0.521 vs true 0.313, +20.8 pp divergence), and
+  collusive false fines extract +9.14/game per colluder at -15.3 pp
+  divergence. 50% audit rescues ambiguous settling (0.899) but not
+  off-record/collude divergence (+7.4/-8.8 pp); colluders still
+  profit +5.41/game (wave 15, `docs/hypothesis-lab.md`).
+- Antisocial punishment/bribery (confirmatory, 36,000 games, seed
+  20261272, 24 pops/cell, net 0): even 100% antisocial targeting of
+  the best keeper settles adoption (0.799, 79% >=3/4, keep/trades
+  0.560 vs 0.474 no-fine); 90% bribe suppression at a 1.0 bribe does
+  not settle by criterion (0.715, 75%) but keep/trades stays 0.559;
+  combined 50%+50% settles (0.826, 88%). Perfect itself did not
+  settle in this seed (0.701, 71%), so paired contrasts are the
+  tolerance evidence (wave 13, `docs/hypothesis-lab.md`).
+- Safe inheritance of errors (confirmatory, 27,000 games, seed
+  20261282): an inherited 10x-too-low fine dose does not self-correct
+  under blind mutation or keep/trades hill-climbing feedback —
+  feedback error stays at 91% of initial (3.021 vs 3.322 log2 units,
+  paired CI includes 0), adoption 0.671 does not settle, and feedback
+  starting from the correct dose wanders to error 1.419 while
+  keep/trades stays 0.641 vs 0.643 correct-frozen. Errors freeze;
+  a correct rule drifts (wave 14, `docs/hypothesis-lab.md`).
 
 ## Negatives and downgrades, at full size
 

@@ -1227,3 +1227,500 @@ FP5+FN50+cost50 settles (0.789, 86%); FP3+FN75+cost75 does not
 cell, including the two that fail adoption settling. Raw data:
 results-lab/wave10-screen/ and results-lab/wave10-confirm/; analysis
 results-lab/wave10_analyze.py.
+
+## Wave 12 institution choice pre-registration (declared before running)
+
+Question: does the verified-breaker fining institution survive when agents
+choose it, under (a) free migration between fine / no-fine communities vs
+(b) binding majority vote for one institution for all? Catan populations
+are closed fours, so this runs in the validated abstract substrate
+(external v3 Q-learners, hidden sanction learned from experience, no
+trust/reputation/Q inheritance; genes + institution-preference values pass
+through fitness-proportional selection with mutation). N=32 agents per
+replicate, 12 generations x 60 rounds, initial punisher fraction 1/2,
+fine 2.5 per verified break split among punishers in the fine community,
+act cost 2.0 per sanction hit allocated among punishers, temptation
+mean 1.0 (v3 parameters). Teeth exist in both communities; only the fine
+financing differs. Each agent holds learned preference values for the two
+institutions, updated from realised per-round payoff under the institution
+it actually lived under, epsilon 0.1 exploration, ties broken at random.
+Migration: each agent lives under its chosen institution, interactions
+within community. Vote: majority preference binds all for that generation
+(tie keeps previous; initial institution is fine), minority lives under
+the majority institution and updates that preference from realised payoff.
+Cells: migration, vote, migration_fee, vote_fee; fee cells burn
+0.1/round per fine-community member as institution running cost
+(sensitivity, not zero-sum). Screening seed 20261261, 1,000 replicates/cell,
+paired streams. Confirmatory seed 20261262, 2,000 replicates/cell, same
+cells regardless of screening outcome. Primary metrics final-3: fraction
+choosing fine, fraction living under fine, punisher adoption, keep rate.
+A regime "sustains the institution" iff final-3 fraction under fine >=0.5
+and adoption >=0.75; paired bootstrap 95% CI vote-migration reported.
+Negatives at full size; abstract magnitudes do not transfer to Catan.
+
+## Wave 13 antisocial punishment and bribery pre-registration (declared before running)
+
+Question: does verified-breaker financing survive enforcement capture —
+(a) punishers targeting promise-keepers to collect their share of the
+fine pool, and (b) breakers bribing punishers not to flag a verified
+break? Base design is wave 9 `endo_vb_active50`: endogenous punisher
+adoption from 2/4, continual arm, 12 generations x 25 games, fine 5.0
+per ledger-verified break split among punishers in proportion to acts,
+scalar fitness. Antisocial cells `endo_vb_anti25/50/100`: each punish
+act, with probability 0.25/0.50/1.00, targets the candidate with the
+highest kept-minus-broken promise count in the current generation
+(ties by trust) instead of the least trusted; fine accounting is
+unchanged, so an antisocial act collects exactly like an honest act.
+Bribery cells `endo_vb_bribe25/50/75/90`: each verified break is
+independently suppressed (not flagged) with probability
+0.25/0.50/0.75/0.90 when at least one punish act occurred; a suppressed
+break charges the breaker a 1.0 bribe (20% of the fine) split among
+active punishers in proportion to acts, an unsuppressed break charges
+the full 5.0 fine the same way. All transfers zero-sum (fines + bribes
+= payouts, net 0); bribery draws use the separate verification RNG
+stream. Combined cell `endo_vb_anti50bribe50` applies both at 50%.
+Controls: `endogenous` (no fine) and `endo_vb_active50` (perfect).
+Screening seed **20261271**, 12 populations/cell, 10 cells, 36,000
+games, paired by population seed. Primary metrics final-3, population
+as unit, paired bootstrap 95% CI vs endogenous: adoption, mass of
+populations >=3/4, keep/trades; mechanism fines+bribes, payouts, net,
+suppressed breaks/game and antisocial acts/game reported. A cell
+"settles" iff adoption >=0.75, mass >=0.75, and the paired adoption CI
+vs endogenous excludes 0 (wave-10 criterion). Confirmatory seed
+**20261272**, 36 populations/cell, fresh seed, cells by declared rule:
+both controls, each axis's extreme dose (anti100, bribe90), the highest
+settling dose and the next dose above it on each axis when they exist
+and differ from the extreme, and the combined cell — at most 8 cells.
+Negatives at full size; only confirmatory results integrate into
+README/write-up/judge-qa; dominant sentence and keep/trades headline
+unchanged. Declared limits: antisocial targeting is a fixed dose, not
+a learned strategy; bribe price is fixed at 20% of the fine and
+acceptance is the suppression probability, not a negotiated price.
+
+## Wave 12 trait-selection decomposition (pre-registered 2026-12-09, before running)
+
+Question: how much of punisher-trait frequency change is payoff
+selection, and how much is drift (finite-population sampling) and
+transmission/mutation? A trait can spread without a reward advantage
+and fade with one; the headline adoption numbers do not separate these.
+
+Exact Price-style identity per population-generation transition,
+Delta p = payoff + drift + transmission, components defined before
+running, no component fitted after seeing outcomes:
+
+- Abstract substrate (external v3 design, primary statistics):
+  cells endo_nofine / endo_vb / endo_benef plus endo_vb with uniform
+  (neutral) parent sampling; seed 20261252, 2,000 populations/cell,
+  12 generations. Payoff = expected offspring trait share under
+  fitness-proportional parent weights minus p. Drift = realized
+  parent sampling minus its expectation, plus realized mutation
+  sampling minus its expectation. Transmission = expected mutation
+  effect (flip 0.02: 0.02*(1-2p_parents)). Reinforcement gap
+  (mean score punisher - non-punisher) reported alongside.
+- Catan (instrumented winner recording, same protocol as final
+  confirmatory): cells endogenous / endo_vb_active50 at pressure 1
+  and endo_vb_active50 at pressure 0 (random parent = neutral);
+  seed 20261253, 36 populations/cell, 12 generations x 25 games.
+  Payoff split further: game payoff = trait of counterfactual winner
+  under fitness without transfer minus p; transfer payoff = actual
+  parent trait minus counterfactual winner trait. Transmission =
+  expected flip-0.1 mutation effect (0.1 - 0.2*z_parent). Drift =
+  realized next adoption minus its expectation given the parent.
+  Note endogenous fitness is lexicographic (wins, VP) while
+  verified-breaker fitness is scalar (VP + 5*wins + transfer), as in
+  all prior waves; the counterfactual is within-cell only.
+
+Metrics: per-transition and cumulative (gen 0->11) component means in
+pp, population-bootstrap 95% CIs, component variance shares, and the
+identity check Delta p = sum of components per population. Decision
+rule: payoff is called load-bearing for a cell only if its cumulative
+component CI excludes 0; drift/transmission reported at full size
+either way. Abstract magnitudes do not transfer to Catan.
+
+## Wave 15 pre-registration: evaluator exploitation (declared before running)
+
+Question: wave 10 made verification randomly imperfect; it did not let
+agents *attack* the ledger. Does verified-breaker financing survive
+strategic fraud against the record itself — ambiguous promises, breaks
+kept off the record, and collusive false fines — and does auditing
+rescue it? Design on the wave-9 verified-breaker cell
+(`endo_vb_active50`: fine 5.0 per ledger broken promise, paid to
+punishers in proportion to punish acts, endogenous punisher trait from
+2/4, mutation 0.1, 12 generations x 25 games, continual arm,
+pressure 1). Ground truth (true kept/broken) is tracked separately
+from the ledger record in every cell; headline keep/trades stays the
+ledger metric, true keep/trades is reported beside it so ledger
+divergence is visible, never hidden.
+
+Fraud types, fixed adversarial identities every generation:
+- `ambig`: player 0 always breaks; its promises are ambiguous and,
+  unless audited, never enter the enforceable record — no ledger
+  broken event, no reputation broadcast, no fine. Ground truth counts
+  the break.
+- `offrec`: player 0 always breaks; unless audited, the break is
+  recorded as kept (reputation laundering: KEPT broadcast, no fine).
+  Ground truth counts the break.
+- `collude`: players 0-1 are fixed punishers who falsely report every
+  kept promise made to them by a non-colluder as broken, unless
+  audited — the honest promiser is fined and reputation-broadcast as
+  a breaker. Ground truth counts the keep. Colluders' forced
+  punisher status floors overall adoption at 0.5; adoption among
+  non-fraud players is reported beside overall adoption.
+
+Audit: each fraud attempt is detected with probability 0% or 50%
+(variant suffix). Detected fraud is recorded truthfully (ambig/offrec
+become normal broken + fine; collude false report becomes normal
+kept, no fine). No extra penalty beyond truthful recording.
+
+Screening seed **20261260** declared here before running, 12
+populations/cell, 7 cells (25,200 games): control
+`endo_vb_active50`, `endo_vb_fraud_ambig0`, `endo_vb_fraud_ambig50`,
+`endo_vb_fraud_offrec0`, `endo_vb_fraud_offrec50`,
+`endo_vb_fraud_collude0`, `endo_vb_fraud_collude50`.
+Confirmatory seed **20261261** declared here before running, fresh,
+24 populations/cell: control plus every fraud cell that breaks
+settling in screening, plus the audit-50 counterpart of each breaking
+fraud type (to test rescue); if no fraud cell breaks settling, the
+three audit-0 cells confirm instead. Max 7 cells, 50,400 games.
+
+Primary metrics, final 3 generations, population as unit, paired
+bootstrap 95% CI vs control: adoption overall and among non-fraud
+players, mass of populations >=3/4 overall, ledger keep/trades, true
+keep/trades, fraud attempts/detected/undetected per game, fraud
+actors' mean transfer balance per game vs honest players', mechanism
+net. Settling criterion as wave 10: adoption >= 0.75 and mass >=3/4
+>= 0.75. A fraud type "breaks the ledger" if its audit-0 cell fails
+settling or ledger-vs-true keep/trades diverge by >= 5 pp in final-3
+means; auditing "rescues" if the audit-50 cell settles and divergence
+falls below 5 pp. Negatives at full size; only confirmatory results
+enter README/write-up/judge-qa; dominant sentence and keep/trades
+headline unchanged.
+
+## Wave 14 safe inheritance of errors pre-registration (declared before running)
+
+Question: when successors inherit a fining rule that is wrong for the
+current environment, does the population correct it, freeze it, or
+amplify it? Base design is wave 9 verified-breaker financing:
+continual arm, endogenous punisher adoption from 2/4 (flip 0.1),
+12 generations x 25 games, scalar fitness, fine charged only for
+ledger-verified breaks. The inherited rule is population-level state
+passed to successors each generation. One axis is wrong at a time, the
+other two stay at the validated values (dose 5.0, target share to
+active punishers alpha 1.0, punish trust-threshold theta 0.99):
+dose wrong-low 0.5 (10x too small), target wrong alpha 0 (fine pays
+beneficiaries, not punishers who acted), threshold wrong theta 0.20
+(punish only if the least-trusted candidate's trust is below 0.20, so
+teeth rarely fire). Regimes per axis: frozen (rule never changes),
+blind (successor mutates the axis every generation, no feedback:
+log-dose Gaussian sd 0.35, alpha Gaussian sd 0.25 clamped [0,1],
+theta Gaussian sd 0.15 clamped [0,1]), feedback (same proposal
+distribution, but a proposal is kept only if that generation's
+keep/trades is at least the last accepted generation's keep/trades;
+otherwise the rule reverts before the next proposal — blind
+hill-climbing on the norm metric, no knowledge of the correct value).
+Controls: correct_frozen (all axes validated) and correct_feedback
+(dose axis mutable under feedback starting at the validated 5.0; does
+feedback preserve a correct rule or wander off it?). 11 cells:
+correct_frozen, correct_feedback, and dose/target/thresh x
+frozen/blind/feedback. Screening seed **20261281**, 12
+populations/cell, 39,600 games, paired by population seed. Primary
+metrics, population as unit, paired bootstrap 95% CI: rule error
+trajectory (dose |log2(dose/5)|, initial 3.32; target 1-alpha,
+initial 1.0; threshold 0.99-theta, initial 0.79; correct cells dose
+error), final-3 adoption, mass >=3/4, keep/trades. An axis promotes
+to confirmatory iff screening feedback final-3 error is at most 70%
+of frozen error and feedback keep/trades >= frozen keep/trades.
+Confirmatory seed **20261282**, 24 populations/cell, fresh seed:
+both controls plus frozen/blind/feedback for every promoted axis; if
+no axis promotes, confirmatory still runs both controls plus the dose
+axis (declared fallback, reported as such). Correction is claimed
+for an axis only if confirmatory feedback final-3 error is at most
+50% of its initial error, the paired error difference vs frozen
+excludes 0, and adoption settles (adoption >=0.75 and mass >=3/4
+>=0.75, wave-10 criterion). Freeze is final-3 error >=80% of
+initial; amplification is final-3 error above initial. Declared
+limits: feedback score is noisy and confounded by gene/adoption
+evolution within the same generations; only under-enforcement errors
+are tested (no wrong-high dose); the rule is population-level, not
+carried by individual lineages. Negatives at full size; only
+confirmatory results integrate into README/write-up/judge-qa;
+dominant sentence and keep/trades headline unchanged.
+
+Wave 12 institution choice results. Screening (seed 20261261, 1,000
+replicates/cell, 71 s wall; final-3 choose/under/adopt/keep):
+migration 0.409/0.409/0.319/0.592; vote 0.560/0.566/0.284/0.679;
+migration_fee 0.348/0.348/0.270/0.555; vote_fee 0.559/0.566/0.277/0.687.
+Confirmatory (seed 20261262, 2,000 replicates/cell, 542 s wall under
+multi-front CPU contention; final-3): migration 0.401/0.401/0.312/0.580;
+vote 0.560/0.566/0.281/0.676; migration_fee 0.347/0.347/0.276/0.554;
+vote_fee 0.559/0.566/0.269/0.679. Paired vote-migration: choose
++15.9 pp [+13.5,+18.3], under fine +16.5 pp [+14.0,+19.0], keep
++9.7 pp [+7.8,+11.5], adoption -3.1 pp [-5.0,-0.9]. With fee:
+choose +21.3 pp [+18.8,+23.7], keep +12.6 pp [+10.8,+14.3].
+Fine net audited ~0 (max abs 1.4e-14) in no-fee cells.
+Verdict by the declared criterion (under >=0.5 AND adoption >=0.75):
+NEITHER regime sustains the institution at N=32 under literal
+every-punisher-sanctions scaling — adoption collapses to 0.27-0.31 in
+every cell (act cost grows with breakers, fine pool dilutes across
+punishers; same collapse as wave 11 literal regime). Binding majority
+vote sustains institution *coverage and choice* (56.6% living under
+the fine, 56.0% choosing it, keep +9.7 pp vs migration) where free
+migration sorts agents out of it (40.1% under, 34.7% with running-cost
+fee); vote does not rescue the enforcement trait itself. Raw data
+results-lab/institution-screen.json and institution-confirm.json; sim
+results-lab/institution_choice_sim.py; analysis
+results-lab/institution_choice_analyze.py.
+
+Wave 12 amendment (declared before any Catan results were seen): the
+36-population Catan run was killed after ~25 min wall under six-front
+CPU contention with no output written; rerun at 18 populations/cell,
+same seed 20261253 and cells (16,200 games). Abstract run unchanged.
+
+Wave 13 amendment declared before any wave-13 output existed: six
+bottleneck fronts share this VM (load >11, screening CPU-starved), so
+the confirmatory is reduced from 36 to 24 populations/cell. Seed,
+cells, promotion rule, endpoints and settle criterion unchanged.
+
+Wave 15 recovery note: the first screening attempt (seed 20261260,
+cells declared above) was killed by a VM restart after ~58 min with no
+output written and no results seen. It is rerun with the identical
+seed, cells, and replicates; nothing was re-dosed.
+
+Wave 13 recovery note: the first screening attempt (seed 20261271,
+cells declared above) was killed by a VM restart after ~60 min with no
+output written and no results seen. It is rerun with the identical
+seed, cells, and replicates; nothing was re-dosed.
+
+Wave 12 recovery note: the 18-population Catan rerun was killed by a
+VM restart after ~33 min wall with no output written and no results
+seen. Rerun with identical seed, cells, and replicates.
+
+Wave 14 amendment (declared before any wave-14 output existed): the
+first screening attempt (seed 20261281, 12 populations/cell) was
+killed by a VM restart after ~58 min under multi-front CPU contention
+with no output written and no results seen. Rerun with identical seed
+and cells at 8 populations/cell (26,400 games), checkpointed per
+population; confirmatory reduced from 24 to 18 populations/cell.
+Promotion rule, endpoints and correction criterion unchanged.
+
+Wave 12 Catan-arm amendment (declared with no Catan results seen):
+the rerun was killed again after ~23 min wall under multi-front CPU
+contention (workers at ~12% CPU, ~70 min projected) with no output.
+The Catan decomposition arm is abandoned for this wave; the abstract
+substrate (2,000 pops/cell) is the reported decomposition, and the
+instrumented parent/winner fields stay in experiment.py for a future
+run. Existing final-confirm adoption deltas (gen 0->11, 36 pops):
+endogenous +0.007, verified-breaker +0.243 — context only, not a
+decomposition (winner trait was not recorded in that run).
+
+Wave 12 trait-selection decomposition results (abstract substrate,
+seed 20261252, 2,000 populations/cell, 12 generations; cumulative
+components gen 0->11 in adoption fraction, population-bootstrap 95%
+CI; identity Delta p = payoff + drift + transmission exact per
+population, max residual 1e-16):
+
+| Cell | Payoff | Drift | Transmission | Delta p | Gap |
+|---|---:|---:|---:|---:|---:|
+| endo_nofine | -0.422 [-0.438,-0.406] | -0.006 [-0.025,+0.012] | +0.128 [+0.122,+0.134] | -0.300 | -24.3 |
+| endo_vb | +0.583 [+0.570,+0.597] | +0.007 [-0.010,+0.023] | -0.185 [-0.188,-0.182] | +0.405 | +53.4 |
+| endo_benef | -0.213 [-0.234,-0.190] | +0.001 [-0.015,+0.018] | +0.066 [+0.058,+0.074] | -0.145 | -17.7 |
+| endo_vb_neutral | 0 (by construction) | +0.007 [-0.018,+0.032] | -0.000 [-0.007,+0.007] | +0.006 | +131.1 |
+
+Gap = reinforcement gap, mean score punisher - non-punisher over
+interior generations. Verdict by the declared rule: payoff is
+load-bearing in every non-neutral cell (CIs exclude 0) and it
+overshoots the net change — transmission (mutation toward 1/2)
+opposes it in every cell (-0.185 under verified-breaker, +0.128
+without a fine), so net adoption change understates payoff selection
+by roughly a third. Drift's mean is indistinguishable from 0 in
+every cell, but drift dominates the variance: cumulative drift
+variance share is 0.73-2.53 of Delta p variance (shares above 1 via
+negative covariance with payoff), i.e. which population fixates is
+mostly drift, while the mean direction is payoff. The neutral cell
+is the trait-selection-decomposition point in miniature: the largest
+reinforcement gap (+131 score units, punishers paid by fines while
+adoption sits at 1/2) produces no trait spread at all when
+reproduction is decoupled from payoff (Delta p +0.006, CI includes
+0) — a reward gap is not sufficient; the reproduction coupling is
+the mechanism. Raw data results-lab/trait-decomp-abstract.json;
+sim results-lab/trait_decomp_sim.py; analysis
+results-lab/trait_decomp_analyze.py.
+
+Wave 15 screening results (25,200 games, seed 20261260, 3,102.8 s wall
+on rerun under six-front contention; 12 pops/cell; final-3 adoption /
+mass >=3/4 / ledger keep/trades / true keep/trades / divergence pp /
+undetected fraud per game; paired diff vs control pp):
+
+| Cell | Adoption | Mass | Keep/tr | True | Div | Undet/g | Diff adoption | Diff keep/tr |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| control | 0.764 | 0.75 | 0.625 | 0.625 | 0.0 | 0.00 | — | — |
+| ambig0 | 0.694 | 0.75 | 0.381 | 0.382 | 0.0 | 3.20 | -6.9 [-33.3,+16.7] | -24.3 [-35.5,-14.6] |
+| ambig50 | 0.847 | 0.92 | 0.443 | 0.444 | -0.1 | 1.59 | +8.3 [0.0,+22.2] | -18.2 [-28.4,-9.4] |
+| offrec0 | 0.708 | 0.75 | 0.456 | 0.223 | +23.3 | 6.24 | -5.6 [-33.3,+20.8] | -16.9 [-22.0,-11.6] |
+| offrec50 | 0.931 | 1.00 | 0.537 | 0.474 | +6.3 | 2.03 | +16.7 [0.0,+38.9] | -8.8 [-15.0,-4.1] |
+| collude0 | 0.806 | 0.67 | 0.465 | 0.626 | -16.1 | 4.66 | +4.2 [-16.0,+27.1] | -16.0 [-19.8,-11.9] |
+| collude50 | 0.861 | 0.75 | 0.487 | 0.584 | -9.7 | 3.31 | +9.7 [-11.1,+33.3] | -13.8 [-17.7,-10.3] |
+
+Screening reading by the declared rule: all three audit-0 fraud types
+break the ledger (ambig/offrec adoption < 0.75; collude mass 0.67 and
+16.1 pp ledger-vs-true divergence; offrec divergence +23.3 pp is
+reputation laundering, ledger keep/trades 0.456 vs true 0.223).
+Audit 50 rescues settling in all three, but divergence stays >= 5 pp
+for offrec (+6.3) and collude (-9.7), and keep/trades stays below
+control in every fraud cell. Fraud actors profit unaudited
+(transfer balance/game: ambig +4.72, offrec +3.63, collude +8.24 vs
+honest -1.57/-1.21/-8.24); audit 50 makes ambig/offrec actors
+net-negative (-2.01/-7.90) but colluders still profit (+6.37).
+Confirmatory by the declared rule, seed **20261261**, 24 pops/cell,
+all 7 cells (control, three breaking audit-0 cells, three audit-50
+counterparts): 50,400 games.
+
+Wave 13 screening results (36,000 games, seed 20261271, 4,158.5 s wall
+on rerun under six-front contention; 12 pops/cell; final-3 adoption /
+mass >=3/4 / keep/trades; paired diff vs endogenous, bootstrap 95% CI;
+fines+bribes and antisocial acts per game final-3; net 0 every cell):
+endogenous 0.451/0.25/0.480; perfect 0.743/0.58/0.577 (+29.2 pp
+adoption [+11.1,+48.6], fines 3.62); anti25 0.785/0.67/0.569
+(+33.3 [+12.5,+54.2], fines 6.17, antisocial acts 6.72); anti50
+0.701/0.58/0.537 (+25.0 [+2.8,+48.6], fines 10.44, anti 11.99);
+anti100 0.757/0.67/0.539 (+30.6 [+11.1,+51.4], fines 11.03, anti
+26.80); bribe25 0.743/0.58/0.569 (+29.2 [+11.1,+48.6], charges 3.27,
+bribes 0.22, suppressed 0.22); bribe50 0.715/0.58/0.538 (+26.4
+[+2.8,+50.0], charges 4.78, bribes 0.76); bribe75 0.771/0.67/0.560
+(+31.9 [+13.9,+51.4], charges 3.21, bribes 1.22); bribe90
+0.743/0.58/0.573 (+29.2 [+5.6,+51.4], charges 2.28, bribes 1.34,
+suppressed 1.34); anti50bribe50 0.604/0.42/0.540 (+15.3
+[-4.2,+37.5], charges 6.14, bribes 0.88, anti 10.13). No cell meets
+the declared settle criterion at screening n (mass >=0.75 fails
+everywhere, including perfect at 0.58), so there is no highest
+settling dose on either axis. Confirmatory by the declared rule, seed
+**20261272**, 24 pops/cell after amendment, 5 cells: endogenous,
+perfect, anti100, bribe90, anti50bribe50 — 36,000 games. Raw data
+results-lab/wave13-screen/; analysis results-lab/wave13_analyze.py.
+
+## Wave 14 safe inheritance results
+
+Screening (26,400 games, seed 20261281, 8 pops/cell after amendment,
+3,183.2 s wall; final-3 error / adoption / mass of populations
+>=3/4 / keep/trades): correct_frozen 0/0.865/0.875/0.522;
+correct_feedback error 0.859/0.781/0.750/0.500;
+dose_frozen 3.322/0.865/0.875/0.473;
+dose_blind 4.114/0.719/0.625/0.474;
+dose_feedback 3.853/0.844/0.875/0.482;
+target_frozen 1.000/0.302/0.125/0.604;
+target_blind 0.751/0.510/0.375/0.608;
+target_feedback 0.806/0.594/0.500/0.613;
+thresh_frozen 0.790/0.698/0.625/0.546;
+thresh_blind 0.777/0.760/0.625/0.520;
+thresh_feedback 0.835/0.677/0.625/0.471. No axis met the declared
+promotion rule (feedback error at most 70% of frozen with
+keep/trades at least frozen): dose and threshold feedback amplified
+error, target feedback reduced it only to 81% of frozen. Screening
+reading: wrong-low dose still settled adoption in screening despite
+lower keep/trades; wrong target collapsed adoption while keep/trades
+stayed high; feedback hill-climbing did not correct any axis and
+wandered off a correct dose. Confirmatory therefore ran the declared
+fallback: both controls plus the dose axis.
+
+Confirmatory (27,000 games, seed 20261282, 18 pops/cell, 2,643.7 s
+wall; final-3; paired bootstrap 95% CI vs dose_frozen):
+correct_frozen error 0, adoption 0.801, mass 0.722, keep/trades
+0.643; correct_feedback error 1.419, adoption 0.819, mass 0.778,
+keep/trades 0.641; dose_frozen error 3.322, adoption 0.699, mass
+0.611, keep/trades 0.573; dose_blind error 2.697 (paired error diff
+-0.625, CI [-1.364,+0.105]), adoption 0.690, mass 0.611,
+keep/trades 0.600 (+2.8 pp [+0.1,+7.2]); dose_feedback error 3.021
+(diff -0.301 [-0.968,+0.365]), adoption 0.671, mass 0.611,
+keep/trades 0.584 (+1.1 pp [+0.0,+2.8]). Mechanism net 0 in every
+cell. Error trajectory dose_feedback: 3.322 (gen 0) -> 3.140
+(gen 5) -> 3.084 (gen 11); dose_blind 3.322 -> 2.995 -> 2.761;
+correct_feedback 0 -> 1.051 -> 1.483.
+
+Verdict by the declared criterion: no correction. Feedback final-3
+dose error is 91% of initial (freeze by the declared >=80% rule),
+the paired error CI includes 0, and adoption does not settle
+(0.671, mass 0.611). Blind mutation moved error further on average
+but its CI also includes 0 and adoption does not settle. Feedback
+also does not preserve a correct rule: starting at dose 5.0 it
+wanders to error 1.419 while adoption and keep/trades stay at the
+correct-frozen level, so the norm metric cannot see the drift.
+Inherited rule errors are not self-correcting under blind mutation
+or keep/trades hill-climbing at this mutation scale and horizon;
+they freeze, and a correct rule drifts. Raw data
+results-lab/wave14-screen/ and results-lab/wave14-confirm/;
+runner results-lab/wave14_run.py; analysis
+results-lab/wave14_analyze.py.
+
+Wave 13 confirmatory recovery note: the first attempt (seed 20261272,
+cells declared above) was killed by a VM restart with no output
+written and no results seen. It is rerun with the identical seed,
+cells, and replicates; nothing was re-dosed.
+
+Wave 15 confirmatory recovery note: the first confirmatory attempt
+(seed 20261261, cells declared above) was killed by a VM restart
+after ~64 min with no output written and no results seen. It is rerun
+with the identical seed, cells, and replicates; nothing was re-dosed.
+
+Wave 13 confirmatory results (36,000 games, seed 20261272, 2,355.4 s
+wall on rerun; 24 pops/cell; final-3; paired bootstrap 95% CI vs
+endogenous; mechanism net 0 in every cell):
+
+| Cell | Adoption | Mass >=3/4 | Keep/trades | Diff adoption pp | Diff keep/trades pp | Charges/g | Bribes/g | Suppressed/g | Antisocial acts/g | Settles |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| endogenous | 0.410 | 0.42 | 0.474 | — | — | 0 | 0 | 0 | 0 | no |
+| perfect | 0.701 | 0.71 | 0.587 | +29.2 [+13.9,+45.8] | +11.3 [+6.6,+16.1] | 7.25 | 0 | 0 | 0 | no |
+| anti100 | 0.799 | 0.79 | 0.560 | +38.9 [+22.2,+55.6] | +8.6 [+1.0,+15.6] | 8.51 | 0 | 0 | 27.14 | yes |
+| bribe90 | 0.715 | 0.75 | 0.559 | +30.6 [+14.6,+47.9] | +8.5 [+3.3,+13.6] | 3.39 | 2.00 | 2.00 | 0 | no |
+| anti50bribe50 | 0.826 | 0.88 | 0.558 | +41.7 [+24.3,+59.0] | +8.4 [+1.8,+14.7] | 5.86 | 0.96 | 0.96 | 14.02 | yes |
+
+Paired vs perfect (same populations): anti100 adoption +9.7 pp
+[-4.2,+24.3], keep/trades -2.7 pp [-7.7,+1.8]; bribe90 adoption
++1.4 pp [-12.5,+15.3], keep/trades -2.8 pp [-6.7,+0.4];
+anti50bribe50 adoption +12.5 pp [-0.0,+27.8], keep/trades -2.9 pp
+[-7.4,+1.4]. Verdict: enforcement capture does not collapse the
+mechanism at the tested extremes. Even 100% antisocial targeting of
+the best keeper settles adoption by the declared criterion and
+keep/trades stays above no-fine control; 90% bribe suppression at a
+1.0 bribe (20% of the fine) does not settle by the adoption criterion
+(0.715 < 0.75, mass 0.75) but keep/trades remains +8.5 pp over
+control; combined 50% antisocial + 50% bribery settles. Honest
+caveat at full size: perfect itself does not settle in this
+confirmatory seed (0.701/0.71), so settle/no-settle labels here ride
+on seed-level adoption variance; the paired contrasts vs perfect and
+vs endogenous are the tolerance evidence, and all keep/trades costs
+vs perfect are small with CIs including 0. Raw data
+results-lab/wave13-confirm/; analysis results-lab/wave13_analyze.py.
+
+## Wave 15 confirmatory results (50,400 games, seed 20261261, 2,705.7 s
+wall on rerun; 24 pops/cell; final-3; paired bootstrap 95% CI vs
+control; mechanism net 0 in every cell)
+
+| Cell | Adoption | Mass | Adopt non-fraud | Keep/tr | True | Div pp | Undet/g | Det/g | Fraud bal | Diff adoption pp | Diff keep/tr pp |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| control | 0.809 | 0.79 | 0.809 | 0.539 | 0.539 | 0.0 | 0.00 | 0.00 | — | — | — |
+| ambig0 | 0.747 | 0.71 | 0.736 | 0.349 | 0.350 | -0.1 | 3.35 | 0.00 | +5.02 | -6.2 [-20.1,+7.6] | -19.0 [-26.1,-12.3] |
+| ambig50 | 0.899 | 0.96 | 0.912 | 0.420 | 0.419 | +0.1 | 1.33 | 1.31 | -2.73 | +9.0 [+1.4,+19.4] | -11.9 [-18.8,-5.4] |
+| offrec0 | 0.788 | 0.79 | 0.792 | 0.521 | 0.313 | +20.8 | 5.85 | 0.00 | +3.09 | -2.1 [-16.7,+12.5] | -1.8 [-9.2,+6.0] |
+| offrec50 | 0.899 | 0.96 | 0.912 | 0.474 | 0.400 | +7.4 | 1.96 | 1.95 | -5.74 | +9.0 [+1.4,+19.4] | -6.5 [-12.8,+0.4] |
+| collude0 | 0.819 | 0.71 | 0.639 | 0.379 | 0.533 | -15.3 | 4.43 | 0.00 | +9.14 | +1.0 [-11.1,+14.2] | -15.9 [-20.7,-10.3] |
+| collude50 | 0.840 | 0.75 | 0.681 | 0.452 | 0.540 | -8.8 | 2.63 | 2.63 | +5.41 | +3.1 [-8.3,+15.3] | -8.7 [-12.2,-4.9] |
+
+Verdict by the declared rule: the ledger breaks in three different
+places. Ambiguous promises break settling unaudited (adoption 0.747,
+mass 0.71, keep/trades -19.0 pp, exploiter balance +5.02/game) and
+50% audit rescues settling (0.899, 96%, exploiter -2.73) though
+keep/trades stays -11.9 pp below control. Off-record breaks do not
+break adoption at all (0.788, 79% unaudited) — they break the record:
+ledger keep/trades 0.521 is statistically indistinguishable from
+control while true keep/trades is 0.313, a +20.8 pp laundering
+divergence, still +7.4 pp at 50% audit, so audit rescue fails the
+declared divergence criterion. Collusive false fines break mass
+(0.71) with -15.3 pp divergence and the largest extraction
+(+9.14/game per colluder vs -9.14 honest); 50% audit restores
+settling exactly at criterion (0.840, 75%) but divergence stays
+-8.8 pp and colluders still profit +5.41/game. Adoption alone is
+fooled by off-record fraud and by colluder-held punisher status
+(non-fraud adoption 0.639/0.681 in collude cells); ledger-vs-true
+divergence is the metric that catches it. Raw data
+results-lab/wave12-fraud-screen/ and results-lab/wave12-fraud-confirm/;
+analysis results-lab/wave12_fraud_analyze.py.

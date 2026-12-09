@@ -43,6 +43,11 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
     ]
     inherited: dict = {}
     grudges: dict = {}
+    rule_axis, rule_regime, rule = _inherit_rule(variant)
+    rule_rng = random.Random(seed + 555557)
+    rule_accepted = rule[rule_axis] if rule else None
+    rule_baseline = None
+    rule_pending = False
     init = {"endo_init1": 1, "endo_init3": 3}.get(variant, 2)
     traits = [0.5] * 4 if variant == "endo_cont" else [i < init for i in range(4)]
     rows = []
@@ -59,9 +64,15 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
         ]
         if variant.startswith("endo_vb_het_"):
             _apply_heterogeneity(players, genes, variant, generation)
+        if variant.startswith("endo_vb_fraud_collude"):
+            for p in players[:2]:  # colluders hold punisher status
+                p.punisher = True
+                p.punish_dose = 1.0
         for p in players:
             p._population = players
             p.grudge = grudges.get(p.color)
+            if rule:
+                p.rule_theta = rule["theta"]
             if _inherits(arm, variant) and p.color in inherited:
                 p.restore_memories(inherited[p.color])
         for g in range(games_per_gen):
@@ -74,7 +85,19 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
                 p.vp_total += get_actual_victory_points(game.state, p.color)
                 p.wins += int(winner == p.color)
         resolved = ledger.kept + ledger.broken
-        mechanism = _apply_transfers(players, variant, verify_rng)
+        mechanism = _apply_transfers(players, variant, verify_rng, rule)
+        # Wave 12: record the selected parent and the counterfactual
+        # winner under fitness without transfers (trait decomposition).
+        best = max(players, key=lambda p: _fitness(p, variant))
+        if variant == "endo_subsidy_scalar" or variant.startswith(
+                ("endo_self_", "endo_vb_", "endo_vbver", "endo_inherit_")):
+            best_no_transfer = max(
+                players, key=lambda p: p.vp_total + 5 * p.wins)
+        else:
+            best_no_transfer = best
+        parent = best
+        if rng.random() > pressure:
+            parent = rng.choice(players)
         rows.append({
             "arm": arm,
             "replicate": replicate,
@@ -112,14 +135,62 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             "flagged_true_per_game": mechanism.get("flagged_true", 0) / games_per_gen,
             "flagged_false_per_game": mechanism.get("flagged_false", 0) / games_per_gen,
             "missed_breaks_per_game": mechanism.get("missed", 0) / games_per_gen,
+            "mechanism_bribes_per_game": mechanism.get("bribes", 0.0) / games_per_gen,
+            "suppressed_breaks_per_game": mechanism.get("suppressed", 0) / games_per_gen,
+            "antisocial_acts_per_game": sum(
+                getattr(p, "antisocial_acts", 0) for p in players) / games_per_gen,
+            "rule_dose": rule["dose"] if rule else 5.0,
+            "rule_alpha": rule["alpha"] if rule else 1.0,
+            "rule_theta": rule["theta"] if rule else 0.99,
+            "rule_error": _rule_error(rule_axis, rule) if rule else 0.0,
+            "true_keep_trades": ledger.true_kept / ledger.trades if ledger.trades else None,
+            "true_broken_per_game": ledger.true_broken / games_per_gen,
+            "fraud_attempts_per_game": ledger.fraud_attempts / games_per_gen,
+            "fraud_detected_per_game": ledger.fraud_detected / games_per_gen,
+            "fraud_undetected_per_game": ledger.fraud_undetected / games_per_gen,
+            "false_flags_per_game": ledger.false_flags / games_per_gen,
+            "ambiguous_per_game": ledger.ambiguous / games_per_gen,
+            "adoption_nonfraud": _mean([
+                p.punish_dose for p in players
+                if p.index not in _fraud_indices(variant)]),
+            "fraud_balance_per_game": _mean([
+                p.transfer_balance / games_per_gen for p in players
+                if p.index in _fraud_indices(variant)]),
+            "honest_balance_per_game": _mean([
+                p.transfer_balance / games_per_gen for p in players
+                if p.index not in _fraud_indices(variant)]),
+            "parent_punisher": int(parent.punisher),
+            "winner_no_transfer_punisher": int(best_no_transfer.punisher),
+            "mean_scalar_fitness_punisher": _mean(
+                [(p.vp_total + 5 * p.wins + p.transfer_balance) / games_per_gen
+                 for p in players if p.punisher]),
+            "mean_scalar_fitness_nonpunisher": _mean(
+                [(p.vp_total + 5 * p.wins + p.transfer_balance) / games_per_gen
+                 for p in players if not p.punisher]),
+            "mean_transfer_punisher": _mean(
+                [p.transfer_balance / games_per_gen
+                 for p in players if p.punisher]),
+            "mean_transfer_nonpunisher": _mean(
+                [p.transfer_balance / games_per_gen
+                 for p in players if not p.punisher]),
         })
+        if rule and rule_regime != "frozen":
+            # Wave 14: successor inherits the rule; blind mutation, or
+            # feedback hill-climbing on keep/trades (see lab record).
+            if rule_regime == "feedback":
+                score = ledger.kept / ledger.trades if ledger.trades else 0.0
+                if rule_pending and score < rule_baseline:
+                    rule[rule_axis] = rule_accepted  # revert proposal
+                else:
+                    rule_accepted, rule_baseline = rule[rule_axis], score
+                rule_pending = True
+            rule[rule_axis] = _mutate_rule(rule_axis, rule[rule_axis],
+                                          rule_rng)
         # Self-improvement under selection pressure: with probability
         # `pressure` the best performer's genes seed the successors;
         # otherwise a random performer's do. Pressure 0 is drift, 1 is
         # maximal selection. One knob, swept.
-        best = max(players, key=lambda p: _fitness(p, variant))
-        if rng.random() > pressure:
-            best = rng.choice(players)
+        best = parent
         if variant == "endogenous" or variant.startswith("endo_"):
             if variant == "endo_cont":
                 traits = [_clamp(best.punish_dose + rng.gauss(0, 0.15), 0.0, 1.0)
@@ -140,7 +211,8 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
                 flip = {"endo_mut02": 0.02, "endo_mut25": 0.25,
                         "endo_mut02_protect": 0.02}.get(variant, 0.1)
                 seed_trait = (traits[best.index]
-                              if variant.startswith("endo_vb_het_")
+                              if variant.startswith(
+                                  ("endo_vb_het_", "endo_vb_fraud_collude"))
                               else best.punisher)
                 traits = [seed_trait if rng.random() >= flip else not seed_trait
                           for _ in COLORS]
@@ -214,10 +286,50 @@ VB_ACTIVE = {"endo_vb_active15": 1.5, "endo_vb_active50": 5.0,
              "endo_vb_active150": 15.0,
              **{f"endo_vb_het_{k}": 5.0 for k in
                 ("never1", "never2", "over1", "over2", "mix",
-                 "invade1", "invade2", "invade_repeat")}}
+                 "invade1", "invade2", "invade_repeat")},
+             **{f"endo_vb_fraud_{k}{a}": 5.0
+                for k in ("ambig", "offrec", "collude")
+                for a in ("0", "50")}}
 
 
-def _apply_transfers(players, variant, verify_rng=None):
+def _fraud_indices(variant):
+    if variant.startswith("endo_vb_fraud_collude"):
+        return (0, 1)
+    if variant.startswith("endo_vb_fraud_"):
+        return (0,)
+    return ()
+
+
+def _inherit_rule(variant):
+    """Wave 14 inherited rule state; see docs/hypothesis-lab.md."""
+    if not variant.startswith("endo_inherit_"):
+        return None, None, None
+    rest = variant.removeprefix("endo_inherit_")
+    axis, regime = ("dose", rest.removeprefix("correct_")) \
+        if rest.startswith("correct_") else rest.rsplit("_", 1)
+    axis = {"target": "alpha", "thresh": "theta"}.get(axis, axis)
+    rule = {"dose": 5.0, "alpha": 1.0, "theta": 0.99}
+    if not rest.startswith("correct_"):
+        rule[axis] = {"dose": 0.5, "alpha": 0.0, "theta": 0.20}[axis]
+    return axis, regime, rule
+
+
+def _rule_error(axis, rule):
+    if axis == "dose":
+        return abs(math.log2(rule["dose"] / 5.0))
+    if axis == "alpha":
+        return 1.0 - rule["alpha"]
+    return 0.99 - rule["theta"]
+
+
+def _mutate_rule(axis, value, rng):
+    if axis == "dose":
+        return value * math.exp(rng.gauss(0, 0.35))
+    sd = 0.25 if axis == "alpha" else 0.15
+    return _clamp(value + rng.gauss(0, sd), 0.0, 1.0)
+
+
+def _apply_transfers(players, variant, verify_rng=None, rule=None):
     """Set per-player transfer balances for one generation.
 
     Self-funded variants are zero-sum by construction: every unit paid to
@@ -227,7 +339,32 @@ def _apply_transfers(players, variant, verify_rng=None):
     for p in players:
         p.transfer_balance = 0.0
     fines = payouts = refunds = 0.0
-    if variant == "endo_subsidy_scalar":
+    if variant.startswith("endo_inherit_"):
+        # Wave 14: inherited dose/target rule, zero-sum. Alpha share of
+        # the fine pays punishers who acted; the rest pays beneficiaries.
+        rule = rule or _inherit_rule(variant)[2]
+        charges = [rule["dose"] * p.broken_promises for p in players]
+        fines = sum(charges)
+        acts = sum(p.punish_acts for p in players)
+        victimized = sum(getattr(p, "victimized_promises", 0)
+                         for p in players)
+        for p, charge in zip(players, charges):
+            p.transfer_balance = -charge
+            if acts:
+                p.transfer_balance += (rule["alpha"] * fines
+                                       * p.punish_acts / acts)
+            if victimized:
+                p.transfer_balance += ((1 - rule["alpha"]) * fines
+                                       * getattr(p, "victimized_promises", 0)
+                                       / victimized)
+        payouts = fines if acts or victimized else 0.0
+        if not acts:  # active share refunded to breakers
+            refunds = rule["alpha"] * fines
+            payouts -= refunds
+            for p, charge in zip(players, charges):
+                if fines:
+                    p.transfer_balance += refunds * charge / fines
+    elif variant == "endo_subsidy_scalar":
         for p in players:
             p.transfer_balance = 0.3 * p.punish_acts
         payouts = sum(p.transfer_balance for p in players)
@@ -300,6 +437,41 @@ def _apply_transfers(players, variant, verify_rng=None):
         return {"fines": fines, "payouts": payouts, "refunds": refunds,
                 "net": net, "cost": cost, "flagged_true": flagged_true,
                 "flagged_false": flagged_false, "missed": missed}
+    elif variant.startswith(("endo_vb_anti", "endo_vb_bribe")):
+        # Wave 13: antisocial targeting (agent.py) and/or bribery.
+        # A suppressed break charges a 1.0 bribe instead of the 5.0
+        # fine; both split among active punishers. Zero-sum.
+        m = re.search(r"bribe(\d+)", variant)
+        suppress = int(m.group(1)) / 100 if m else 0.0
+        rng = verify_rng or random.Random(0)
+        acts = sum(p.punish_acts for p in players)
+        suppressed = 0
+        bribes = 0.0
+        charges = []
+        for p in players:
+            charge = 0.0
+            for _ in range(p.broken_promises):
+                if acts and rng.random() < suppress:
+                    suppressed += 1
+                    bribes += 1.0
+                    charge += 1.0
+                else:
+                    charge += 5.0
+            charges.append(charge)
+        fines = sum(charges)
+        for p, charge in zip(players, charges):
+            p.transfer_balance = -charge
+        if acts:
+            payouts = fines
+            for p in players:
+                p.transfer_balance += payouts * p.punish_acts / acts
+        else:
+            refunds = fines
+            for p, charge in zip(players, charges):
+                p.transfer_balance += charge
+        net = sum(p.transfer_balance for p in players)
+        return {"fines": fines, "payouts": payouts, "refunds": refunds,
+                "net": net, "bribes": bribes, "suppressed": suppressed}
     elif variant in VB_BENEF or variant in VB_ACTIVE or variant in (
             "endo_vb_benef_active50", "endo_vb_fundcap50",
             "endo_vb_active50_decay50", "endo_vb_tempt10",
@@ -369,7 +541,7 @@ def _fitness(p, variant):
         keep = p.ledger.kept / resolved if resolved else 0.0
         bonus += 2.0 * keep * 25  # collective dividend, VP-equivalent/game
     if variant == "endo_subsidy_scalar" or variant.startswith(
-            ("endo_self_", "endo_vb_", "endo_vbver")):
+            ("endo_self_", "endo_vb_", "endo_vbver", "endo_inherit_")):
         return (p.vp_total + 5 * p.wins + p.transfer_balance,)
     if variant in ("endo_freqsub", "endo_collective_scalar"):
         score = p.vp_total + 5 * p.wins

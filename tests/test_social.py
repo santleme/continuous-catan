@@ -221,3 +221,130 @@ def test_heterogeneity_fixed_types_and_migrant():
     assert not ps[0].punisher and genes[0].break_bias == 1.0
     mech = _apply_transfers(mk(), "endo_vb_het_never1")
     assert abs(mech["net"]) < 1e-9 and mech["fines"] == 5.0 * 8
+
+
+def test_antisocial_punishment_targets_keeper():
+    from types import SimpleNamespace
+    ledger = Ledger()
+    player = SocialPlayer(Color.RED, ledger, Genes(), "continual", seed=1,
+                          variant="endo_vb_anti100", punisher=True)
+    keeper = SocialPlayer(Color.BLUE, ledger, Genes(), "continual", seed=2)
+    breaker = SocialPlayer(Color.WHITE, ledger, Genes(), "continual", seed=3)
+    keeper.kept_promises, keeper.broken_promises = 9, 1
+    breaker.kept_promises, breaker.broken_promises = 0, 8
+    player._population = [player, keeper, breaker]
+    from catanatron.models.enums import Action, ActionType
+    actions = [Action(Color.RED, ActionType.MOVE_ROBBER, (0, c))
+               for c in (Color.BLUE, Color.WHITE)]
+    assert player._punish_target(actions) == Color.BLUE
+    assert player.antisocial_acts == 1
+
+
+def test_bribery_suppresses_flag_zero_sum():
+    import random
+    from types import SimpleNamespace
+    from continuous_catan.experiment import _apply_transfers
+    def players():
+        return [SimpleNamespace(punisher=i < 2, punish_acts=a,
+                                punished_times=0, broken_promises=b,
+                                kept_promises=0, transfer_balance=0.0)
+                for i, (a, b) in enumerate([(10, 0), (5, 0), (0, 4),
+                                            (0, 2)])]
+    # No bribery dose: identical to wave-9 fine accounting.
+    ps = players()
+    mech = _apply_transfers(ps, "endo_vb_anti100", random.Random(1))
+    assert mech["fines"] == 5.0 * 6 and mech["suppressed"] == 0
+    assert abs(mech["net"]) < 1e-9
+    # Full suppression would be bribe100; at 90% some breaks are
+    # suppressed, each charged 1.0 instead of 5.0, still zero-sum.
+    ps = players()
+    mech = _apply_transfers(ps, "endo_vb_bribe90", random.Random(1))
+    assert mech["suppressed"] > 0
+    assert mech["bribes"] == 1.0 * mech["suppressed"]
+    assert mech["fines"] == 5.0 * 6 - 4.0 * mech["suppressed"]
+    assert abs(mech["net"]) < 1e-9
+    assert abs(sum(p.transfer_balance for p in ps)) < 1e-9
+
+
+def test_evaluator_fraud_ledger_vs_ground_truth():
+    from types import SimpleNamespace
+    from catanatron.models.enums import Action, ActionType
+    from continuous_catan.experiment import _apply_transfers
+
+    def setup(variant, promiser_idx=0, beneficiary=Color.BLUE):
+        ledger = Ledger()
+        colors = [Color.RED, Color.BLUE, Color.WHITE, Color.ORANGE]
+        players = [SocialPlayer(c, ledger, Genes(), "continual", seed=i + 1,
+                                variant=variant, index=i)
+                   for i, c in enumerate(colors)]
+        for p in players:
+            p._population = players
+        promiser = players[promiser_idx]
+        kind = variant.removeprefix("endo_vb_fraud_").rstrip("05")
+        ledger.promises = [{"promiser": promiser.color,
+                            "beneficiary": beneficiary, "open": True,
+                            "horizon": 1, "fraud": kind}]
+        game = SimpleNamespace(state=SimpleNamespace(colors=colors))
+        return ledger, players, promiser, game
+
+    # Ambiguous, unaudited: true break, nothing in the ledger, no fine.
+    ledger, players, promiser, game = setup("endo_vb_fraud_ambig0")
+    promiser._move_robber(game, [Action(Color.RED, ActionType.MOVE_ROBBER,
+                                        (0, Color.BLUE))])
+    assert ledger.true_broken == 1 and ledger.ambiguous == 1
+    assert ledger.kept == 0 and ledger.broken == 0
+    assert ledger.fraud_undetected == 1 and promiser.broken_promises == 0
+
+    # Off-record, unaudited: true break laundered as ledger kept.
+    ledger, players, promiser, game = setup("endo_vb_fraud_offrec0")
+    promiser._move_robber(game, [Action(Color.RED, ActionType.MOVE_ROBBER,
+                                        (0, Color.BLUE))])
+    assert ledger.true_broken == 1 and ledger.kept == 1
+    assert ledger.broken == 0 and promiser.broken_promises == 0
+
+    # Collusive false report, unaudited: true keep fined as broken.
+    ledger, players, promiser, game = setup(
+        "endo_vb_fraud_collude0", promiser_idx=2, beneficiary=Color.RED)
+    promiser.genes.break_bias = -1.0  # truly keeps; report is false
+    promiser.punisher, promiser.punish_dose = True, 1.0
+    promiser._move_robber(game, [
+        Action(Color.WHITE, ActionType.MOVE_ROBBER, (0, Color.RED)),
+        Action(Color.WHITE, ActionType.MOVE_ROBBER, (1, Color.BLUE))])
+    assert ledger.true_kept == 1 and ledger.broken == 1
+    assert ledger.false_flags == 1 and promiser.broken_promises == 1
+
+    # Fraud variants keep verified-breaker zero-sum accounting.
+    ps = [SimpleNamespace(punisher=i < 2, punish_acts=3, punished_times=0,
+                          broken_promises=2, victimized_promises=1,
+                          broken_temptation=1.0, eligible_broken_promises=2,
+                          transfer_balance=0.0) for i in range(4)]
+    mech = _apply_transfers(ps, "endo_vb_fraud_collude0")
+    assert abs(mech["net"]) < 1e-9 and mech["fines"] == 5.0 * 8
+
+
+def test_inherited_rule_wrong_axes_and_zero_sum():
+    from types import SimpleNamespace
+    from continuous_catan.experiment import (_apply_transfers,
+                                            _inherit_rule, _rule_error)
+    axis, regime, rule = _inherit_rule("endo_inherit_dose_feedback")
+    assert (axis, regime, rule["dose"]) == ("dose", "feedback", 0.5)
+    assert abs(_rule_error(axis, rule) - 3.3219) < 1e-3
+    axis, regime, rule = _inherit_rule("endo_inherit_target_blind")
+    assert (axis, rule["alpha"]) == ("alpha", 0.0)
+    axis, regime, rule = _inherit_rule("endo_inherit_thresh_frozen")
+    assert (axis, rule["theta"]) == ("theta", 0.20)
+    axis, regime, rule = _inherit_rule("endo_inherit_correct_feedback")
+    assert (axis, regime, rule["dose"]) == ("dose", "feedback", 5.0)
+    # Wrong-target rule pays beneficiaries, never active punishers,
+    # and stays zero-sum.
+    ps = [SimpleNamespace(punisher=i < 2, punish_acts=3, punished_times=0,
+                          broken_promises=b, victimized_promises=v,
+                          broken_temptation=0.0,
+                          eligible_broken_promises=b,
+                          transfer_balance=0.0)
+          for i, (b, v) in enumerate([(0, 4), (0, 0), (4, 0), (0, 0)])]
+    mech = _apply_transfers(ps, "endo_inherit_target_frozen")
+    assert abs(mech["net"]) < 1e-9 and mech["fines"] == 20.0
+    assert ps[0].transfer_balance == 20.0  # beneficiary, not punisher
+    assert ps[1].transfer_balance == 0.0   # punisher who acted: unpaid
+    assert ps[2].transfer_balance == -20.0

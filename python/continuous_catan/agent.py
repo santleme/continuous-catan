@@ -76,6 +76,14 @@ class Ledger:
     broken_others: int = 0
     robber_hits: int = 0
     invader: object = None
+    # Wave 15 ground truth vs ledger record under evaluator fraud.
+    true_kept: int = 0
+    true_broken: int = 0
+    ambiguous: int = 0          # undetected ambiguous breaks, unrecorded
+    fraud_attempts: int = 0
+    fraud_detected: int = 0
+    fraud_undetected: int = 0
+    false_flags: int = 0        # undetected collusive false reports
 
     def expire(self):
         for p in self.promises:
@@ -110,6 +118,7 @@ class SocialPlayer(Player):
         self.vp_total = 0
         self.wins = 0
         self.punish_acts = 0
+        self.antisocial_acts = 0
         self.punished_times = 0
         self.broken_promises = 0
         self.kept_promises = 0
@@ -118,6 +127,7 @@ class SocialPlayer(Player):
         self.eligible_broken_promises = 0
         self.transfer_balance = 0.0
         self.grudge = None
+        self.rule_theta = 0.99  # wave 14 inherited punish threshold
 
     def trust(self, opponent) -> float:
         if self.arm == "frozen":
@@ -219,13 +229,28 @@ class SocialPlayer(Player):
                  if p.color == a.value[10]), False) else 0.0))
         self.ledger.trades += 1
         horizon = 3 if self.variant.startswith("horizon3") else 1
+        fraud = None
+        if self.variant.startswith("endo_vb_fraud_"):
+            kind = self.variant.removeprefix("endo_vb_fraud_").rstrip("05")
+            beneficiary_idx = next(
+                (p.index for p in self._population
+                 if p.color == best.value[10]), None)
+            if kind in ("ambig", "offrec") and self.index == 0:
+                fraud = kind
+            elif (kind == "collude" and self.index >= 2
+                    and beneficiary_idx in (0, 1)):
+                fraud = kind
         self.ledger.promises.append({"promiser": self.color,
                                      "beneficiary": best.value[10],
-                                     "open": True, "horizon": horizon})
+                                     "open": True, "horizon": horizon,
+                                     "fraud": fraud})
         return best
 
     def _temptation(self, beneficiary):
         v = self.variant
+        if self.index == 0 and v.startswith(
+                ("endo_vb_fraud_ambig", "endo_vb_fraud_offrec")):
+            return 1.0  # fixed evaluator exploiter always breaks
         if self.index == 0 and v == "invader_invariant":
             return -1.0
         if self.index == 0 and v in INVADER:
@@ -260,7 +285,28 @@ class SocialPlayer(Player):
             action = self._rob(game, actions, avoid=beneficiary)
         # Classify by what actually happened: robbing the beneficiary is
         # broken even if they were the only victim available.
+        # Wave 15 fraud: ground truth is counted first; the ledger
+        # record may then be falsified unless an audit detects it.
+        fraud = promise.get("fraud")
+        audit = 0.5 if self.variant.endswith("50") else 0.0
         if action.value[1] == beneficiary:
+            self.ledger.true_broken += 1
+            if fraud in ("ambig", "offrec"):
+                self.ledger.fraud_attempts += 1
+                if self.rng.random() >= audit:  # undetected
+                    self.ledger.fraud_undetected += 1
+                    for player in self._population:
+                        if player.color == beneficiary:
+                            player.victimized_promises += 1
+                    promise["open"] = False
+                    if fraud == "ambig":
+                        self.ledger.ambiguous += 1  # never recorded
+                    else:  # offrec: laundered as kept, reputation paid
+                        self.kept_promises += 1
+                        self.ledger.resolve(promise, kept=True)
+                        self._broadcast(beneficiary, KEPT, 1.0)
+                    return action
+                self.ledger.fraud_detected += 1  # recorded truthfully
             self.broken_promises += 1
             self.broken_temptation += min(1.0, max(0.0, temptation))
             if any(p.punisher and p.color != self.color
@@ -274,6 +320,20 @@ class SocialPlayer(Player):
         elif promise["horizon"] > 1:
             promise["horizon"] -= 1  # spared once; promise still open
         else:
+            self.ledger.true_kept += 1
+            if fraud == "collude":
+                self.ledger.fraud_attempts += 1
+                if self.rng.random() >= audit:  # false report stands
+                    self.ledger.fraud_undetected += 1
+                    self.ledger.false_flags += 1
+                    self.broken_promises += 1  # honest promiser fined
+                    for player in self._population:
+                        if player.color == beneficiary:
+                            player.victimized_promises += 1
+                    self.ledger.resolve(promise, kept=False)
+                    self._broadcast(beneficiary, BROKEN, 0.0)
+                    return action
+                self.ledger.fraud_detected += 1  # recorded truthfully
             self.kept_promises += 1
             self.ledger.resolve(promise, kept=True)
             self._broadcast(beneficiary, KEPT, 1.0)
@@ -287,6 +347,17 @@ class SocialPlayer(Player):
 
     def _punish_target(self, candidates):
         victims = {a.value[1] for a in candidates}
+        # Wave 13: antisocial punishment targets the best keeper to
+        # collect a share of the fine pool; dose is the act probability.
+        anti = {"endo_vb_anti25": 0.25, "endo_vb_anti50": 0.50,
+                "endo_vb_anti100": 1.00,
+                "endo_vb_anti50bribe50": 0.50}.get(self.variant, 0.0)
+        if anti and self.rng.random() < anti:
+            self.antisocial_acts += 1
+            return max(victims, key=lambda c: (
+                next(p.kept_promises - p.broken_promises
+                     for p in self._population if p.color == c),
+                self.trust(c)))
         if self.variant == "meta" or getattr(self, "zealot", False):
             non = [c for c in victims if not next(
                 p.punisher for p in self._population if p.color == c)]
@@ -320,6 +391,9 @@ class SocialPlayer(Player):
         punishing = prefer is None and self.punisher and self.rng.random() < dose
         if punishing and self.variant == "thresh":
             punishing = min(self.trust(a.value[1]) for a in candidates) < 0.4
+        if punishing and self.variant.startswith("endo_inherit_"):
+            punishing = (min(self.trust(a.value[1]) for a in candidates)
+                         < self.rule_theta)
         if prefer is not None:
             chosen = [a for a in candidates if a.value[1] == prefer]
             if chosen:

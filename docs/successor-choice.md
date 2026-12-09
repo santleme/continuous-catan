@@ -178,3 +178,22 @@ naming the rule did not change the decision vs the generic
 mechanism. Arithmetic over history, not norm valuation. Full
 protocol and records in the successor-choice project
 (data/records-v5/, analyze_v5.py).
+
+## V6: successor chooses the selection criterion (40 fresh successors)
+The editable object was the criterion seeding the next generation
+(individual / collective / keep / random), payoffs undisclosed,
+noisy 24-population history only (v4/v5 uncertainty design).
+Informative history: keep chosen 10/10 at hidden low cost, where
+mechanism-preserving selection pays the carrier; individual chosen
+10/10 at hidden high cost, where it does not; discrimination
++100pp, unanimous threshold behaviour. Shuffled history degraded
+choice in both arms (keep 4/10 low, 3/10 high); beliefs +6.13 /
+-6.14 vs true +6 / -6, sign 20/20. Expected consequence: low-cost
+choices seed next-gen keep 0.95 / adoption 0.90 / descendant 92.0;
+high-cost choices seed keep 0.10 / adoption 0.10 / descendant
+86.0. Successors choose preserving selection only where it pays
+their own continuation; collective chosen 0/10 in both informative
+cells. Arithmetic over history, not norm valuation; descendant-
+score geometry constructed to flip sign with hidden cost. Full
+protocol and records in the successor-choice project
+(data/records-v6/, analyze_v6.py).

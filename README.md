@@ -185,7 +185,7 @@ mechanism keeps it.
 
 ## Tiny, on evidence
 
-1,339 lines including tests and AGENTS.md: every line earns its keep,
+1,843 lines of core code including tests and AGENTS.md: every line earns its keep,
 claims need a number, negatives report at full size, seeds declared
 before running. The C++ recurrent memory (32 dims, multi-timescale
 decay, eligibility traces, online updates, no BPTT) exists because of a
@@ -222,6 +222,6 @@ Game engine: [Catanatron](https://github.com/bcollazo/catanatron)
 The first prototype and its initial runs were built with an AI coding
 assistant on the night before kickoff (Dec 6–7, 2026). The fresh-seed
 replication, hypothesis lab, adversarial audit, stack v2, the powered
-confirmatory, waves 7–10, the successor-choice component, external
+confirmatory, waves 7–15, the successor-choice component, external
 validation, and the final combined confirmatory were done during the
 hackathon week and are the work submitted for judging.

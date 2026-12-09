@@ -190,7 +190,7 @@ the verified promise-breaker to pay the punishers who acted settles
 endogenous adoption above the safe three-quarter fraction, zero-sum.
 Timeline: prototype built with an AI coding assistant the night before
 kickoff (Dec 6–7); replication, hypothesis lab, audit, stack v2,
-powered confirmatory, waves 7–10, successor-choice, external validation,
+powered confirmatory, waves 7–15, successor-choice, external validation,
 and the final combined confirmatory done during the hackathon week are
 what we ask to be judged. Code and raw data:
-github.com/santleme/continuous-catan (1,339 lines).
+github.com/santleme/continuous-catan (1,843 lines of core code, tests and AGENTS.md).

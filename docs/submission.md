@@ -88,7 +88,7 @@ in the headline keep/trades denominator.
 Timeline disclosure: the first prototype and its initial runs were built
 with an AI coding assistant on the night before kickoff (Dec 6–7). The
 replication, hypothesis lab, adversarial audit, stack v2, powered
-confirmatory, waves 7–10, successor-choice, external validation, and
+confirmatory, waves 7–15, successor-choice, external validation, and
 final combined confirmatory done during the hackathon week are what we
 ask to be judged.
 

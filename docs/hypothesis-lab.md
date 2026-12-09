@@ -1724,3 +1724,24 @@ fooled by off-record fraud and by colluder-held punisher status
 divergence is the metric that catches it. Raw data
 results-lab/wave12-fraud-screen/ and results-lab/wave12-fraud-confirm/;
 analysis results-lab/wave12_fraud_analyze.py.
+
+## Scalar-memory ablation: C++ recurrent core deleted (21,600 games,
+seed 20261233, 36 pops/cell, 842.0 s wall under parallel contention;
+final-3; paired bootstrap 95% CI)
+
+Declared before running: replace the 32-dim C++ recurrent memory with
+scalar decayed kept/broken counts (prior 1/1, halflife
+50*halflife_scale events, lr gene unused), rerun the two main cells
+(endogenous vs endo_vb_active50, continual, 12x25, lab seed
+derivation, PYTHONHASHSEED=0). Scalar: adoption 0.440 (42% >=3/4) vs
+0.889 (94%), paired +44.9 pp [+31.9, +58.3]; keep/trades 0.451 vs
+0.640, +18.9 pp [+14.2, +24.1]; mechanism net 0. Reported recurrent
+core: adoption 0.565 vs 0.778 (+21.3 pp), keep/trades 0.447 vs 0.628
+(+18.2 pp). Keep/trades is unchanged within noise (scalar-reported
++0.4 pp control, +1.2 pp verified-breaker); the adoption contrast is
+stronger, not weaker. The dominant claim does not depend on the
+recurrent core, so per AGENTS.md the C++ core, CMake, and benchmark
+were deleted and the scalar memory is the shipped path. Reported runs
+used the recurrent core; replay now runs the scalar memory and is
+compared against reported intervals. Raw data
+results-lab/scalar-memory-ablation.json.

@@ -1,4 +1,4 @@
-# Reputation With Teeth Keeps Promises
+# Mechanisms Survive When They Pay Their Carrier
 
 **A mechanism survives self-improvement when it pays its carrier: fining the verified promise-breaker to pay the punishers who acted settles endogenous adoption above the safe three-quarter fraction, zero-sum.**
 
@@ -43,19 +43,9 @@ dashed line is the safe fraction 3/4 (36 populations/cell).*
   only the beneficiary does not settle adoption; charging the verified
   breaker settles it alone, zero-sum (wave 9: adoption 0.831).
 
-## Support, one line each
+## Support
 
-- Memory: continual beats episodic (+13.1 pp keep/trades); inheritance
-  is not load-bearing (teeth without it +9.5 pp keep/trades powered) (`docs/hypothesis-lab.md`).
-- Successor choice: LLM successors keep a mechanism, its fining rule,
-  and keep-selection only when each pays its carrier; otherwise they
-  delete it (`docs/successor-choice.md`).
-- External validation: abstract promise game replicates the ordering
-  and settling (0.901 vs 0.210 no fine), N=4–32 within one grid step
-  of 3/4 under per-capita enforcement (`docs/external-validation.md`).
-- Robustness: settles at 20% false positives and 50% verification-cost
-  skim; missed breaks, invasion, off-record fraud, and inherited rule
-  errors break or freeze it (waves 10–15, `docs/hypothesis-lab.md`).
+Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in `docs/external-validation.md` and `docs/successor-choice.md`.
 
 ## Negatives and downgrades
 
@@ -75,9 +65,10 @@ dashed line is the safe fraction 3/4 (36 populations/cell).*
 
 ## Reproduce
 
+Requires Python >=3.11, git, and network access (Catanatron is
+pinned to a fixed commit in `pyproject.toml`).
+
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j4
-./build/test_recurrent_core
 python3 -m venv .venv && .venv/bin/pip install -e . pytest
 PYTHONHASHSEED=0 PYTHONPATH=python .venv/bin/python -m pytest tests -q
 PYTHONHASHSEED=0 PYTHONPATH=python .venv/bin/python results-lab/lab.py \
@@ -85,8 +76,12 @@ PYTHONHASHSEED=0 PYTHONPATH=python .venv/bin/python results-lab/lab.py \
   --cells frozen:frozen:base:12:25:1,episodic:episodic:base:12:25:1,continual:continual:base:12:25:1,endogenous:continual:endogenous:12:25:1,endo_vb_active50:continual:endo_vb_active50:12:25:1
 ```
 
-54,000 games, ~29 min. Reported run predates the hash-order diagnosis:
-replay is exact against itself, compared against reported intervals.
+54,000 games, ~29 min (smoke first: `--replicates 1`, 1,500 games).
+Reported run predates the hash-order diagnosis and used a C++
+recurrent memory since deleted after a scalar-memory ablation left
+the main contrast intact (adoption +44.9 pp, keep/trades +18.9 pp;
+`docs/hypothesis-lab.md`): replay runs the scalar memory and is
+compared against reported intervals.
 Raw data: `results-lab/final-confirm/`. Engine:
 [Catanatron](https://github.com/bcollazo/catanatron) (GPL-3.0), library
 only; this code is MIT.
@@ -97,4 +92,4 @@ Prototype built with an AI coding assistant the night before kickoff
 (Dec 6–7, 2026). Replication, audit, stack v2, waves 7–15,
 successor-choice, external validation, and the final confirmatory,
 done during hackathon week, are the work submitted for judging.
-1,501 lines of core code, tests, and AGENTS.md.
+1,218 lines of core code, tests, and AGENTS.md.

@@ -30,7 +30,6 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             trust_weight=rng.uniform(0.2, 1.8),
             offer_rate=rng.uniform(0.3, 1.0),
             log_halflife_scale=rng.uniform(-1.0, 1.0),
-            log_lr=math.log(0.01) + rng.uniform(-1.0, 1.0),
         )
         for _ in COLORS
     ]
@@ -101,7 +100,6 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             "mean_trust_weight": sum(g.trust_weight for g in genes) / len(genes),
             "pressure": pressure,
             "mean_halflife_scale": sum(math.exp(g.log_halflife_scale) for g in genes) / len(genes),
-            "mean_lr": sum(math.exp(g.log_lr) for g in genes) / len(genes),
             "adoption_fraction": sum(p.punish_dose for p in players) / len(players),
             "punish_acts_per_game": sum(p.punish_acts for p in players) / games_per_gen,
             "mean_vp_punisher": _mean([p.vp_total / games_per_gen for p in players if p.punisher]),
@@ -171,7 +169,6 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
                 trust_weight=_clamp(best.genes.trust_weight + rng.gauss(0, 0.12), 0.0, 3.0),
                 offer_rate=_clamp(best.genes.offer_rate + rng.gauss(0, 0.06), 0.05, 1.0),
                 log_halflife_scale=_clamp(best.genes.log_halflife_scale + rng.gauss(0, 0.25), -3.0, 3.0),
-                log_lr=_clamp(best.genes.log_lr + rng.gauss(0, 0.25), math.log(0.0005), math.log(0.1)),
             )
             for _ in COLORS
         ]

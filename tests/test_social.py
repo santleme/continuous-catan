@@ -6,11 +6,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 from catanatron import Color
 
 from continuous_catan.agent import Genes, Ledger, SocialPlayer
-from continuous_catan.memory import BROKEN, KEPT, RecurrentMemory, event
+from continuous_catan.memory import BROKEN, KEPT, Memory, event
 
 
 def test_memory_learns_and_inherits():
-    mem = RecurrentMemory()
+    mem = Memory()
     assert abs(mem.score() - 0.5) < 1e-9
     for _ in range(20):
         mem.update(event(KEPT), 1.0)

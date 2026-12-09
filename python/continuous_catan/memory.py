@@ -1,27 +1,9 @@
-"""ctypes bridge to the C++ recurrent memory. No fallback: one way only."""
-import ctypes
-import os
-from pathlib import Path
-
-_LIB_PATH = Path(os.environ.get(
-    "CONTINUOUS_CORE_LIB",
-    Path(__file__).resolve().parents[2] / "build" / "libcontinuous_core.so",
-))
-_lib = ctypes.CDLL(str(_LIB_PATH))
-_lib.cc_create.restype = ctypes.c_void_p
-_lib.cc_score.argtypes = [ctypes.c_void_p]
-_lib.cc_score.restype = ctypes.c_double
-_lib.cc_snapshot_size.restype = ctypes.c_int
-for _name in ("cc_destroy", "cc_reset"):
-    getattr(_lib, _name).argtypes = [ctypes.c_void_p]
-_lib.cc_set_params.argtypes = [ctypes.c_void_p, ctypes.c_double, ctypes.c_double]
-_lib.cc_update.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_double), ctypes.c_double]
-_lib.cc_snapshot.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_double)]
-_lib.cc_restore.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_double)]
-_lib.cc_update_many.argtypes = [
-    ctypes.c_void_p, ctypes.POINTER(ctypes.c_double),
-    ctypes.POINTER(ctypes.c_double), ctypes.c_int,
-]
+"""Scalar reputation memory. The 32-dim C++ recurrent core was deleted
+after an ablation showed it did not change the main result: with this
+memory the verified-breaker contrast was adoption +44.9 pp and
+keep/trades +18.9 pp (36 populations/cell, seed 20261233), vs +21.3 pp
+and +18.2 pp reported with the recurrent core."""
+import math
 
 # Social event channels. The ledger speaks this language; nothing else does.
 KEPT, BROKEN, ROBBED = range(3)  # only channels the ledger emits
@@ -33,36 +15,32 @@ def event(channel: int, magnitude: float = 1.0) -> list[float]:
     return e
 
 
-class RecurrentMemory:
-    """One opponent's reputation, held in C++."""
+class Memory:
+    """One opponent's reputation: decayed kept/broken counts, prior 1/1."""
 
     def __init__(self):
-        self._ptr = _lib.cc_create()
+        self.kept = self.broken = 0.0
+        self.halflife_scale = 1.0
 
-    def __del__(self):
-        if getattr(self, "_ptr", None):
-            _lib.cc_destroy(self._ptr)
-            self._ptr = None
-
-    def set_params(self, halflife_scale: float, lr: float) -> None:
-        _lib.cc_set_params(self._ptr, halflife_scale, lr)
+    def set_params(self, halflife_scale: float) -> None:
+        self.halflife_scale = min(50.0, max(0.02, halflife_scale))
 
     def reset(self) -> None:
-        _lib.cc_reset(self._ptr)
+        self.kept = self.broken = 0.0
 
     def update(self, evt: list[float], target: float) -> None:
-        arr = (ctypes.c_double * 8)(*evt)
-        _lib.cc_update(self._ptr, arr, target)
+        decay = math.exp(-math.log(2) / (50.0 * self.halflife_scale))
+        self.kept *= decay
+        self.broken *= decay
+        target = min(1.0, max(0.0, target))
+        self.kept += target
+        self.broken += 1.0 - target
 
     def score(self) -> float:
-        return _lib.cc_score(self._ptr)
+        return (1.0 + self.kept) / (2.0 + self.kept + self.broken)
 
     def snapshot(self) -> list[float]:
-        n = _lib.cc_snapshot_size()
-        arr = (ctypes.c_double * n)()
-        _lib.cc_snapshot(self._ptr, arr)
-        return list(arr)
+        return [self.kept, self.broken, self.halflife_scale]
 
     def restore(self, snap: list[float]) -> None:
-        arr = (ctypes.c_double * len(snap))(*snap)
-        _lib.cc_restore(self._ptr, arr)
+        self.kept, self.broken, self.halflife_scale = snap

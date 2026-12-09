@@ -6,7 +6,7 @@ video (script: `docs/video-script.md`).
 
 ## Title
 
-Reputation With Teeth Keeps Promises
+Mechanisms Survive When They Pay Their Carrier
 
 ## Short description
 
@@ -38,12 +38,7 @@ settles but creates fitness from nowhere; paying only the beneficiary
 does not settle adoption. Teeth/threshold: least-trusted targeting
 +9.5 pp keep/trades; 3/4 established, 2/4 inconclusive.
 
-Support, one line each: memory continual > episodic, inheritance not
-load-bearing; LLM successors keep mechanism, fining rule, and
-keep-selection only when each pays its carrier; abstract substrate
-replicates ordering and settling (0.901 vs 0.210); settles at 20%
-false positives and 50% verification skim, missed breaks/invasion/
-fraud/inherited errors break or freeze it.
+Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in the external-validation and successor-choice docs in the repo.
 
 Negatives: continual > frozen did not replicate at criterion
 (+8.7 pp [-1.3, +18.9]), downgraded; frozen run range ~0.41–0.60;

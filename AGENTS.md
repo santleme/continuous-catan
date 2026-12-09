@@ -30,6 +30,17 @@ project, delete it. No exceptions for elegance, future plans, or sunk cost.
   or the standard library.
 - A bug fix ships with a regression test that fails before and passes after.
 
+## Freeze (2026-12-09)
+
+Experiments are frozen. No new wave, arm, component, or claim unless it
+would change the dominant sentence in the README — strengthen, weaken, or
+replace it — under a criterion declared before running. Evidence that
+only decorates that sentence is a reason to stop, not to run.
+Deletion criterion: anything in code or short documents that does not
+directly support the dominant sentence, its reproduction, or a declared
+negative is deleted or demoted to the long record. Freeze lifts only by
+explicit decision, recorded here with the sentence it aims to change.
+
 ## Experiment integrity
 
 - The four arms differ in exactly one variable each. If two things change,

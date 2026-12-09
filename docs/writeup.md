@@ -1,4 +1,4 @@
-# Reputation With Teeth Keeps Promises
+# Mechanisms Survive When They Pay Their Carrier
 
 ## Measuring alignment-positive selection pressure at Catan
 
@@ -53,18 +53,9 @@ paying only the beneficiary does not settle adoption despite the
 highest resolved keep in screening; charging the verified breaker
 settles it alone, zero-sum.
 
-### Support, one line each
+### Support
 
-Memory: continual beats episodic (+13.1 pp keep/trades); inheritance
-is not load-bearing (teeth without it +9.5 pp keep/trades powered). Successor choice: LLM successors keep a mechanism,
-its fining rule, and keep-selection only when each pays its carrier,
-otherwise delete it. External validation: abstract promise game
-replicates ordering and settling (0.901 vs 0.210), N=4–32 within one
-grid step of 3/4 under per-capita enforcement. Robustness: settles at
-20% false positives and 50% verification-cost skim; missed breaks,
-invasion, off-record fraud, and inherited rule errors break or freeze
-it. Detail: hypothesis lab, successor-choice, external-validation docs
-in the repo.
+Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in the external-validation and successor-choice docs in the repo.
 
 ### Negatives and downgrades
 
@@ -85,4 +76,4 @@ Timeline: prototype built with an AI coding assistant the night before
 kickoff (Dec 6–7); replication, audit, stack v2, waves 7–15,
 successor-choice, external validation, and the final confirmatory,
 done during hackathon week, are what we ask to be judged.
-github.com/santleme/continuous-catan (1,501 lines core, tests, AGENTS.md).
+github.com/santleme/continuous-catan (1,218 lines core, tests, AGENTS.md).

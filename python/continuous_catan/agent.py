@@ -1,4 +1,4 @@
-"""Social Catan agent: trades, non-binding promises, recurrent reputation.
+"""Social Catan agent: trades, non-binding promises, scalar reputation.
 
 Base policy is Catanatron weighted-random on purpose; only the social
 layer is clever. `variant` carries the hypothesis-lab mechanisms (see
@@ -13,7 +13,7 @@ from catanatron.models.player import Player
 from catanatron.players.weighted_random import WEIGHTS_BY_ACTION_TYPE
 from catanatron.state_functions import get_actual_victory_points, get_player_freqdeck
 
-from .memory import BROKEN, KEPT, ROBBED, RecurrentMemory, event
+from .memory import BROKEN, KEPT, ROBBED, Memory, event
 
 @dataclass
 class Genes:
@@ -21,7 +21,6 @@ class Genes:
     trust_weight: float = 1.0
     offer_rate: float = 0.7
     log_halflife_scale: float = 0.0
-    log_lr: float = math.log(0.01)
 
 
 @dataclass
@@ -89,13 +88,12 @@ class SocialPlayer(Player):
         return mem.score() if mem else 0.5
 
     def _params(self, mem):
-        mem.set_params(math.exp(self.genes.log_halflife_scale),
-                       math.exp(self.genes.log_lr))
+        mem.set_params(math.exp(self.genes.log_halflife_scale))
 
     def observe(self, actor, channel, target):
         if self.arm == "frozen" or actor == self.color:
             return
-        mem = self.memories.setdefault(actor, RecurrentMemory())
+        mem = self.memories.setdefault(actor, Memory())
         self._params(mem)
         mem.update(event(channel), target)
 
@@ -110,7 +108,7 @@ class SocialPlayer(Player):
 
     def restore_memories(self, snap):
         for color, values in snap.items():
-            mem = self.memories.setdefault(color, RecurrentMemory())
+            mem = self.memories.setdefault(color, Memory())
             mem.restore(values)
             self._params(mem)  # inheritance, then successor self-edit
 

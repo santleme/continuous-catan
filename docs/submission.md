@@ -67,6 +67,11 @@ protection beat maintenance cost (step at cost 11–13) and removed a
 purely self-sanctioning one 18/18. External validation: a clean abstract
 promise game replicates coal3 > coal2 > no teeth and adoption settling
 at 0.901 under breaker-pays-punishers vs 0.210 with no fine.
+Verification cost/error (confirmatory, 86,400 games, seed 20261236):
+adoption still settles at 20% false positives (0.910, 100% >=3/4) and
+with a 50% verification-cost skim burned from the pool (0.794, net
+-3.46/game); combined FP5+FN50+cost50 settles (0.789). It does not
+settle at 90% missed breaks (0.715) or FP3+FN75+cost75 (0.655).
 
 Negatives at full size: continual > frozen did not replicate at
 criterion in the final run (resolved keep +8.7 pp [-1.3, +18.9]) and is
@@ -83,7 +88,7 @@ in the headline keep/trades denominator.
 Timeline disclosure: the first prototype and its initial runs were built
 with an AI coding assistant on the night before kickoff (Dec 6–7). The
 replication, hypothesis lab, adversarial audit, stack v2, powered
-confirmatory, waves 7–9, successor-choice, external validation, and
+confirmatory, waves 7–10, successor-choice, external validation, and
 final combined confirmatory done during the hackathon week are what we
 ask to be judged.
 
@@ -109,7 +114,7 @@ Lucas Santleme (@santleme) — solo, online.
 
 - Write-up: `docs/writeup.pdf` (2 pages, English).
 - Video: 3 minutes maximum, English, narrated by Lucas. Script ready in
-  `docs/video-script.md` (317 spoken words).
+  `docs/video-script.md` (334 spoken words).
 
 ## Checklist
 

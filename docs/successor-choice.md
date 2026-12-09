@@ -161,3 +161,20 @@ experienced history with calibrated beliefs, not norm valuation. It
 rules out needing declared payoffs for discrimination. Full protocol,
 deviations and records in the successor-choice project
 (data/records-v4/, analyze_v4.py).
+
+## V5: successor edits the fining rule itself (40 fresh successors)
+The editable object was explicitly the financing rule — verified
+breaker fined, fine pays the punishers who acted — with payoffs
+undisclosed and only a noisy 24-lineage history (v4 design, payoff
+structure isomorphic by declaration). Informative history:
+maintain 10/10 at hidden low cost (rule pays its carrier, +6
+expected vs remove), remove 10/10 at hidden high cost (rule
+net-negative, -6); discrimination +100pp, unanimous threshold
+behaviour. Shuffled history degraded choice in both arms
+(maintain 7/10 low, 2/10 high); beliefs +6.64 / -6.95 vs true
++6 / -6, sign 20/20. Successors do delete the fining rule itself
+when it does not pay its carrier, and keep it when it does;
+naming the rule did not change the decision vs the generic
+mechanism. Arithmetic over history, not norm valuation. Full
+protocol and records in the successor-choice project
+(data/records-v5/, analyze_v5.py).

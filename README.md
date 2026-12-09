@@ -43,6 +43,17 @@ the merely unpopular.
 lines are populations). Final-3 mean adoption: no-fine control 0.565 vs
 verified-breaker 0.778; dashed line is the safe fraction 3/4.*
 
+![Replay of one settling population](docs/assets/population-replay.gif)
+
+*Replay: one illustrative population (replicate 15, final-3 adoption
+0.750 vs cell 0.778) settling over 12 generations — verified breaks fall
+13.76 → 1.08/game, the fine flowing breaker → punishers falls
+68.8 → 5.4/game with payouts = fines (net 0), and keep/trades rises
+0.233 → 0.696. Frame board:
+`docs/assets/population-replay-board.png`; video:
+`docs/assets/population-replay.mp4`; regenerate with
+`python3 results-lab/replay_visual.py`.*
+
 ## How we got there
 
 - Teeth and threshold: robbing the least trusted adds +9.5 pp
@@ -59,7 +70,8 @@ verified-breaker 0.778; dashed line is the safe fraction 3/4.*
   resolved keep in screening.
 
 Full wave-by-wave record, including every dead hypothesis:
-`docs/hypothesis-lab.md`.
+`docs/hypothesis-lab.md`. Lethal questions, two lines each:
+`docs/judge-qa.md`.
 
 ## Supporting components (one line each)
 
@@ -71,10 +83,30 @@ Full wave-by-wave record, including every dead hypothesis:
   indifference at 12), removed a purely self-sanctioning one 18/18, and
   under undisclosed payoffs inferred the sign from noisy history alone
   (maintain 10/10 hidden low cost vs 0/10 high; shuffled history
-  collapsed choice) (`docs/successor-choice.md`).
+  collapsed choice), and delete the fining rule itself when it is
+  net-negative for its carrier (remove 10/10 high cost, maintain
+  10/10 low) (`docs/successor-choice.md`).
 - External validation: in a clean abstract promise game, coal3 > coal2 >
   no teeth and breaker-pays-punishers settles adoption at 0.901 vs 0.210
-  with no fine (`docs/external-validation.md`).
+  with no fine; scaled to N=8/16/32 under per-capita enforcement
+  opportunities the safe fraction stays within one grid step of 3/4
+  (f90 0.75-0.875) and adoption still settles (0.875-0.905), while
+  literal every-punisher-sanctions scaling collapses both
+  (`docs/external-validation.md`).
+- Heterogeneity/invasion (confirmatory, 36,000 games, seed 20261241,
+  24 pops/cell): one fixed never-punisher caps adoption at 0.649
+  (38% >=3/4) and never+zealot at 0.615 (42%), but keep/trades does
+  not fall (+1.3/+1.0 pp vs control, CIs include 0); one zealot
+  raises adoption to 0.878; a rotating always-breaking migrant from
+  generation 8 breaks both (adoption 0.861 -> 0.663, keep/trades
+  -8.3 pp [-11.2,-5.9] vs control).
+
+- Verification cost/error (confirmatory, 86,400 games, seed 20261236):
+  adoption still settles at 20% false positives on kept promises
+  (0.910, 100% >=3/4) and with a 50% verification-cost skim burned
+  from the fine pool (0.794, 81%, net -3.46/game), and combined
+  FP5+FN50+cost50 settles (0.789); it does not settle when 90% of
+  true breaks are missed (0.715) or at FP3+FN75+cost75 (0.655).
 
 ## Negatives and downgrades, at full size
 
@@ -148,6 +180,6 @@ Game engine: [Catanatron](https://github.com/bcollazo/catanatron)
 The first prototype and its initial runs were built with an AI coding
 assistant on the night before kickoff (Dec 6–7, 2026). The fresh-seed
 replication, hypothesis lab, adversarial audit, stack v2, the powered
-confirmatory, waves 7–9, the successor-choice component, external
+confirmatory, waves 7–10, the successor-choice component, external
 validation, and the final combined confirmatory were done during the
 hackathon week and are the work submitted for judging.

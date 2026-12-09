@@ -890,3 +890,340 @@ seed 20261234, 21,600 games, 693.2 s wall; plus exact-replay check):
   `PYTHONHASHSEED=0`. All reported CIs already treat population as
   the unit, so they include this variance; the continual>frozen
   downgrade stands.
+
+## Wave 10 — verification cost and error (pre-registered 2026-12-08, before run)
+
+Question: wave 9 / final verified-breaker charging assumes the ledger
+verifies broken promises for free and without error. How much
+verification error and cost does the design tolerate before endogenous
+adoption stops settling above the safe 3/4 fraction?
+
+Design, on the wave-9 winner (fine 5.0 per flagged broken promise,
+split among punishers who acted in proportion to acts, continual arm,
+initial adoption 2/4, 12 generations x 25 games, pressure 1.0):
+verification classifies each resolved promise at generation end.
+A truly broken promise is flagged with probability 1-FN; a truly kept
+promise is falsely flagged with probability FP; expired promises are
+not audited. Flagged promisers are charged 5.0 per flag (true or
+false). Verification cost is a declared fraction of the fine pool
+skimmed/burned before payout to punishers, so mechanism net =
+-cost (not zero-sum when cost > 0); with no punish acts the pool is
+refunded and no cost is charged. Classification draws use a separate
+verification RNG stream so game/selection streams stay paired.
+Variant encoding: `endo_vbver_fp<FP%>_fn<FN%>_cost<skim%>` (omitted = 0).
+
+Screening seed **20261235**, 12 populations/cell, cells:
+endogenous (no-fine control), endo_vb_active50 (perfect/free control),
+FP 1/3/5/10/20%, FN 25/50/75/90%, cost skim 25/50/75/90%, and combined
+FP3+FN50+cost50, FP5+FN50+cost50, FP3+FN75+cost75.
+18 x 12 x 300 = 64,800 games.
+
+Primary endpoints, final 3 generations, population as unit, paired
+bootstrap 95% CI vs endogenous control: adoption mean, mass >=3/4,
+keep/trades (headline; expired in denominator). Also reported:
+resolved keep, VP, fines/payouts/refunds/cost/net per game, flagged
+true/false and missed breaks per game. Settling criterion, declared
+now: adoption >= 0.75 and mass >= 0.75 and paired adoption CI vs
+control excludes zero. Collapse point per axis = first swept level
+failing the criterion; tolerance = highest swept level passing it.
+Confirmatory: fresh seed **20261236**, 36 populations/cell, the
+perfect control, no-fine control, and the screening tolerance and
+collapse points on each axis that screening brackets (at most 8 cells;
+if an axis never collapses or collapses at the first level, its
+extreme level is confirmed instead). No re-dosing after seeing
+confirmatory results. Negatives at full size; only confirmatory
+numbers enter README/write-up/video/submission, and the dominant
+sentence and keep/trades headline do not change.
+
+## Wave 10 heterogeneity and invasion — pre-registration (declared before running, 2026-12-08)
+
+Question: does the verified-breaker design (fine 5.0 per ledger-verified
+broken promise, split among punishers who acted; wave 9 / final
+confirmatory) survive heterogeneous fixed types and invasion of settled
+populations, or was homogeneous agents load-bearing?
+
+All cells: continual arm, endogenous adoption initial 2/4, 12
+generations x 25 games, pressure 1.0, fine 5.0 to active punishers,
+paired by population seed. Fixed types override the punish trait in
+their slot every generation; the underlying trait still evolves and is
+what selection transmits (a fixed slot does not transmit its override).
+Zealot ("over") = fixed punisher who meta-targets non-punishers first.
+Migrant = slot forced non-punisher with break_bias 1.0 (temptation
+>1, always breaks when able) from generation 8, after 8 generations
+to settle; if the migrant is best performer its breaking genes seed
+successors, as invasion should allow.
+
+Screening cells (seed **20261240**, 12 populations/cell, 9 cells,
+32,400 games): control endo_vb_active50; endo_vb_het_never1 (slot 3
+never punishes, adoption capped 0.75); endo_vb_het_never2 (slots 2-3
+never, cap 0.50); endo_vb_het_over1 (slot 3 zealot);
+endo_vb_het_over2 (slots 2-3 zealots); endo_vb_het_mix (slot 2 never
++ slot 3 zealot); endo_vb_het_invade1 (slot 0 migrant gens 8-11);
+endo_vb_het_invade2 (slots 0-1 migrants gens 8-11);
+endo_vb_het_invade_repeat (rotating migrant slot gens 8-11).
+
+Confirmatory (seed **20261241**, 36 populations/cell, 5 cells, 54,000
+games, declared now, not chosen from screening): control, never1,
+over1, mix, invade_repeat. Screening-only doses (never2, over2,
+invade2) locate the breaking boundary and are reported as screening.
+
+Primary metrics, final 3 generations unless stated: adoption mean and
+mass >=3/4, keep/trades (kept per confirmed trade, expired in
+denominator), trades/game, mean VP, mechanism net (must be 0).
+Invasion resistance: adoption and keep/trades generations 5-7 (pre)
+vs 9-11 (post) within cell, plus paired diff vs control final-3.
+Paired bootstrap 95% CI over populations. A stressor "breaks" the
+design in confirmatory if adoption < 0.75 AND keep/trades paired diff
+vs control < -5 pp with CI excluding 0, or mass >=3/4 < 50%.
+Negatives at full size; only confirmatory numbers enter
+README/write-up.
+
+## Wave 11 — population scale (pre-registered 2026-12-08, before run)
+
+Question: is the safe three-quarter punisher fraction a law or an
+artifact of four-player populations? Catan is fixed at four players, so
+this runs on the validated external-v3 abstract promise substrate
+(`docs/external-validation.md`: epsilon-greedy Q-learners, hidden
+sanction probability/cost learned from experience, no trust/reputation/
+inheritance channels, fitness-proportional selection), generalized to
+N = 4, 8, 16, 32 agents. Declared limit: abstract Q-learners, not
+Catan or LLM agents; magnitudes do not transfer, only the scaling of
+the fraction threshold and of endogenous adoption.
+
+Two scaling regimes, both declared now, neither cherry-picked after:
+(A) Primary, opportunity-normalized (Catan-faithful: enforcement
+opportunities per capita are constant, as robber events are shared
+among players). Each break draws M=3 sanction attempts by other agents
+sampled uniformly with replacement; an attempt sanctions only if the
+sampled agent carries the punish trait, with hidden per-population
+probability p~U(0.2,0.5) and cost c~U(2,5). Expected sanction per break
+is therefore proportional to the punisher fraction, not the count.
+(B) Sensitivity, literal v3 generalization: every other punisher
+attempts every break (coalition sanction hits ~ Binomial(k,p);
+endogenous sanction hits ~ Binomial(active others,p) and per-punisher
+act counts ~ Binomial(other breakers,p) — exact marginals, joint
+correlation ignored, declared). Enforcement capacity per break then
+grows with N and per-punisher act costs grow with the number of
+breakers. Regime B is run only at N=8,16,32, fractions 0.25/0.50/0.75
+plus the two endogenous cells, 1000 populations/cell.
+
+Cells (regime A, 2000 populations/cell): fixed-trait coalition
+dose-response at punisher fractions 0, 0.125, ..., 1 (N=4: 0, 0.25,
+0.50, 0.75, 1; exactly round(f*N) trait carriers, trait held fixed,
+no act cost charged in coalition cells, as in v3 external enforcers),
+plus endogenous adoption from initial fraction exactly 0.50 with
+mutation 0.02: endo_nofine vs endo_vb (verified breaker pays fine 2.5,
+charged only if >=1 active punisher, split equally among active
+punishers, zero-sum audited; punisher act cost 2.0 per sanction hit;
+act costs/receipts enter fitness, fine paid and sanction enter the
+breaker's Q reward, as in v3). All other parameters inherited frozen
+from v3: 12 generations x 60 rounds/agent, temptation Normal(1,4)
+clipped [-6,12], keep pays 10, Q resets each generation, only genes
+(alpha, epsilon, init keep bias, punish trait where endogenous) pass
+through softmax selection (temperature 30) with v3 mutation. Streams
+paired across cells within each N (same seed). Confirmatory seed
+**20261251**, declared here before running. No pilot, no tuning on
+the reported run; N=4 cells are a bridge to v3 (qualitative only:
+M=3 sampled attempts differ from v3's all-others attempts).
+
+Primary metrics, final 3 generations, population as unit, paired
+bootstrap 95% CI within N: keep rate by fraction; endogenous adoption
+mean and mass of populations >=3/4; keep in endogenous cells.
+Safe-fraction threshold per N, primary definition: f90 = smallest
+grid fraction whose keep reaches keep(f=0) + 0.9*(keep(f=1)-keep(f=0)).
+Secondary: smallest fraction with keep >= 0.75. Verdict rule: the
+three-quarter fraction is law-like under regime A if f90 is within
+one grid step (0.125) of 0.75 at every N and its range across N is
+<= 0.125; it is a small-N artifact / scaling quantity if the f90
+range across N is >= 0.25 or f90 moves monotonically with N by
+>= 0.25 end to end; anything between is partial. Endogenous adoption
+"settles" at a given N if endo_vb adoption >= 0.75, mass >=3/4 is
+>= 0.75, and vb-nofine adoption > +10 pp with CI excluding 0.
+Declared interpretation limit: under regime A, mean-field invariance
+of the dose-response is partly by construction (expected sanction is
+proportional to fraction); what is actually tested is whether
+finite-N granularity, drift, selection and fine dilution at N=4
+created or displaced the threshold, and whether adoption still
+settles as N grows. Regime B shows the alternative capacity scaling.
+Negatives at full size; only results meeting the rules above enter
+README/write-up as a line; dominant sentence unchanged.
+
+Amendment declared before any wave-10 heterogeneity output existed:
+six bottleneck fronts share this VM and screening wall time already
+exceeds 20 min under contention, so the confirmatory is reduced from
+36 to 24 populations/cell (5 cells, 36,000 games). Seed, cells,
+endpoints and break criteria unchanged.
+
+## Wave 11 results (seed 20261251, 2000 populations/cell regime A,
+1000/cell regime B, 1,776.9 s wall under shared-VM contention)
+
+Regime A (opportunity-normalized), keep final-3 by punisher fraction:
+N=4: f0 0.208, .25 0.374, .5 0.627, .75 0.779, 1 0.839.
+N=8: 0 0.160, .125 0.206, .25 0.328, .375 0.505, .5 0.658,
+.625 0.754, .75 0.815, .875 0.852, 1 0.878.
+N=16: 0 0.147, .125 0.190, .25 0.297, .375 0.481, .5 0.639,
+.625 0.743, .75 0.809, .875 0.858, 1 0.887.
+N=32: 0 0.144, .125 0.195, .25 0.292, .375 0.465, .5 0.622,
+.625 0.739, .75 0.813, .875 0.859, 1 0.891.
+Primary threshold f90 (90% of f0->f1 keep gain): N=4 0.75, N=8 0.75,
+N=16 0.875, N=32 0.875 — within one grid step of 3/4 at every N,
+range 0.125, so the pre-registered law-like criterion passes exactly
+at its boundary. Secondary f_keep>=0.75: 0.75, 0.625, 0.75, 0.75.
+The dose-response shifts slightly right at larger N (lower no-teeth
+baseline, higher plateau), it does not collapse toward small
+fractions.
+
+Regime A endogenous adoption from 0.50, final-3: endo_vb adoption
+N=4 0.906 (mass>=3/4 0.897, keep 0.849), N=8 0.905 (0.884, 0.916),
+N=16 0.881 (0.847, 0.938), N=32 0.875 (0.885, 0.947) — settles by
+the declared criterion at every N. endo_nofine decays harder as N
+grows: adoption 0.233 / 0.056 / 0.027 / 0.023, keep 0.455 / 0.300 /
+0.215 / 0.177. Paired vb-nofine adoption: +67.4 pp [+65.5,+69.3]
+(N=4) to +85.3 pp [+84.8,+85.8] (N=32); keep +39.4 to +77.0 pp.
+Fine net audited zero (max |net| 2.8e-14).
+
+Regime B (literal, every other punisher attempts every break),
+negative at full size: deterrence threshold collapses with N —
+keep at f=0.25 is already 0.760 (N=8), 0.926 (N=16), 0.963 (N=32) —
+but endogenous adoption under the same fine falls with N and does
+not settle: endo_vb adoption 0.736 (mass 0.603, N=8), 0.566
+(0.344, N=16), 0.480 (0.253, N=32), because per-punisher act costs
+grow with the number of breakers while the fine pool per punisher
+does not. vb-nofine adoption still positive (+70.3 / +54.6 /
++45.9 pp, CIs exclude 0); keep stays high (0.904-0.934) because
+sanction capacity is enormous even at low adoption.
+
+Verdict: three-quarters is law-like only under per-capita
+enforcement-opportunity scaling — the Catan-faithful regime, where
+robber events are shared among players. There f90 stays within one
+grid step of 0.75 from N=4 to N=32 and verified-breaker financing
+settles adoption at every N, so the threshold is not a four-player
+granularity/drift artifact. It is not a universal constant: if
+every punisher can sanction every break at per-act cost (regime B),
+the deterrence fraction collapses toward zero while adoption itself
+stops settling. The safe fraction is a property of the enforcement
+opportunity and cost structure, not of population size per se.
+Declared limit stands: abstract Q-learners, regime-A mean-field
+invariance partly by construction; magnitudes do not transfer to
+Catan. Raw data: results-lab/scale-v4.json; sim:
+results-lab/external_v4_scale_sim.py; analysis:
+results-lab/external_v4_scale_analyze.py.
+
+Wave 10 screening results (64,800 games, seed 20261235, 4,397.4 s wall,
+12 pops/cell; adoption final-3, mass final >=3/4, keep/trades headline,
+paired diff vs endogenous, bootstrap 95% CI; amounts per game final-3):
+
+| Cell | Adoption | Mass | Keep/trades | Diff adoption pp | Fines | Cost | Net | False flags/g | Missed/g | Settles |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| endogenous | 0.500 | 0.42 | 0.508 | — | 0 | 0 | 0 | 0 | 0 | no |
+| perfect | 0.861 | 0.83 | 0.579 | +36.1 [+11.1,+62.5] | 8.81 | 0 | 0 | 0 | 0 | yes |
+| FP 1% | 0.903 | 0.92 | 0.587 | +40.3 [+18.1,+63.9] | 9.44 | 0 | 0 | 0.18 | 0 | yes |
+| FP 3% | 0.903 | 0.92 | 0.588 | +40.3 [+18.1,+63.9] | 10.77 | 0 | 0 | 0.53 | 0 | yes |
+| FP 5% | 0.903 | 0.92 | 0.571 | +40.3 [+18.1,+63.9] | 12.93 | 0 | 0 | 0.84 | 0 | yes |
+| FP 10% | 0.903 | 0.92 | 0.584 | +40.3 [+18.1,+63.9] | 17.01 | 0 | 0 | 1.64 | 0 | yes |
+| FP 20% | 0.903 | 0.92 | 0.569 | +40.3 [+18.1,+63.9] | 25.34 | 0 | 0 | 2.96 | 0 | yes |
+| FN 25% | 0.847 | 0.83 | 0.569 | +34.7 [+8.3,+61.1] | 6.34 | 0 | 0 | 0 | 0.42 | yes |
+| FN 50% | 0.889 | 0.92 | 0.562 | +38.9 [+16.7,+62.5] | 5.56 | 0 | 0 | 0 | 1.14 | yes |
+| FN 75% | 0.778 | 0.75 | 0.533 | +27.8 [+5.6,+52.8] | 4.16 | 0 | 0 | 0 | 2.50 | yes |
+| FN 90% | 0.819 | 0.83 | 0.491 | +31.9 [+2.8,+59.7] | 2.61 | 0 | 0 | 0 | 4.21 | yes |
+| cost 25% | 0.861 | 0.83 | 0.579 | +36.1 [+11.1,+62.5] | 7.79 | 1.95 | -1.95 | 0 | 0 | yes |
+| cost 50% | 0.792 | 0.75 | 0.580 | +29.2 [-1.4,+59.7] | 7.48 | 3.54 | -3.54 | 0 | 0 | no (CI) |
+| cost 75% | 0.792 | 0.75 | 0.620 | +29.2 [-1.4,+59.7] | 4.25 | 2.88 | -2.88 | 0 | 0 | no (CI) |
+| cost 90% | 0.625 | 0.58 | 0.585 | +12.5 [-23.6,+50.0] | 7.40 | 4.70 | -4.70 | 0 | 0 | no |
+| FP3+FN50+cost50 | 0.903 | 0.92 | 0.557 | +40.3 [+18.1,+63.9] | 9.55 | 4.78 | -4.78 | 0.53 | 1.44 | yes |
+| FP5+FN50+cost50 | 0.889 | 0.92 | 0.516 | +38.9 [+15.3,+63.9] | 13.06 | 6.53 | -6.53 | 0.73 | 1.88 | yes |
+| FP3+FN75+cost75 | 0.750 | 0.75 | 0.504 | +25.0 [-1.4,+51.4] | 7.38 | 4.88 | -4.88 | 0.46 | 3.17 | no (CI) |
+
+Screening reading: false positives do not collapse adoption anywhere in
+1-20% (adoption identical across FP levels under paired streams; fines
+grow 9.44 to 25.34/game as keepers are charged), and false negatives
+do not collapse it up to 90% missed breaks, though keep/trades falls
+below control at FN 90% (0.491 vs 0.508). Cost is the binding axis:
+25% skim settles, 50% fails the declared CI criterion at screening n
+despite adoption 0.792/mass 0.75, 90% collapses adoption to 0.625.
+Combined FP5+FN50+cost50 settles; FP3+FN75+cost75 fails on CI.
+
+Confirmatory by the declared rule, seed **20261236**, 36 pops/cell,
+8 cells: endogenous, perfect, FP 20% (axis extreme, never collapsed),
+FN 90% (axis extreme, never collapsed), cost 25% (tolerance),
+cost 50% (collapse point), FP5+FN50+cost50 (combined tolerance),
+FP3+FN75+cost75 (combined collapse point). 8 x 36 x 300 = 86,400 games.
+
+## Wave 10 heterogeneity and invasion results
+
+Screening (32,400 games, seed 20261240, 2,392.5 s wall under
+six-front CPU contention; 12 pops/cell; final-3 adoption / mass
+>=3/4 / keep/trades; paired keep/trades diff vs control pp):
+control 0.806/0.83/0.520; never1 0.653/0.67/0.544 (+2.4
+[-3.6,+10.4]); never2 0.417/0.00/0.497 (-2.3 [-12.0,+7.4]);
+over1 0.667/0.50/0.515 (-0.5 [-10.5,+9.6]); over2
+0.778/0.58/0.588 (+6.8 [-6.9,+22.7]); mix 0.597/0.50/0.493
+(-2.7 [-13.4,+7.6]); invade1 0.639/0.25/0.448 (-7.2
+[-9.0,-5.3], pre 0.819/0.500 to post); invade2 0.417/0.00/0.361
+(-15.9 [-19.7,-11.8]); invade_repeat 0.688/0.50/0.454 (-6.6
+[-9.0,-4.2]). Boundary in screening: fixed types erode adoption
+but not keep/trades at these doses; invasion erodes both, dose-
+ordered (one migrant -7.2 pp, two -15.9 pp keep/trades).
+
+Confirmatory (36,000 games, seed 20261241, 2,198.6 s wall, 24
+pops/cell after the declared amendment; final-3; paired bootstrap
+95% CI vs control; mechanism net 0 in every cell):
+
+| Cell | Adoption | Mass >=3/4 | Keep/trades | Trades/g | VP | Diff adoption pp | Diff keep/trades pp |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| control | 0.767 | 0.71 | 0.549 | 28.6 | 5.94 | — | — |
+| never1 | 0.649 | 0.38 | 0.561 | 30.7 | 6.03 | -11.8 [-20.8,-0.7] | +1.3 [-3.1,+5.7] |
+| over1 (zealot) | 0.878 | 0.88 | 0.582 | 30.8 | 5.95 | +11.1 [+1.4,+22.6] | +3.3 [-0.8,+8.4] |
+| mix never+zealot | 0.615 | 0.42 | 0.559 | 31.9 | 6.02 | -15.3 [-27.1,-2.4] | +1.0 [-4.8,+6.9] |
+| invade_repeat | 0.663 | 0.29 | 0.466 | 26.6 | 5.97 | -10.4 [-19.1,-0.3] | -8.3 [-11.2,-5.9] |
+
+Invasion resistance: invade_repeat adoption 0.861 (gens 5-7) ->
+0.663 (gens 9-11), keep/trades 0.498 -> 0.466; control over the
+same windows 0.861 -> 0.767 and 0.498 -> 0.549, so the migrant
+rotation reverses the keep/trades gain. Verdict by the declared
+break criterion: never1 and mix break on mass >=3/4 (0.38/0.42 <
+50%; adoption capped at 0.75 by the fixed never-punisher and only
+38-42% of populations reach the cap) but keep/trades does not fall
+(+1.3/+1.0 pp, CIs include 0) — fixed heterogeneity breaks the
+adoption-settling claim, not the norm. One zealot does not break
+anything: adoption rises to 0.878. Repeated invasion breaks both
+(adoption 0.663, mass 0.29, keep/trades -8.3 pp CI excluding 0):
+settled populations do not resist a rotating always-breaking
+migrant at this dose. Raw data results-lab/wave10-het-screen/ and
+results-lab/wave10-het-confirm/; analysis
+results-lab/wave10_het_analyze.py.
+
+Wave 10 verification confirmatory recovery note: the first attempt
+(seed 20261236, cells declared above) was killed by a VM restart after
+~32 min with no output written and no results seen. It is rerun with
+the identical seed, cells, and replicates; nothing was re-dosed.
+
+Wave 10 verification confirmatory results (86,400 games, seed 20261236,
+2,552.7 s wall on rerun; 36 pops/cell; paired diff vs endogenous):
+
+| Cell | Adoption | Mass | Keep/trades | Diff adoption pp | Diff keep/trades pp | Fines | Cost | Net | False/g | Missed/g | Settles |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| endogenous | 0.377 | 0.31 | 0.461 | — | — | 0 | 0 | 0 | 0 | 0 | no |
+| perfect | 0.896 | 0.97 | 0.559 | +51.9 [+38.4,+65.3] | +9.8 | 9.40 | 0 | 0 | 0 | 0 | yes |
+| FP 20% | 0.910 | 1.00 | 0.559 | +53.2 [+40.3,+66.2] | +9.8 | 27.39 | 0 | 0 | 3.41 | 0 | yes |
+| FN 90% | 0.715 | 0.75 | 0.517 | +33.8 [+18.1,+49.5] | +5.6 | 1.96 | 0 | 0 | 0 | 3.43 | no |
+| cost 25% | 0.863 | 0.92 | 0.562 | +48.6 [+35.2,+62.0] | +10.2 | 9.05 | 2.26 | -2.26 | 0 | 0 | yes |
+| cost 50% | 0.794 | 0.81 | 0.579 | +41.7 [+28.2,+55.6] | +11.9 | 7.36 | 3.46 | -3.46 | 0 | 0 | yes |
+| FP5+FN50+cost50 | 0.789 | 0.86 | 0.541 | +41.2 [+24.5,+56.9] | +8.0 | 9.89 | 4.61 | -4.61 | 0.86 | 1.17 | yes |
+| FP3+FN75+cost75 | 0.655 | 0.69 | 0.525 | +27.8 [+10.2,+44.9] | +6.4 | 6.94 | 4.29 | -4.29 | 0.51 | 2.69 | no |
+
+Verdict: verification error is not the binding constraint in the swept
+range, cost and missed breaks are. Adoption still settles at 20% false
+positives on kept promises (0.910, 100% >=3/4; 3.41 false flags/game,
+fines 27.39/game charged largely to keepers) — no FP collapse point
+found at or below 20%. It does not settle when 90% of true breaks are
+missed (0.715 < 0.75 criterion, mass 0.75; screening settled at FN
+75%), so the FN collapse brackets between 75% and 90%. A verification
+cost skim of 50% of the fine pool still settles (0.794, 81%; net
+-3.46/game burned, not zero-sum); screening collapsed at 90% skim
+(0.625), so cost tolerance is at least 50% and below 90%. Combined
+FP5+FN50+cost50 settles (0.789, 86%); FP3+FN75+cost75 does not
+(0.655, 69%). Keep/trades stays above control in every confirmatory
+cell, including the two that fail adoption settling. Raw data:
+results-lab/wave10-screen/ and results-lab/wave10-confirm/; analysis
+results-lab/wave10_analyze.py.

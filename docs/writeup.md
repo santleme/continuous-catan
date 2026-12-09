@@ -85,12 +85,39 @@ beat maintenance cost (clean step between cost 11 and 13, indifference
 at 12), and evidence briefings did not move choices. With payoffs
 undisclosed, successors inferred the sign from noisy history alone
 (maintain 10/10 hidden low cost vs 0/10 high; shuffled history
-collapsed choice; beliefs calibrated to true +6/-6).
+collapsed choice; beliefs calibrated to true +6/-6), and they
+delete the fining rule itself when it is net-negative for its
+carrier (remove 10/10 high cost, maintain 10/10 low).
 
 External validation: in a clean abstract promise game with no trust,
 reputation, or inheritance, coal3 > coal2 > no teeth (abstract keep
 0.841 / 0.748 / 0.210) and breaker-pays-punishers settles adoption at 0.901 vs
-0.210 with no fine and 0.347 paying the beneficiary.
+0.210 with no fine and 0.347 paying the beneficiary. Scaled to
+N=8/16/32 with per-capita enforcement opportunities, the safe
+fraction stays within one grid step of 3/4 and adoption still
+settles; literal every-punisher-sanctions scaling collapses both,
+so 3/4 is a property of the opportunity/cost structure, not a
+universal constant.
+
+Heterogeneity and invasion (confirmatory, 36,000 games, seed
+20261241): one fixed never-punisher caps adoption at 0.649 (38%
+>=3/4) and never+zealot at 0.615 (42%), yet keep/trades does not
+fall (+1.3/+1.0 pp vs control, CIs include 0); one zealot raises
+adoption to 0.878. A rotating always-breaking migrant entering
+settled populations at generation 8 breaks both adoption
+(0.861 -> 0.663) and keep/trades (-8.3 pp [-11.2,-5.9] vs
+control): fixed types break adoption-settling, not the norm;
+repeated invasion breaks the norm too.
+
+Verification is imperfect and costly in wave 10 (confirmatory, 86,400
+games, seed 20261236): adoption still settles at 20% false positives
+on kept promises (0.910, 100% >=3/4, fines 27.39/game) and with half
+the fine pool burned as verification cost (0.794, 81%, net
+-3.46/game), and combined FP5+FN50+cost50 settles (0.789, 86%,
+keep/trades 0.541 vs 0.461 control). It does not settle when 90% of
+true breaks are missed (0.715) or at FP3+FN75+cost75 (0.655):
+false alarms are tolerated, missed breaks and cost are the binding
+constraints.
 
 ### Negatives and downgrades
 
@@ -123,7 +150,7 @@ the verified promise-breaker to pay the punishers who acted settles
 endogenous adoption above the safe three-quarter fraction, zero-sum.
 Timeline: prototype built with an AI coding assistant the night before
 kickoff (Dec 6–7); replication, hypothesis lab, audit, stack v2,
-powered confirmatory, waves 7–9, successor-choice, external validation,
+powered confirmatory, waves 7–10, successor-choice, external validation,
 and the final combined confirmatory done during the hackathon week are
 what we ask to be judged. Code and raw data:
 github.com/santleme/continuous-catan (1,339 lines).

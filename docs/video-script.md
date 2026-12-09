@@ -1,6 +1,6 @@
 # Video script — 3 minutes, narrated in English by the participant
 
-317 spoken words, counted from the quoted lines only: roughly 2:26 at
+334 spoken words, counted from the quoted lines only: roughly 2:34 at
 130 words/minute, leaving room for pauses inside the 3-minute limit.
 
 **0:00–0:35 — The sentence.** "A mechanism survives self-improvement
@@ -35,7 +35,9 @@ breaking but never sustains punishers. Charging the verified breaker
 and paying the punishers who acted settles adoption above three
 quarters, zero-sum, in two fresh-seed confirmatories, with kept
 promises rising from forty-five to sixty-three per hundred trades. No external
-payer. No charge on the merely unpopular."
+payer. No charge on the merely unpopular. It still settles with
+twenty percent false alarms and half the pool burned; missed breaks
+kill it."
 *Visual: fine flowing breaker → punishers; adoption settling.*
 
 **2:30–3:00 — Close.** "Support, in one line each: memory helps but

@@ -99,3 +99,19 @@ temptation distribution, whose straddling zero makes baseline keep partly
 population logic in a clean second substrate; it does not validate LLM
 successor behaviour (that is the successor-choice component) or Catan
 effect magnitudes.
+
+## Population scale (wave 11, seed 20261251, pre-registered in lab)
+
+Same abstract substrate generalized to N=4,8,16,32 (2000
+populations/cell). Opportunity-normalized regime (M=3 sampled
+sanction attempts per break, expected sanction proportional to
+punisher fraction): threshold f90 = 0.75 / 0.75 / 0.875 / 0.875 —
+within one grid step of 3/4 at every N; verified-breaker financing
+settles endogenous adoption at 0.906 / 0.905 / 0.881 / 0.875 vs
+no-fine decay to 0.233 / 0.056 / 0.027 / 0.023. Literal regime
+(every punisher attempts every break, 1000/cell): deterrence at
+f=0.25 already keeps 0.760-0.963, but adoption falls to
+0.736 / 0.566 / 0.480 and does not settle, as per-punisher act
+costs grow with N. Three-quarters is law-like under per-capita
+enforcement opportunities, not a universal constant. Full record:
+docs/hypothesis-lab.md wave 11; raw: results-lab/scale-v4.json.

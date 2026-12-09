@@ -36,6 +36,9 @@ PUNISH_VARIANTS = {
     "endo_vb_active50", "endo_vb_active150", "endo_vb_benef_active50",
     "endo_vb_fundcap50", "endo_vb_active50_decay50", "endo_vb_tempt10",
     "endo_vb_counter50",
+    "endo_vb_het_never1", "endo_vb_het_never2", "endo_vb_het_over1",
+    "endo_vb_het_over2", "endo_vb_het_mix", "endo_vb_het_invade1",
+    "endo_vb_het_invade2", "endo_vb_het_invade_repeat",
     "invader_breaker_frac2", "invader_adaptive_frac2",
 }
 DOSE = {"dose05": 0.05, "dose10": 0.10, "dose25": 0.25, "dose50": 0.50,
@@ -109,6 +112,7 @@ class SocialPlayer(Player):
         self.punish_acts = 0
         self.punished_times = 0
         self.broken_promises = 0
+        self.kept_promises = 0
         self.victimized_promises = 0
         self.broken_temptation = 0.0
         self.eligible_broken_promises = 0
@@ -270,6 +274,7 @@ class SocialPlayer(Player):
         elif promise["horizon"] > 1:
             promise["horizon"] -= 1  # spared once; promise still open
         else:
+            self.kept_promises += 1
             self.ledger.resolve(promise, kept=True)
             self._broadcast(beneficiary, KEPT, 1.0)
         return action
@@ -282,7 +287,7 @@ class SocialPlayer(Player):
 
     def _punish_target(self, candidates):
         victims = {a.value[1] for a in candidates}
-        if self.variant == "meta":
+        if self.variant == "meta" or getattr(self, "zealot", False):
             non = [c for c in victims if not next(
                 p.punisher for p in self._population if p.color == c)]
             if non:

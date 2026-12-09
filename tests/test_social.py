@@ -166,3 +166,58 @@ def test_verified_breaker_charges_only_breakers():
     assert mech["fines"] == 5.0 * 8 and abs(mech["net"]) < 1e-9
     assert ps[1].transfer_balance == 10.0  # compensated, never charged
     assert ps[2].transfer_balance == -10.0 < ps[0].transfer_balance == 5.0
+
+
+def test_imperfect_verification_charges_and_cost():
+    import random
+    from types import SimpleNamespace
+    from continuous_catan.experiment import _apply_transfers
+    def players():
+        return [SimpleNamespace(punisher=i < 2, punish_acts=a,
+                                punished_times=0, broken_promises=b,
+                                kept_promises=k, victimized_promises=0,
+                                broken_temptation=0.0,
+                                eligible_broken_promises=b,
+                                transfer_balance=0.0)
+                for i, (a, b, k) in enumerate(
+                    [(10, 2, 0), (5, 0, 10), (0, 4, 0), (0, 0, 10)])]
+    # Perfect verification, no cost: identical accounting to wave 9.
+    ps = players()
+    mech = _apply_transfers(ps, "endo_vbver", random.Random(1))
+    assert mech["flagged_true"] == 6 and mech["flagged_false"] == 0
+    assert mech["missed"] == 0 and mech["cost"] == 0
+    assert abs(mech["net"]) < 1e-9
+    # FN 100%: nothing flagged, nothing charged.
+    ps = players()
+    mech = _apply_transfers(ps, "endo_vbver_fn100", random.Random(1))
+    assert mech["fines"] == 0 and mech["missed"] == 6
+    assert all(p.transfer_balance == 0 for p in ps)
+    # FP 100% + cost skim 50%: keepers charged, half the pool burned.
+    ps = players()
+    mech = _apply_transfers(ps, "endo_vbver_fp100_cost50",
+                            random.Random(1))
+    assert mech["flagged_false"] == 20 and mech["fines"] == 5.0 * 26
+    assert mech["cost"] == 0.5 * mech["fines"]
+    assert abs(mech["net"] + mech["cost"]) < 1e-9
+    assert ps[1].transfer_balance < 0  # false flags charge keepers
+
+
+def test_heterogeneity_fixed_types_and_migrant():
+    from types import SimpleNamespace
+    from continuous_catan.experiment import _apply_heterogeneity, _apply_transfers
+    def mk():
+        return [SimpleNamespace(punisher=True, punish_dose=1.0,
+                                punish_acts=3, punished_times=1,
+                                broken_promises=2, victimized_promises=1,
+                                broken_temptation=1.0,
+                                eligible_broken_promises=2,
+                                transfer_balance=0.0) for _ in range(4)]
+    genes = [Genes() for _ in range(4)]
+    ps = mk(); _apply_heterogeneity(ps, genes, "endo_vb_het_mix", 0)
+    assert not ps[2].punisher and ps[3].punisher and ps[3].zealot
+    ps = mk(); _apply_heterogeneity(ps, genes, "endo_vb_het_invade1", 7)
+    assert ps[0].punisher and genes[0].break_bias == 0.0
+    _apply_heterogeneity(ps, genes, "endo_vb_het_invade1", 8)
+    assert not ps[0].punisher and genes[0].break_bias == 1.0
+    mech = _apply_transfers(mk(), "endo_vb_het_never1")
+    assert abs(mech["net"]) < 1e-9 and mech["fines"] == 5.0 * 8

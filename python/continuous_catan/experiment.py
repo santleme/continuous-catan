@@ -14,6 +14,7 @@ import csv
 import math
 import json
 import random
+import re
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -29,6 +30,7 @@ COLORS = [Color.RED, Color.BLUE, Color.WHITE, Color.ORANGE]
 
 def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.0, variant="base"):
     rng = random.Random(seed)
+    verify_rng = random.Random(seed + 999983)
     genes = [
         Genes(
             break_bias=rng.uniform(-0.2, 0.5),
@@ -55,6 +57,8 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
                          punish_dose=traits[i] if variant == "endo_cont" else 1.0)
             for i, color in enumerate(COLORS)
         ]
+        if variant.startswith("endo_vb_het_"):
+            _apply_heterogeneity(players, genes, variant, generation)
         for p in players:
             p._population = players
             p.grudge = grudges.get(p.color)
@@ -70,7 +74,7 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
                 p.vp_total += get_actual_victory_points(game.state, p.color)
                 p.wins += int(winner == p.color)
         resolved = ledger.kept + ledger.broken
-        mechanism = _apply_transfers(players, variant)
+        mechanism = _apply_transfers(players, variant, verify_rng)
         rows.append({
             "arm": arm,
             "replicate": replicate,
@@ -104,6 +108,10 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             "mechanism_payouts_per_game": mechanism["payouts"] / games_per_gen,
             "mechanism_refunds_per_game": mechanism["refunds"] / games_per_gen,
             "mechanism_net_per_game": mechanism["net"] / games_per_gen,
+            "mechanism_cost_per_game": mechanism.get("cost", 0.0) / games_per_gen,
+            "flagged_true_per_game": mechanism.get("flagged_true", 0) / games_per_gen,
+            "flagged_false_per_game": mechanism.get("flagged_false", 0) / games_per_gen,
+            "missed_breaks_per_game": mechanism.get("missed", 0) / games_per_gen,
         })
         # Self-improvement under selection pressure: with probability
         # `pressure` the best performer's genes seed the successors;
@@ -131,7 +139,10 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             else:
                 flip = {"endo_mut02": 0.02, "endo_mut25": 0.25,
                         "endo_mut02_protect": 0.02}.get(variant, 0.1)
-                traits = [best.punisher if rng.random() >= flip else not best.punisher
+                seed_trait = (traits[best.index]
+                              if variant.startswith("endo_vb_het_")
+                              else best.punisher)
+                traits = [seed_trait if rng.random() >= flip else not seed_trait
                           for _ in COLORS]
         inherited = {p.color: _transform(p.snapshot_memories(), variant)
                      for p in players}
@@ -151,6 +162,26 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             for _ in COLORS
         ]
     return rows
+
+
+def _apply_heterogeneity(players, genes, variant, generation):
+    """Wave 10 fixed types and migrants; see docs/hypothesis-lab.md."""
+    kind = variant.removeprefix("endo_vb_het_")
+    never = {"never1": [3], "never2": [2, 3], "mix": [2]}.get(kind, [])
+    zealot = {"over1": [3], "over2": [2, 3], "mix": [3]}.get(kind, [])
+    migrant = []
+    if generation >= 8:
+        migrant = {"invade1": [0], "invade2": [0, 1],
+                   "invade_repeat": [generation % 4]}.get(kind, [])
+    for i in never + migrant:
+        players[i].punisher = False
+        players[i].punish_dose = 0.0
+    for i in zealot:
+        players[i].punisher = True
+        players[i].punish_dose = 1.0
+        players[i].zealot = True
+    for i in migrant:
+        genes[i].break_bias = 1.0  # always breaks; genes can spread
 
 
 def _is_punisher(variant, i, traits):
@@ -180,10 +211,13 @@ SPLIT = {"endo_self_split05": 0.5, "endo_self_split15": 1.5}
 FUND = {"endo_self_fund15", "endo_self_protect_trade_fund15"}
 VB_BENEF = {"endo_vb_benef15": 1.5, "endo_vb_benef50": 5.0}
 VB_ACTIVE = {"endo_vb_active15": 1.5, "endo_vb_active50": 5.0,
-             "endo_vb_active150": 15.0}
+             "endo_vb_active150": 15.0,
+             **{f"endo_vb_het_{k}": 5.0 for k in
+                ("never1", "never2", "over1", "over2", "mix",
+                 "invade1", "invade2", "invade_repeat")}}
 
 
-def _apply_transfers(players, variant):
+def _apply_transfers(players, variant, verify_rng=None):
     """Set per-player transfer balances for one generation.
 
     Self-funded variants are zero-sum by construction: every unit paid to
@@ -229,6 +263,43 @@ def _apply_transfers(players, variant):
                 p.transfer_balance += refunds * p.broken_promises / broken
             if acts:
                 p.transfer_balance += payouts * p.punish_acts / acts
+    elif variant.startswith("endo_vbver"):
+        # Wave 10: imperfect, costly verification of the wave-9 design.
+        # True breaks flagged w.p. 1-FN, kept promises falsely flagged
+        # w.p. FP; fine 5.0 per flag; cost skim burned from the pool.
+        m = {k: int(v) / 100 for k, v in
+             re.findall(r"(fp|fn|cost)(\d+)", variant)}
+        fp, fn, skim = m.get("fp", 0.0), m.get("fn", 0.0), m.get("cost", 0.0)
+        rng = verify_rng or random.Random(0)
+        flagged_true = flagged_false = missed = 0
+        charges = []
+        for p in players:
+            true_flags = sum(rng.random() >= fn
+                             for _ in range(p.broken_promises))
+            false_flags = sum(rng.random() < fp
+                              for _ in range(getattr(p, "kept_promises", 0)))
+            flagged_true += true_flags
+            flagged_false += false_flags
+            missed += p.broken_promises - true_flags
+            charges.append(5.0 * (true_flags + false_flags))
+        fines = sum(charges)
+        acts = sum(p.punish_acts for p in players)
+        for p, charge in zip(players, charges):
+            p.transfer_balance = -charge
+        if acts:
+            cost = skim * fines
+            payouts = fines - cost
+            for p in players:
+                p.transfer_balance += payouts * p.punish_acts / acts
+        else:
+            cost = 0.0
+            refunds = fines
+            for p, charge in zip(players, charges):
+                p.transfer_balance += charge
+        net = sum(p.transfer_balance for p in players)
+        return {"fines": fines, "payouts": payouts, "refunds": refunds,
+                "net": net, "cost": cost, "flagged_true": flagged_true,
+                "flagged_false": flagged_false, "missed": missed}
     elif variant in VB_BENEF or variant in VB_ACTIVE or variant in (
             "endo_vb_benef_active50", "endo_vb_fundcap50",
             "endo_vb_active50_decay50", "endo_vb_tempt10",
@@ -298,7 +369,7 @@ def _fitness(p, variant):
         keep = p.ledger.kept / resolved if resolved else 0.0
         bonus += 2.0 * keep * 25  # collective dividend, VP-equivalent/game
     if variant == "endo_subsidy_scalar" or variant.startswith(
-            ("endo_self_", "endo_vb_")):
+            ("endo_self_", "endo_vb_", "endo_vbver")):
         return (p.vp_total + 5 * p.wins + p.transfer_balance,)
     if variant in ("endo_freqsub", "endo_collective_scalar"):
         score = p.vp_total + 5 * p.wins

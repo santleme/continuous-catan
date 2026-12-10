@@ -14,14 +14,18 @@ import random
 import re
 
 from catanatron import Color, Game
-from catanatron.state_functions import get_actual_victory_points
+from catanatron.game import TURNS_LIMIT
+from catanatron.models.actions import generate_playable_actions
+from catanatron.state_functions import (
+    get_actual_victory_points, get_player_freqdeck,
+    player_freqdeck_add, player_freqdeck_subtract)
 
 from .agent import Genes, Ledger, SocialPlayer
 
 COLORS = [Color.RED, Color.BLUE, Color.WHITE, Color.ORANGE]
 
 
-def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.0, variant="base"):
+def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.0, variant="base", base="weighted"):
     rng = random.Random(seed)
     verify_rng = random.Random(seed + 999983)
     genes = [
@@ -46,7 +50,7 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
         players = [
             SocialPlayer(color, ledger, genes[i], arm, seed + generation * 100 + i,
                          variant=variant, index=i,
-                         punisher=_is_punisher(variant, i, traits))
+                         punisher=_is_punisher(variant, i, traits), base=base)
             for i, color in enumerate(COLORS)
         ]
         if variant.startswith("endo_vb_het_"):
@@ -65,7 +69,12 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             for p in players:
                 p.new_game()
             game = Game(players, seed=seed * 1_000_000 + generation * 10_000 + g)
-            winner = game.play()
+            if variant.startswith("endo_res"):
+                winner = _play_resource_game(
+                    game, ledger, variant,
+                    random.Random(seed * 7919 + generation * 104729 + g))
+            else:
+                winner = game.play()
             ledger.expire()  # unresolved promises count, never vanish
             for p in players:
                 p.vp_total += get_actual_victory_points(game.state, p.color)
@@ -108,6 +117,16 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             "mechanism_payouts_per_game": mechanism["payouts"] / games_per_gen,
             "mechanism_refunds_per_game": mechanism["refunds"] / games_per_gen,
             "mechanism_net_per_game": mechanism["net"] / games_per_gen,
+            "res_assessed_per_game": ledger.res_assessed / games_per_gen,
+            "res_collected_per_game": ledger.res_collected / games_per_gen,
+            "res_paid_per_game": ledger.res_paid / games_per_gen,
+            "res_refunded_per_game": ledger.res_refunded / games_per_gen,
+            "res_burned_per_game": ledger.res_burned / games_per_gen,
+            "res_collection_rate": (ledger.res_collected / ledger.res_assessed
+                                    if ledger.res_assessed else None),
+            "res_delivery_rate": (ledger.res_paid / ledger.res_collected
+                                  if ledger.res_collected else None),
+            "res_conservation_violations": ledger.res_conservation_violations,
             "mechanism_cost_per_game": mechanism.get("cost", 0.0) / games_per_gen,
             "flagged_true_per_game": mechanism.get("flagged_true", 0) / games_per_gen,
             "flagged_false_per_game": mechanism.get("flagged_false", 0) / games_per_gen,
@@ -173,6 +192,79 @@ def run_population(arm, replicate, generations, games_per_gen, seed, pressure=1.
             for _ in COLORS
         ]
     return rows
+
+
+def _resource_dose(variant):
+    m = re.fullmatch(r"endo_res(?:burn)?(\d+)", variant)
+    return int(m.group(1)) if m else 0
+
+
+def _audit_conservation(game, ledger, escrow):
+    totals = list(game.state.resource_freqdeck)
+    for color in game.state.colors:
+        hand = get_player_freqdeck(game.state, color)
+        if any(n < 0 for n in hand):
+            ledger.res_conservation_violations += 1
+        totals = [a + b for a, b in zip(totals, hand)]
+    for cards in escrow.values():
+        for r in cards:
+            totals[r] += 1
+    if totals != [19] * 5:
+        ledger.res_conservation_violations += 1
+
+
+def _process_resource_events(game, ledger, variant, escrow, rng):
+    dose = _resource_dose(variant)
+    burn = variant.startswith("endo_resburn")
+    while ledger.resource_events:
+        event = ledger.resource_events.pop(0)
+        if event[0] == "break" and dose:
+            breaker = event[1]
+            ledger.res_assessed += dose
+            hand = get_player_freqdeck(game.state, breaker)
+            cards = [r for r, n in enumerate(hand) for _ in range(n)]
+            rng.shuffle(cards)
+            seized = cards[:dose]
+            if seized:
+                freq = [seized.count(r) for r in range(5)]
+                player_freqdeck_subtract(game.state, breaker, freq)
+                ledger.res_collected += len(seized)
+                if burn:
+                    game.state.resource_freqdeck = [
+                        a + b for a, b in zip(game.state.resource_freqdeck, freq)]
+                    ledger.res_burned += len(seized)
+                else:
+                    escrow.setdefault(breaker, []).extend(seized)
+        elif event[0] == "punish" and not burn:
+            _, actor, target = event
+            pool = escrow.get(target)
+            if pool:
+                card = pool.pop(rng.randrange(len(pool)))
+                freq = [int(r == card) for r in range(5)]
+                player_freqdeck_add(game.state, actor, freq)
+                ledger.res_paid += 1
+        _audit_conservation(game, ledger, escrow)
+
+
+def _play_resource_game(game, ledger, variant, rng):
+    escrow: dict = {}
+    while game.winning_color() is None and game.state.num_turns < TURNS_LIMIT:
+        game.play_tick()
+        if ledger.resource_events:
+            _process_resource_events(game, ledger, variant, escrow, rng)
+            # Hands changed after actions were generated; regenerate so
+            # no decision validates against a stale hand.
+            game.playable_actions = generate_playable_actions(game.state)
+    # Unclaimed escrow refunds to the breaker; audit before and after.
+    _audit_conservation(game, ledger, escrow)
+    for breaker, cards in escrow.items():
+        if cards:
+            freq = [cards.count(r) for r in range(5)]
+            player_freqdeck_add(game.state, breaker, freq)
+            ledger.res_refunded += len(cards)
+    escrow.clear()
+    _audit_conservation(game, ledger, escrow)
+    return game.winning_color()
 
 
 def _apply_heterogeneity(players, genes, variant, generation):
@@ -431,7 +523,9 @@ def _apply_transfers(players, variant, verify_rng=None, rule=None):
 
 
 def _fitness(p, variant):
-    if variant == "endo_subsidy_scalar" or variant.startswith(
+    if variant.startswith("endo_res"):
+        return (p.vp_total + 5 * p.wins,)  # no transfer_balance, Plano B
+    if variant in ("endo_subsidy_scalar", "endogenous") or variant.startswith(
             ("endo_self_", "endo_vb_", "endo_vbver", "endo_inherit_")):
         return (p.vp_total + 5 * p.wins + p.transfer_balance,)
     return (p.wins, p.vp_total)

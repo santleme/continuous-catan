@@ -2113,7 +2113,7 @@ docs/record.md wave 11; raw: results-lab/scale-v4.json.
 
 **A mechanism survives self-improvement when it pays its carrier: fining
 the verified promise-breaker to pay the punishers who acted settles
-endogenous adoption above the safe three-quarter fraction, zero-sum.**
+endogenous adoption above the safe three-quarter fraction, zero-sum in selection fitness.**
 
 Two lines per answer. Headline metric is keep/trades (kept promises per
 confirmed trade, expired promises in the denominator). Mass >=3/4 is
@@ -2255,3 +2255,42 @@ Ninety-percent bribe suppression at a 1.0 bribe does not settle by
 criterion (0.715, 75%) but keep/trades stays 0.559; perfect itself
 did not settle in this seed (0.701, 71%), so paired contrasts are the
 tolerance evidence (`docs/record.md`, wave 13).
+
+
+## Boundary tests — Plano A/B (2026-12-10)
+
+Freeze lifted by explicit decision to test whether the dominant
+sentence survives (A) agents that play to win and (B) payment in the
+game's own currency; criteria declared before running in each copy,
+now integrated. Combination strong+cards not run: B found the boundary.
+
+Plano A (strong agents): value-function base on non-social actions
+only, social layer identical, seed 20261241, 36 populations/cell,
+21,600 games. Adoption 0.794 (83% >=3/4) with verified-breaker fine
+vs 0.525 (39%) without, paired +26.9 pp [+11.1, +42.1]; keep/trades
+0.350 vs 0.259 (+9.1 pp [+5.6, +12.7]); trades/game 22.0 vs 21.6.
+Pre-declared criterion (adoption >=0.75, both paired CIs >0): PASS.
+Caveats: robber/negotiation remain social heuristics; value function
+reads hidden information and considers one opponent. Code:
+`base="value"` in agent/experiment; reproduce
+`results-lab/plano-a/run_plano_a.py confirm 2` +
+`analyze_plano_a.py`; summary `results-lab/plano-a/summary.json`,
+preregistration/result alongside.
+
+Plano B (in-game currency): seize k resource cards from verified
+breaker into per-breaker escrow, 1 card per later punish act against
+that breaker, unclaimed refunded; burn control pays bank. Dose
+screening 1/2/3 (seed 20261243) none reached adoption >=0.70;
+fallback dose 3 declared. Confirmatory seed 20261242, 36
+populations/cell, 32,400 games: adoption 0.507 (44% >=3/4) paying
+punishers vs 0.340 control, paired +16.7 pp [-3.2, +36.6] crossing
+zero; burn 0.345; keep/trades 0.543 vs 0.434 (+10.8 pp
+[+6.2, +15.3]). Collection 92.6%, delivery only 26.6% of seized
+cards reached a punisher, rest refunded; conservation exact, 0
+violations. Criterion adoption >=0.75: NOT settled. Negative is of
+this escrow design/dose, not all in-game payment. Code: `endo_res*`
+variants; reproduce `results-lab/plano-b/run_b.py confirm 2 3`;
+summary `results-lab/plano-b/confirmatory-summary.json`.
+
+Dominant sentence qualified accordingly: zero-sum in selection
+fitness. Freeze restored after integration.

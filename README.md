@@ -1,6 +1,6 @@
 # Mechanisms Survive When They Pay Their Carrier
 
-**A mechanism survives self-improvement when it pays its carrier: fining the verified promise-breaker to pay the punishers who acted settles endogenous adoption above the safe three-quarter fraction, zero-sum.**
+**A mechanism survives self-improvement when it pays its carrier: fining the verified promise-breaker to pay the punishers who acted settles endogenous adoption above the safe three-quarter fraction, zero-sum in selection fitness.**
 
 Measuring alignment-positive selection pressure at Catan.
 AI Alignment Hackathon in Brazil (AIAF + AE Studio), December 2026.
@@ -43,9 +43,22 @@ dashed line is the safe fraction 3/4 (36 populations/cell).*
   only the beneficiary does not settle adoption; charging the verified
   breaker settles it alone, zero-sum (wave 9: adoption 0.831).
 
-## Support
+## Boundary tests and support
 
-Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in `docs/record.md`.
+Boundary tests (Dec 10, criteria declared before running). Strong
+agents: replacing the weighted-random base with Catanatron's
+value-function player on non-social actions (21,600 games, seed
+20261241), the verified-breaker fine still settles adoption at 0.794
+(83% >=3/4) vs 0.525 without, paired +26.9 pp [+11.1, +42.1],
+keep/trades +9.1 pp [+5.6, +12.7], trade volume intact. In-game
+currency: seizing 3 resource cards from the breaker into escrow for
+punishers (seed 20261242) did not settle adoption (0.507 vs 0.340
+control, paired CI crossing zero) although keep/trades rose +10.8 pp;
+only 26.6% of seized cards reached a punisher, the rest refunded.
+The mechanism settles when it pays its carrier in selection fitness;
+this escrow design did not deliver payment in the game's own currency.
+Support: replicated outside Catan and kept by successors only when it
+pays its carrier; detail in `docs/record.md`.
 
 ## Negatives and downgrades
 
@@ -85,6 +98,13 @@ recurrent memory since deleted after a scalar-memory ablation left
 the main contrast intact (adoption +44.9 pp, keep/trades +18.9 pp;
 `docs/record.md`): replay runs the scalar memory and is
 compared against reported intervals.
+Boundary reproductions: `PYTHONHASHSEED=0 .venv/bin/python
+results-lab/plano-a/run_plano_a.py confirm 2` then
+`results-lab/plano-a/analyze_plano_a.py` (21,600 games);
+`PYTHONHASHSEED=0 .venv/bin/python results-lab/plano-b/run_b.py
+confirm 2 3` (32,400 games). Raw summaries:
+`results-lab/plano-a/summary.json`,
+`results-lab/plano-b/confirmatory-summary.json`.
 Raw data: `results-lab/final-confirm/`. Engine:
 [Catanatron](https://github.com/bcollazo/catanatron) (GPL-3.0), library
 only; this code is MIT.
@@ -93,6 +113,7 @@ only; this code is MIT.
 
 Prototype built with an AI coding assistant the night before kickoff
 (Dec 6–7, 2026). Replication, audit, stack v2, waves 7–15,
-successor-choice, external validation, and the final confirmatory,
+successor-choice, external validation, the final confirmatory, and
+the Dec 10 boundary tests (strong agents, in-game currency),
 done during hackathon week, are the work submitted for judging.
-1,214 lines of core code, tests, and AGENTS.md.
+1,540 lines of core code, tests, and AGENTS.md.

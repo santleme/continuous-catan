@@ -345,3 +345,40 @@ def test_main_reproduce_command_only_claim_cells():
     command = readme.split("--cells ", 1)[1].splitlines()[0]
     assert command == ("endogenous:continual:endogenous:12:25:1,"
                        "endo_vb_active50:continual:endo_vb_active50:12:25:1")
+
+
+def test_resource_fine_escrow_pays_actor_and_conserves():
+    import random
+    from catanatron import Game
+    from catanatron.players.weighted_random import WeightedRandomPlayer
+    from catanatron.state_functions import (
+        get_player_freqdeck, player_freqdeck_add)
+    from continuous_catan.experiment import (
+        _fitness, _process_resource_events, _resource_dose)
+    colors = [Color.RED, Color.BLUE, Color.WHITE, Color.ORANGE]
+    game = Game([WeightedRandomPlayer(c) for c in colors], seed=7)
+    # Give breaker 3 cards taken from bank so totals stay 19/resource.
+    game.state.resource_freqdeck = [18, 18, 18, 19, 19]
+    player_freqdeck_add(game.state, Color.RED, [1, 1, 1, 0, 0])
+    ledger = Ledger()
+    escrow = {}
+    ledger.resource_events = [("break", Color.RED),
+                              ("punish", Color.BLUE, Color.RED)]
+    _process_resource_events(game, ledger, "endo_res2", escrow,
+                             random.Random(3))
+    assert _resource_dose("endo_resburn3") == 3
+    assert ledger.res_assessed == 2 and ledger.res_collected == 2
+    assert ledger.res_paid == 1 and len(escrow[Color.RED]) == 1
+    assert sum(get_player_freqdeck(game.state, Color.BLUE)) == 1
+    assert ledger.res_conservation_violations == 0
+    # Burn sends seized cards to bank, pays nobody.
+    ledger2 = Ledger()
+    ledger2.resource_events = [("break", Color.RED)]
+    _process_resource_events(game, ledger2, "endo_resburn1", escrow,
+                             random.Random(3))
+    assert ledger2.res_burned == 1 and ledger2.res_paid == 0
+    assert ledger2.res_conservation_violations == 0
+    # Identical scalar fitness, transfer_balance ignored.
+    from types import SimpleNamespace
+    p = SimpleNamespace(vp_total=10, wins=1, transfer_balance=99.0)
+    assert _fitness(p, "endo_res0") == _fitness(p, "endo_res2") == (15,)

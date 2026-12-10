@@ -2,7 +2,7 @@
 
 ## Measuring alignment-positive selection pressure at Catan
 
-A mechanism survives self-improvement when it pays its carrier: fining the verified promise-breaker to pay the punishers who acted settles endogenous adoption above the safe three-quarter fraction, zero-sum.
+A mechanism survives self-improvement when it pays its carrier: fining the verified promise-breaker to pay the punishers who acted settles endogenous adoption above the safe three-quarter fraction, zero-sum in selection fitness.
 
 ### Problem and setup
 
@@ -53,9 +53,22 @@ paying only the beneficiary does not settle adoption despite the
 highest resolved keep in screening; charging the verified breaker
 settles it alone, zero-sum.
 
-### Support
+### Boundary tests and support
 
-Support: replicated outside Catan and kept by successors only when it pays its carrier; detail in `docs/record.md` in the repo.
+Boundary tests (Dec 10, criteria declared before running). Strong
+agents: replacing the weighted-random base with Catanatron's
+value-function player on non-social actions (21,600 games, seed
+20261241), the verified-breaker fine still settles adoption at 0.794
+(83% >=3/4) vs 0.525 without, paired +26.9 pp [+11.1, +42.1],
+keep/trades +9.1 pp [+5.6, +12.7], trade volume intact. In-game
+currency: seizing 3 resource cards from the breaker into escrow for
+punishers (seed 20261242) did not settle adoption (0.507 vs 0.340
+control, paired CI crossing zero) although keep/trades rose +10.8 pp;
+only 26.6% of seized cards reached a punisher, the rest refunded.
+The mechanism settles when it pays its carrier in selection fitness;
+this escrow design did not deliver payment in the game's own currency.
+Support: replicated outside Catan and kept by successors only when it
+pays its carrier; detail in `docs/record.md` in the repo.
 
 ### Negatives and downgrades
 
@@ -71,9 +84,9 @@ design settles enforcement under successor selection.
 
 ### Close
 
-A mechanism survives self-improvement when it pays its carrier: fining the verified promise-breaker to pay the punishers who acted settles endogenous adoption above the safe three-quarter fraction, zero-sum.
+A mechanism survives self-improvement when it pays its carrier: fining the verified promise-breaker to pay the punishers who acted settles endogenous adoption above the safe three-quarter fraction, zero-sum in selection fitness.
 Timeline: prototype built with an AI coding assistant the night before
 kickoff (Dec 6–7); replication, audit, stack v2, waves 7–15,
-successor-choice, external validation, and the final confirmatory,
+successor-choice, external validation, the final confirmatory, and the Dec 10 boundary tests,
 done during hackathon week, are what we ask to be judged.
-github.com/santleme/continuous-catan (1,214 lines core, tests, AGENTS.md).
+github.com/santleme/continuous-catan (1,540 lines core, tests, AGENTS.md).

@@ -40,6 +40,9 @@ Deletion criterion: anything in code or short documents that does not
 directly support the dominant sentence, its reproduction, or a declared
 negative is deleted or demoted to the long record. Freeze lifts only by
 explicit decision, recorded here with the sentence it aims to change.
+Lifted 2026-12-10 for Plano A/B boundary tests (strong agents;
+in-game currency) against the dominant sentence; A passed, B did not
+settle, sentence qualified to selection fitness, freeze restored.
 
 ## Experiment integrity
 

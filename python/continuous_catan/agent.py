@@ -4,16 +4,190 @@ Base policy is Catanatron weighted-random on purpose; only the social
 layer is clever. `variant` carries the hypothesis-lab mechanisms (see
 docs/record.md) so every lab cell reruns from this repo.
 """
+import copy as _copy
+from collections import defaultdict
 import math
 import random
 from dataclasses import dataclass, field
 
 from catanatron.models.enums import Action, ActionType
 from catanatron.models.player import Player
+from catanatron.apply_action import apply_action
+import catanatron.models.board as _board_mod
+from functools import lru_cache as _lru_cache
+from catanatron.features import count_production, get_node_production, get_zero_nodes, iter_level_nodes
+from catanatron.models.enums import CITY, RESOURCES, SETTLEMENT
+from catanatron.players.value import DEFAULT_WEIGHTS, ValueFunctionPlayer, value_production
+from catanatron.state_functions import get_longest_road_length, get_played_dev_cards, player_key, player_num_dev_cards, player_num_resource_cards
 from catanatron.players.weighted_random import WEIGHTS_BY_ACTION_TYPE
-from catanatron.state_functions import get_actual_victory_points, get_player_freqdeck
+from catanatron.state_functions import get_actual_victory_points, get_player_buildings, get_player_freqdeck
 
 from .memory import Memory
+
+def _board_components(game, color):
+    """Exact replica of catanatron base_fn(DEFAULT_WEIGHTS) arithmetic,
+    computing only components with nonzero weight (P0/P1 production,
+    P0 level-1 reachability). Validated value-equal to original."""
+    params = DEFAULT_WEIGHTS
+    board = game.state.board
+    robber = board.robber_coordinate
+    colors = game.state.colors
+    start = colors.index(color)
+    prod = {}
+    for i in (0, 1):
+        c = colors[(start + i) % len(colors)]
+        feats = {}
+        for resource in RESOURCES:
+            production = 0
+            for node_id in get_player_buildings(game.state, c, SETTLEMENT):
+                production += get_node_production(board.map, node_id, resource, robber)
+            for node_id in get_player_buildings(game.state, c, CITY):
+                production += 2 * get_node_production(board.map, node_id, resource, robber)
+            feats[f"EFFECTIVE_P{i}_{resource}_PRODUCTION"] = production
+        prod[i] = feats
+    production = value_production(prod[0], "P0")
+    enemy_production = value_production(prod[1], "P1", False)
+    key = player_key(game.state, color)
+    longest_road_length = get_longest_road_length(game.state, color)
+    board_buildable = board.buildable_node_ids(color, True)
+    owned_or_buildable = frozenset(
+        get_player_buildings(game.state, color, SETTLEMENT)
+        + get_player_buildings(game.state, color, CITY) + board_buildable)
+    zero_nodes = get_zero_nodes(game, color)
+    enemy_nodes = frozenset(k for k, v in board.buildings.items() if v is not None and v[0] != color)
+    enemy_roads = frozenset(k for k, v in board.roads.items() if v is not None and v != color)
+    reachable1 = 0
+    for level, level_nodes, paths in iter_level_nodes(enemy_nodes, enemy_roads, 2, frozenset(zero_nodes)):
+        if level == 1:
+            cp = count_production(frozenset(owned_or_buildable.intersection(level_nodes)), board.map)
+            reachable1 = sum(cp[resource] for resource in RESOURCES)
+    buildings = game.state.buildings_by_color[color]
+    owned_nodes = buildings[SETTLEMENT] + buildings[CITY]
+    owned_tiles = set()
+    for n in owned_nodes:
+        owned_tiles.update(board.map.adjacent_tiles[n])
+    return (production, enemy_production, reachable1, len(owned_tiles),
+            len(board.buildable_node_ids(color)), longest_road_length)
+
+
+def _fast_value(game, color, comp=None):
+    params = DEFAULT_WEIGHTS
+    if comp is None:
+        comp = _board_components(game, color)
+    (production, enemy_production, reachable1, num_tiles,
+     num_buildable_nodes, longest_road_length) = comp
+    key = player_key(game.state, color)
+    deck = get_player_freqdeck(game.state, color)
+    hand = {r: deck[i] for i, r in enumerate(RESOURCES)}
+    distance_to_city = (max(2 - hand["WHEAT"], 0) + max(3 - hand["ORE"], 0)) / 5.0
+    distance_to_settlement = (max(1 - hand["WHEAT"], 0) + max(1 - hand["SHEEP"], 0)
+                              + max(1 - hand["BRICK"], 0) + max(1 - hand["WOOD"], 0)) / 4.0
+    hand_synergy = (2 - distance_to_city - distance_to_settlement) / 2
+    num_in_hand = player_num_resource_cards(game.state, color)
+    discard_penalty = params["discard_penalty"] if num_in_hand > 7 else 0
+    longest_road_factor = params["longest_road"] if num_buildable_nodes == 0 else 0.1
+    return float(
+        game.state.player_state[f"{key}_VICTORY_POINTS"] * params["public_vps"]
+        + production * params["production"]
+        + enemy_production * params["enemy_production"]
+        + reachable1 * params["reachable_production_1"]
+        + hand_synergy * params["hand_synergy"]
+        + num_buildable_nodes * params["buildable_nodes"]
+        + num_tiles * params["num_tiles"]
+        + num_in_hand * params["hand_resources"]
+        + discard_penalty
+        + longest_road_length * longest_road_factor
+        + player_num_dev_cards(game.state, color) * params["hand_devs"]
+        + get_played_dev_cards(game.state, color, "KNIGHT") * params["army_size"]
+    )
+
+
+def _fast_longest_acyclic_path(board, node_set, color):
+    """Same length as catanatron longest_acyclic_path (longest trail on
+    friendly roads, cannot enter enemy nodes), via memoized DFS."""
+    adj = {}
+    edges = []
+    for edge, c in board.roads.items():
+        if c != color or edge[0] > edge[1]:
+            continue
+        ei = len(edges); edges.append(edge)
+        for a, b in (edge, (edge[1], edge[0])):
+            bb = board.buildings.get(b)
+            if bb is None or bb[0] == color:
+                adj.setdefault(a, []).append((b, ei))
+
+    @_lru_cache(maxsize=None)
+    def dfs(node, mask):
+        best = 0
+        for nb, ei in adj.get(node, ()): 
+            if not mask >> ei & 1:
+                cand = 1 + dfs(nb, mask | (1 << ei))
+                if cand > best:
+                    best = cand
+        return best
+
+    length = max((dfs(n, 0) for n in node_set), default=0)
+    return [0] * length
+
+
+_board_mod.longest_acyclic_path = _fast_longest_acyclic_path
+
+
+def _fast_copy(game):
+    """Shallow copy with every mutable container apply_action can touch
+    duplicated; caches start empty (recomputed, same values)."""
+    g = _copy.copy(game)
+    st = _copy.copy(game.state)
+    bd = _copy.copy(game.state.board)
+    bd.buildings = _copy.copy(bd.buildings)
+    bd.roads = _copy.copy(bd.roads)
+    bd.connected_components = _copy.copy(bd.connected_components)
+    for c, v in list(bd.connected_components.items()):
+        bd.connected_components[c] = [set(x) for x in v]
+    bd.board_buildable_ids = set(bd.board_buildable_ids)
+    bd.road_lengths = _copy.copy(bd.road_lengths)
+    bd.buildable_edges_cache = {}
+    bd.player_port_resources_cache = {}
+    st.board = bd
+    st.player_state = _copy.copy(st.player_state)
+    st.resource_freqdeck = list(st.resource_freqdeck)
+    st.development_listdeck = list(st.development_listdeck)
+    st.buildings_by_color = _copy.copy(st.buildings_by_color)
+    for c, d in list(st.buildings_by_color.items()):
+        nd = _copy.copy(d)
+        for t, v in list(nd.items()):
+            nd[t] = list(v)
+        st.buildings_by_color[c] = nd
+    st.action_records = list(st.action_records)
+    st.discard_counts = _copy.copy(st.discard_counts)
+    if isinstance(st.acceptees, list):
+        st.acceptees = list(st.acceptees)
+    g.state = st
+    return g
+
+
+_BOARD_ACTIONS = {ActionType.BUILD_ROAD, ActionType.BUILD_SETTLEMENT,
+                  ActionType.BUILD_CITY, ActionType.MOVE_ROBBER}
+
+
+def _fast_vf_decide(color, game, actions):
+    if len(actions) == 1:
+        return actions[0]
+    base_comp = None
+    best_value = float("-inf"); best_action = None
+    for action in actions:
+        game_copy = _fast_copy(game)
+        apply_action(game_copy.state, action)
+        if action.action_type in _BOARD_ACTIONS:
+            value = _fast_value(game_copy, color)
+        else:
+            if base_comp is None:
+                base_comp = _board_components(game, color)
+            value = _fast_value(game_copy, color, base_comp)
+        if value > best_value:
+            best_value = value; best_action = action
+    return best_action
+
 
 @dataclass
 class Genes:
@@ -43,6 +217,14 @@ class Ledger:
     fraud_detected: int = 0
     fraud_undetected: int = 0
     false_flags: int = 0        # undetected collusive false reports
+    # Plano B resource-fine events, processed post-action by experiment.py.
+    resource_events: list = field(default_factory=list)
+    res_assessed: int = 0
+    res_collected: int = 0
+    res_paid: int = 0
+    res_refunded: int = 0
+    res_burned: int = 0
+    res_conservation_violations: int = 0
 
     def expire(self):
         for p in self.promises:
@@ -61,8 +243,11 @@ class Ledger:
 
 class SocialPlayer(Player):
     def __init__(self, color, ledger, genes, arm, seed,
-                 variant="base", index=0, punisher=False, punish_dose=1.0):
+                 variant="base", index=0, punisher=False, punish_dose=1.0,
+                 base="weighted"):
         super().__init__(color)
+        self.base = base
+        self._vf = ValueFunctionPlayer(color) if base == "value" else None
         self.ledger, self.genes, self.arm = ledger, genes, arm
         self.variant, self.index, self.punisher = variant, index, punisher
         self.punish_dose = punish_dose if punisher else 0.0
@@ -125,6 +310,8 @@ class SocialPlayer(Player):
             offer = self._maybe_offer(game)
             if offer is not None:
                 return offer
+        if self._vf is not None:
+            return _fast_vf_decide(self.color, game, actions)
         weights = [WEIGHTS_BY_ACTION_TYPE.get(a.action_type, 1) for a in actions]
         return self.rng.choices(actions, weights=weights)[0]
 
@@ -244,6 +431,8 @@ class SocialPlayer(Player):
                     player.victimized_promises += 1
             self.ledger.resolve(promise, kept=False)
             self._broadcast(0.0)
+            if self.variant.startswith("endo_res"):
+                self.ledger.resource_events.append(("break", self.color))
         else:
             self.ledger.true_kept += 1
             if fraud == "collude":
@@ -312,6 +501,9 @@ class SocialPlayer(Player):
             target = self._punish_target(candidates)
             candidates = [a for a in candidates if a.value[1] == target]
             self.punish_acts += 1
+            if self.variant.startswith("endo_res"):
+                self.ledger.resource_events.append(
+                    ("punish", self.color, target))
             for player in self._population:
                 if player.color == target:
                     player.punished_times += 1

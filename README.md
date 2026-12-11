@@ -1,5 +1,25 @@
 # Mechanisms Survive When They Pay Their Carrier
 
+When AI systems improve themselves, will good behavior survive? We test
+this at a Catan table, where every trade carries a promise the rules do
+not enforce: "I will not rob you next time." Punishing promise-breakers
+costs the punisher, so under selection across generations, enforcement
+dies. Our fix: fine the verified promise-breaker and use the fine to pay
+the punishers who actually acted — no outside payer. With strong agents
+playing to win, punisher adoption rises from 0.525 to 0.794 and kept
+promises rise by 9.1 percentage points.
+
+| In this experiment | In alignment terms |
+|---|---|
+| Promise after a trade | Commitment between agents |
+| Genes + mutation | Successor model |
+| Selection fitness | Selection pressure |
+| Fine on the verified breaker | Governance mechanism |
+| Punisher | Enforcer |
+
+*Independent research project; not affiliated with or endorsed by the
+makers of Catan.*
+
 **A mechanism survives self-improvement when it pays its carrier: fining the verified promise-breaker to pay the punishers who acted settles endogenous adoption above the safe three-quarter fraction, zero-sum in selection fitness.**
 
 Measuring alignment-positive selection pressure at Catan.
@@ -16,7 +36,8 @@ four play repeated games; each generation, the best performer's genes
 seed successors with mutation. Seeds declared before every run;
 screening promotes only to fresh-seed confirmatory runs. Headline metric
 is **keep/trades**: kept promises per confirmed trade, expired promises
-in the denominator (resolution 0.64-0.68; method note in the lab record).
+in the denominator (resolution 0.64–0.68 in the discovery run; ~0.42 in
+the strong-agent headline run; method note in the lab record).
 
 ## Main result: strong agents
 

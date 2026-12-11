@@ -1,0 +1,98 @@
+{
+  "endo_res0": {
+    "adoption_final3": 0.3402777777777778,
+    "mass_ge_34": 0.2222222222222222,
+    "keep_trades_final3": 0.4343313218198626,
+    "trades_per_game_final3": 39.29962962962963,
+    "collection_rate": null,
+    "delivery_rate": null,
+    "assessed": 0.0,
+    "collected": 0.0,
+    "paid": 0.0,
+    "refunded": 0.0,
+    "burned": 0.0,
+    "conservation_violations": 0,
+    "punish_acts_per_game": 11.557592592592593,
+    "broken_per_game": 8.451203703703703,
+    "mean_vp_punisher": 6.057712177121771,
+    "mean_vp_nonpunisher": 6.2028379772961815
+  },
+  "endo_res3": {
+    "adoption_final3": 0.5069444444444444,
+    "mass_ge_34": 0.4444444444444444,
+    "keep_trades_final3": 0.5427976283425946,
+    "trades_per_game_final3": 38.781481481481485,
+    "collection_rate": 0.9260034603729937,
+    "delivery_rate": 0.2655514493352052,
+    "assessed": 209226.0,
+    "collected": 193744.0,
+    "paid": 51449.0,
+    "refunded": 142295.0,
+    "burned": 0.0,
+    "conservation_violations": 0,
+    "punish_acts_per_game": 18.28814814814815,
+    "broken_per_game": 6.457592592592593,
+    "mean_vp_punisher": 6.065289421157685,
+    "mean_vp_nonpunisher": 6.009897435897436,
+    "paired_adoption_vs_control": {
+      "mean": 0.16666666666666666,
+      "ci95": [
+        -0.032407407407407406,
+        0.36574074074074076
+      ]
+    },
+    "paired_keep_vs_control": {
+      "mean": 0.10846630652273197,
+      "ci95": [
+        0.06154804875075375,
+        0.15340105611094473
+      ]
+    },
+    "paired_adoption_vs_burn": {
+      "mean": 0.16203703703703703,
+      "ci95": [
+        0.018518518518518517,
+        0.3101851851851852
+      ]
+    },
+    "paired_keep_vs_burn": {
+      "mean": 0.039789311853024464,
+      "ci95": [
+        -0.005781476651741523,
+        0.08845110801616145
+      ]
+    }
+  },
+  "endo_resburn3": {
+    "adoption_final3": 0.3449074074074074,
+    "mass_ge_34": 0.19444444444444445,
+    "keep_trades_final3": 0.5030083164895701,
+    "trades_per_game_final3": 37.81666666666667,
+    "collection_rate": 0.9336912549014383,
+    "delivery_rate": 0.0,
+    "assessed": 225189.0,
+    "collected": 210257.0,
+    "paid": 0.0,
+    "refunded": 0.0,
+    "burned": 210257.0,
+    "conservation_violations": 0,
+    "punish_acts_per_game": 11.318240740740741,
+    "broken_per_game": 6.950277777777778,
+    "mean_vp_punisher": 5.971845949535193,
+    "mean_vp_nonpunisher": 6.131448007774538,
+    "paired_adoption_vs_control": {
+      "mean": 0.004629629629629634,
+      "ci95": [
+        -0.17129629629629628,
+        0.18055555555555555
+      ]
+    },
+    "paired_keep_vs_control": {
+      "mean": 0.0686769946697075,
+      "ci95": [
+        0.019182501463507518,
+        0.12048908458863503
+      ]
+    }
+  }
+}

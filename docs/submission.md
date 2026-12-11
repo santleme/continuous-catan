@@ -11,8 +11,10 @@ Mechanisms Survive When They Pay Their Carrier
 ## Short description
 
 A mechanism survives self-improvement when it pays its carrier: fining the verified promise-breaker to pay the punishers who acted settles endogenous adoption above the safe three-quarter fraction, zero-sum in selection fitness.
-Measured at Catan under generational selection (final confirmatory:
-adoption 0.778, 81% >=3/4, keep/trades 0.628, net 0; strong-agent boundary 0.794 vs 0.525; in-game card escrow did not settle, 0.507).
+Measured at Catan under generational selection with strong value-function
+agents (adoption 0.794 vs 0.525, +26.9 pp; keep/trades +9.1 pp).
+Discovery run with weighted-random agents: 0.778 vs 0.565. In-game card
+escrow did not settle (0.507; only 26.6% of seized cards delivered).
 
 ## Long description
 
@@ -21,30 +23,33 @@ A mechanism survives self-improvement when it pays its carrier: fining the verif
 Every confirmed Catan trade carries a non-binding promise: "I will not
 rob you at my next robber opportunity where you can be robbed."
 Breaking pays now; keeping pays only through reputation. No RL, MCTS,
-or LLM negotiation: Catanatron weighted-random baseline, populations of
+or LLM negotiation: headline run uses Catanatron's value-function player
+for ordinary non-social moves (discovery used weighted-random), populations of
 four, best performer's genes seed successors with mutation. Seeds
 declared before every run; screening promotes only to fresh-seed
 confirmatory runs; negatives at full size; adversarial self-audit
 forced a stack rebuild. Headline keep/trades: kept per confirmed trade,
 expired in denominator (resolution 0.64-0.68).
 
-Main result: enforcement needs 3/4 punishers, but adoption fixates
-all-or-nothing left to selection. Final confirmatory (54,000 games,
-seed 20261233, 36 populations/cell): verified-breaker fine split among
-punishers by acts settles adoption 0.778 (81% >=3/4) vs 0.565, paired
-+21.3 pp [+6.0, +36.6], keep/trades 0.628 vs 0.447 (+18.2 pp
-[+13.0, +23.6]), net 0. Wave 9 alone: 0.831, 92% >=3/4. Scalar subsidy
+Main result, strong agents: enforcement needs 3/4 punishers, but
+adoption fixates all-or-nothing left to selection. With Catanatron's
+value-function player making ordinary non-social moves (Plano A;
+21,600 games, seed 20261241, 36 populations/cell), the verified-breaker
+fine split among punishers by acts settles adoption at 0.794 (83%
+>=3/4) vs 0.525, paired +26.9 pp [+11.1, +42.1], keep/trades +9.1 pp
+[+5.6, +12.7], trade volume intact.
+
+Discovery run: the mechanism was found with weighted-random agents
+(54,000 games, seed 20261233, 36 populations/cell): adoption 0.778
+(81% >=3/4) vs 0.565, paired +21.3 pp [+6.0, +36.6], keep/trades
+0.628 vs 0.447 (+18.2 pp [+13.0, +23.6]), net 0. Wave 9 alone:
+0.831, 92% >=3/4. Scalar subsidy
 settles but creates fitness from nowhere; paying only the beneficiary
 does not settle adoption. Teeth/threshold: least-trusted targeting
 +9.5 pp keep/trades; 3/4 established, 2/4 inconclusive.
 
-Boundary tests (Dec 10, criteria declared before running). Strong
-agents: replacing the weighted-random base with Catanatron's
-value-function player on non-social actions (21,600 games, seed
-20261241), the verified-breaker fine still settles adoption at 0.794
-(83% >=3/4) vs 0.525 without, paired +26.9 pp [+11.1, +42.1],
-keep/trades +9.1 pp [+5.6, +12.7], trade volume intact. In-game
-currency: seizing 3 resource cards from the breaker into escrow for
+Currency boundary (Plano B, Dec 10, criterion declared before
+running). In-game currency: seizing 3 resource cards from the breaker into escrow for
 punishers (seed 20261242) did not settle adoption (0.507 vs 0.340
 control, paired CI crossing zero) although keep/trades rose +10.8 pp;
 only 26.6% of seized cards reached a punisher, the rest refunded.
@@ -60,7 +65,7 @@ successor-selection tie-break inconclusive at final generation
 
 Timeline: prototype built with an AI coding assistant night before
 kickoff (Dec 6–7); replication, audit, stack v2, waves 7–15,
-successor-choice, external validation, final confirmatory, Dec 10 boundary tests during
+successor-choice, external validation, discovery run, Dec 10 strong-agent confirmatory and currency boundary during
 hackathon week are what we ask to be judged.
 
 ## Track

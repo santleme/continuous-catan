@@ -7,8 +7,9 @@ AI Alignment Hackathon in Brazil (AIAF + AE Studio), December 2026.
 
 ## Setup
 
-No RL, MCTS, or LLM negotiation: Catanatron's weighted-random baseline is
-the social physics, deliberately dumb. Every confirmed trade carries a
+No RL, MCTS, or LLM negotiation. The headline run uses Catanatron's
+value-function player for ordinary, non-social moves, so agents play to
+win; the earlier discovery run used its weighted-random baseline. Every confirmed trade carries a
 non-binding promise — *I will not rob you at my next robber opportunity
 where you can be robbed* — that the rules do not enforce. Populations of
 four play repeated games; each generation, the best performer's genes
@@ -17,21 +18,32 @@ screening promotes only to fresh-seed confirmatory runs. Headline metric
 is **keep/trades**: kept promises per confirmed trade, expired promises
 in the denominator (resolution 0.64-0.68; method note in the lab record).
 
-## Main result
+## Main result: strong agents
 
-Final combined confirmatory (54,000 games, seed 20261233, 36
-populations/cell, final 3 generations): verified-breaker charging
-settles endogenous adoption at **0.778** (81% of populations >=3/4
-punishers) vs 0.565 (56%, bimodal) without the fine — paired +21.3 pp
-[+6.0, +36.6] — keep/trades 0.628 vs 0.447 (+18.2 pp [+13.0, +23.6]),
-mechanism net 0. Only ledger-verified breakers are charged, in
-proportion to breaks; only punishers who acted are paid, in proportion
-to acts. No external payer, no charge on the merely unpopular.
+Strong-agent confirmatory (Plano A; 21,600 games, seed 20261241, 36
+populations/cell, final 3 generations; criterion declared before
+running): with Catanatron's value-function player making ordinary
+non-social moves, verified-breaker charging settles endogenous
+adoption at **0.794** (83% of populations >=3/4 punishers) vs **0.525**
+without the fine — paired **+26.9 pp** [+11.1, +42.1] — and raises
+keep/trades by **+9.1 pp** [+5.6, +12.7], with trade volume intact.
+Only ledger-verified breakers are charged, in proportion to breaks;
+only punishers who acted are paid, in proportion to acts. No external
+payer, no charge on the merely unpopular.
 
-![Punisher adoption by generation in the final confirmatory](docs/assets/adoption-settles.svg)
+## Discovery run
 
-*Final-3 adoption: no-fine control 0.565 vs verified-breaker 0.778;
-dashed line is the safe fraction 3/4 (36 populations/cell).*
+The mechanism was found with weighted-random agents. That discovery
+run (54,000 games, seed 20261233, 36 populations/cell, final 3
+generations) settled adoption at 0.778 (81% >=3/4) vs 0.565 (56%,
+bimodal) without the fine — paired +21.3 pp [+6.0, +36.6] —
+keep/trades 0.628 vs 0.447 (+18.2 pp [+13.0, +23.6]), mechanism net 0.
+
+![Punisher adoption by generation in the discovery run](docs/assets/adoption-settles.svg)
+
+*Discovery run, final-3 adoption: no-fine control 0.565 vs
+verified-breaker 0.778; dashed line is the safe fraction 3/4
+(36 populations/cell).*
 
 ## How we got there
 
@@ -43,15 +55,10 @@ dashed line is the safe fraction 3/4 (36 populations/cell).*
   only the beneficiary does not settle adoption; charging the verified
   breaker settles it alone, zero-sum (wave 9: adoption 0.831).
 
-## Boundary tests and support
+## Currency boundary and support
 
-Boundary tests (Dec 10, criteria declared before running). Strong
-agents: replacing the weighted-random base with Catanatron's
-value-function player on non-social actions (21,600 games, seed
-20261241), the verified-breaker fine still settles adoption at 0.794
-(83% >=3/4) vs 0.525 without, paired +26.9 pp [+11.1, +42.1],
-keep/trades +9.1 pp [+5.6, +12.7], trade volume intact. In-game
-currency: seizing 3 resource cards from the breaker into escrow for
+Currency boundary (Plano B, Dec 10, criterion declared before
+running). In-game currency: seizing 3 resource cards from the breaker into escrow for
 punishers (seed 20261242) did not settle adoption (0.507 vs 0.340
 control, paired CI crossing zero) although keep/trades rose +10.8 pp;
 only 26.6% of seized cards reached a punisher, the rest refunded.
@@ -83,29 +90,35 @@ pinned to a fixed commit in `pyproject.toml`).
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e . pytest
 PYTHONHASHSEED=0 PYTHONPATH=python .venv/bin/python -m pytest tests -q
+PYTHONHASHSEED=0 .venv/bin/python results-lab/plano-a/run_plano_a.py confirm 2
+PYTHONHASHSEED=0 .venv/bin/python results-lab/plano-a/analyze_plano_a.py
+```
+
+That is the main reproduction: the strong-agent claim contrast,
+no-fine endogenous control vs verified-breaker fine, 21,600 games
+(smoke first: `run_plano_a.py smoke`). Raw summary:
+`results-lab/plano-a/summary.json`.
+
+Discovery-run reproduction (weighted-random, 21,600 games for the
+claim contrast; smoke first with `--replicates 1`, 600 games):
+
+```bash
 PYTHONHASHSEED=0 PYTHONPATH=python .venv/bin/python results-lab/lab.py \
   --seed 20261233 --replicates 36 --out results-lab/final-confirm-replay \
   --cells endogenous:continual:endogenous:12:25:1,endo_vb_active50:continual:endo_vb_active50:12:25:1
 ```
 
-21,600 games, ~12 min (smoke first: `--replicates 1`, 600 games).
-This is the claim contrast only: no-fine endogenous control vs
-verified-breaker fine. The frozen/episodic/continual/invariant arms
-are out of the main command; their negatives stay recorded above and
-in `docs/record.md`, and their code stays for audit.
-Reported run predates the hash-order diagnosis and used a C++
-recurrent memory since deleted after a scalar-memory ablation left
-the main contrast intact (adoption +44.9 pp, keep/trades +18.9 pp;
-`docs/record.md`): replay runs the scalar memory and is
-compared against reported intervals.
-Boundary reproductions: `PYTHONHASHSEED=0 .venv/bin/python
-results-lab/plano-a/run_plano_a.py confirm 2` then
-`results-lab/plano-a/analyze_plano_a.py` (21,600 games);
-`PYTHONHASHSEED=0 .venv/bin/python results-lab/plano-b/run_b.py
-confirm 2 3` (32,400 games). Raw summaries:
-`results-lab/plano-a/summary.json`,
-`results-lab/plano-b/confirmatory-summary.json`.
-Raw data: `results-lab/final-confirm/`. Engine:
+The frozen/episodic/continual/invariant arms are out of both commands;
+their negatives stay recorded above and in `docs/record.md`, and their
+code stays for audit. The discovery run predates the hash-order
+diagnosis and used a C++ recurrent memory since deleted after a
+scalar-memory ablation left the contrast intact (adoption +44.9 pp,
+keep/trades +18.9 pp; `docs/record.md`): replay runs the scalar
+memory and is compared against reported intervals. Raw data:
+`results-lab/final-confirm/`.
+Currency-boundary reproduction: `PYTHONHASHSEED=0 .venv/bin/python
+results-lab/plano-b/run_b.py confirm 2 3` (32,400 games). Raw summary:
+`results-lab/plano-b/confirmatory-summary.json`. Engine:
 [Catanatron](https://github.com/bcollazo/catanatron) (GPL-3.0), library
 only; this code is MIT.
 
@@ -113,7 +126,7 @@ only; this code is MIT.
 
 Prototype built with an AI coding assistant the night before kickoff
 (Dec 6–7, 2026). Replication, audit, stack v2, waves 7–15,
-successor-choice, external validation, the final confirmatory, and
-the Dec 10 boundary tests (strong agents, in-game currency),
+successor-choice, external validation, the discovery run, and
+the Dec 10 strong-agent confirmatory and currency boundary,
 done during hackathon week, are the work submitted for judging.
 1,540 lines of core code, tests, and AGENTS.md.

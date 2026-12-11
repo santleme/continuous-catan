@@ -3356,10 +3356,6 @@ z
     </g>
    </g>
   </g>
- </g>
- <defs>
-  <clipPath id="p7df88d1db3">
-   <rect x="54.2" y="61.728" width="777.303571" height="364.312"/>
-  </clipPath>
- </defs>
+ <g id="discovery-label"><rect x="60" y="27" width="430" height="21" fill="#ffffff"/><text x="62" y="44" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#000000">Discovery run, 54,000 games, seed 20261233</text></g>
+</g>
 </svg>

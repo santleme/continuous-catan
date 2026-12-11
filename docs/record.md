@@ -779,7 +779,9 @@ longer falls on the least-trusted punished target.
 
 ### Final combined confirmatory (pre-registered 2026-12-08, before run)
 
-Protocol: `~/workspace/proactivity/final-confirmatory-protocol.md`,
+Protocol: `results-lab/final-confirm/protocol.md` (copied into the
+repo 2026-12-11; originally drafted 2026-12-08, so its pre-run
+timestamp is not externally verifiable from the repo alone),
 seed **20261233** declared there before any run. Nine waves tested
 dozens of cells; this single fresh-seed run tests the combined thesis:
 (1) continual memory beats frozen and episodic, (2) reputation with

@@ -1,4 +1,15 @@
-# Adversarial audit
+# Adversarial audit (historical, pre-final-confirmatory)
+
+> Status note (2026-12-11): this audit predates the final combined
+> confirmatory (2026-12-08), the retitle to "Mechanisms Survive When
+> They Pay Their Carrier", deletion of the C++ recurrent core after the
+> scalar-memory ablation, and the Dec 10 boundary tests (strong agents
+> passed; card-escrow fine did not settle). It is kept as the record of
+> what was attacked and downgraded at the time, not as a description of
+> the current claim, title, code, or numbers. Current state:
+> `README.md` and `docs/record.md`. The "v2 fixes" at the end were
+> merged and superseded by the final confirmatory rerun; the C++
+> benchmark discussed below no longer exists in the repo.
 
 Audit of every numeric claim in README, write-up, hypothesis lab, video
 script and submission text against `results*/` and `results-lab/`
@@ -110,7 +121,7 @@ it outside the loop. Nothing measured shows a successor *choosing* to
 keep any mechanism; persistence here is imposed by the selection loop,
 which is the honest boundary of the claim.
 
-## v2 fixes (isolated copy, not yet merged)
+## v2 fixes (merged; superseded by final confirmatory)
 
 - Lab variants now live in `agent.py`/`experiment.py` (`variant=`
   parameter); `results-lab/lab.py` reruns from this repo and writes

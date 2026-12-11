@@ -1,0 +1,13 @@
+{
+  "seed": 20261282,
+  "replicates": 18,
+  "cells": [
+    "correct_frozen",
+    "correct_feedback",
+    "dose_frozen",
+    "dose_blind",
+    "dose_feedback"
+  ],
+  "total_games": 27000,
+  "wall_seconds_last_run": 2643.7
+}

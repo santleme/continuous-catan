@@ -1,0 +1,292 @@
+{
+  "endogenous": {
+    "adoption": 0.4513888888888889,
+    "mass": 0.25,
+    "keep_trades": 0.47966760377934686,
+    "d_adoption_pp": 0.0,
+    "d_adoption_ci": [
+      0.0,
+      0.0
+    ],
+    "d_keep_trades_pp": 0.0,
+    "d_keep_trades_ci": [
+      0.0,
+      0.0
+    ],
+    "settles": false,
+    "keep_resolved": 0.7508903201807579,
+    "vp": 6.123333333333333,
+    "fines": 0.0,
+    "payouts": 0.0,
+    "refunds": 0.0,
+    "cost": 0.0,
+    "net": 0.0,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 0.0,
+    "suppressed_breaks": 0.0,
+    "antisocial_acts": 0.0
+  },
+  "perfect": {
+    "adoption": 0.7430555555555556,
+    "mass": 0.5833333333333334,
+    "keep_trades": 0.5770566461152492,
+    "d_adoption_pp": 29.166666666666668,
+    "d_adoption_ci": [
+      11.111111111111112,
+      48.61111111111111
+    ],
+    "d_keep_trades_pp": 9.738904233590235,
+    "d_keep_trades_ci": [
+      -5.070146178176011,
+      23.36557679311851
+    ],
+    "settles": false,
+    "keep_resolved": 0.9073876232938521,
+    "vp": 6.033611111111111,
+    "fines": 3.6222222222222222,
+    "payouts": 3.6222222222222222,
+    "refunds": 0.0,
+    "cost": 0.0,
+    "net": 1.973729821555834e-18,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 0.0,
+    "suppressed_breaks": 0.0,
+    "antisocial_acts": 0.0
+  },
+  "anti25": {
+    "adoption": 0.7847222222222222,
+    "mass": 0.6666666666666666,
+    "keep_trades": 0.5690833050727111,
+    "d_adoption_pp": 33.33333333333333,
+    "d_adoption_ci": [
+      12.5,
+      54.16666666666667
+    ],
+    "d_keep_trades_pp": 8.941570129336425,
+    "d_keep_trades_ci": [
+      -6.761311690452287,
+      22.21765232865093
+    ],
+    "settles": false,
+    "keep_resolved": 0.8777623700899081,
+    "vp": 5.990277777777778,
+    "fines": 6.1722222222222225,
+    "payouts": 6.133333333333334,
+    "refunds": 0.03888888888888889,
+    "cost": 0.0,
+    "net": 5.181040781584064e-17,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 0.0,
+    "suppressed_breaks": 0.0,
+    "antisocial_acts": 6.724444444444445
+  },
+  "anti50": {
+    "adoption": 0.7013888888888888,
+    "mass": 0.5833333333333334,
+    "keep_trades": 0.5369364277405021,
+    "d_adoption_pp": 25.0,
+    "d_adoption_ci": [
+      2.7777777777777772,
+      48.61111111111111
+    ],
+    "d_keep_trades_pp": 5.726882396115521,
+    "d_keep_trades_ci": [
+      -8.85348037334264,
+      17.303146881211735
+    ],
+    "settles": false,
+    "keep_resolved": 0.8370556245822752,
+    "vp": 6.03,
+    "fines": 10.444444444444445,
+    "payouts": 9.922222222222222,
+    "refunds": 0.5222222222222223,
+    "cost": 0.0,
+    "net": 7.598859812989961e-17,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 0.0,
+    "suppressed_breaks": 0.0,
+    "antisocial_acts": 11.987777777777778
+  },
+  "anti100": {
+    "adoption": 0.7569444444444444,
+    "mass": 0.6666666666666666,
+    "keep_trades": 0.5394992931473661,
+    "d_adoption_pp": 30.555555555555557,
+    "d_adoption_ci": [
+      11.111111111111109,
+      51.38888888888889
+    ],
+    "d_keep_trades_pp": 5.983168936801917,
+    "d_keep_trades_ci": [
+      -9.073724528800026,
+      19.846910902148363
+    ],
+    "settles": false,
+    "keep_resolved": 0.787890846018472,
+    "vp": 5.961944444444445,
+    "fines": 11.027777777777779,
+    "payouts": 11.027777777777779,
+    "refunds": 0.0,
+    "cost": 0.0,
+    "net": -1.4802973661668756e-16,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 0.0,
+    "suppressed_breaks": 0.0,
+    "antisocial_acts": 26.804444444444446
+  },
+  "bribe25": {
+    "adoption": 0.7430555555555556,
+    "mass": 0.5833333333333334,
+    "keep_trades": 0.569342025247968,
+    "d_adoption_pp": 29.166666666666668,
+    "d_adoption_ci": [
+      11.111111111111112,
+      48.61111111111111
+    ],
+    "d_keep_trades_pp": 8.967442146862108,
+    "d_keep_trades_ci": [
+      -5.356792099440379,
+      21.83315586209627
+    ],
+    "settles": false,
+    "keep_resolved": 0.9026401947878222,
+    "vp": 6.022777777777778,
+    "fines": 3.267777777777778,
+    "payouts": 3.267777777777778,
+    "refunds": 0.0,
+    "cost": 0.0,
+    "net": -3.7500866609560844e-17,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 0.2177777777777778,
+    "suppressed_breaks": 0.2177777777777778,
+    "antisocial_acts": 0.0
+  },
+  "bribe50": {
+    "adoption": 0.7152777777777778,
+    "mass": 0.5833333333333334,
+    "keep_trades": 0.537521096517845,
+    "d_adoption_pp": 26.38888888888889,
+    "d_adoption_ci": [
+      2.7777777777777772,
+      50.0
+    ],
+    "d_keep_trades_pp": 5.785349273849807,
+    "d_keep_trades_ci": [
+      -7.3652837437689245,
+      17.194736165129733
+    ],
+    "settles": false,
+    "keep_resolved": 0.854183989401362,
+    "vp": 6.023333333333333,
+    "fines": 4.777777777777778,
+    "payouts": 4.777777777777778,
+    "refunds": 0.0,
+    "cost": 0.0,
+    "net": 4.255854927729767e-17,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 0.7555555555555555,
+    "suppressed_breaks": 0.7555555555555555,
+    "antisocial_acts": 0.0
+  },
+  "bribe75": {
+    "adoption": 0.7708333333333334,
+    "mass": 0.6666666666666666,
+    "keep_trades": 0.5603767181511249,
+    "d_adoption_pp": 31.944444444444443,
+    "d_adoption_ci": [
+      13.88888888888889,
+      51.388888888888886
+    ],
+    "d_keep_trades_pp": 8.070911437177804,
+    "d_keep_trades_ci": [
+      -1.592873680652378,
+      18.57802333130581
+    ],
+    "settles": false,
+    "keep_resolved": 0.9113140192993412,
+    "vp": 6.030555555555556,
+    "fines": 3.2111111111111112,
+    "payouts": 3.2111111111111112,
+    "refunds": 0.0,
+    "cost": 0.0,
+    "net": -9.868649107779171e-19,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 1.2222222222222223,
+    "suppressed_breaks": 1.2222222222222223,
+    "antisocial_acts": 0.0
+  },
+  "bribe90": {
+    "adoption": 0.7430555555555556,
+    "mass": 0.5833333333333334,
+    "keep_trades": 0.5731655376074122,
+    "d_adoption_pp": 29.166666666666668,
+    "d_adoption_ci": [
+      5.555555555555556,
+      51.38888888888889
+    ],
+    "d_keep_trades_pp": 9.349793382806531,
+    "d_keep_trades_ci": [
+      1.6118789534705174,
+      18.010503040739767
+    ],
+    "settles": false,
+    "keep_resolved": 0.9180861600524837,
+    "vp": 6.029166666666667,
+    "fines": 2.281111111111111,
+    "payouts": 2.1144444444444446,
+    "refunds": 0.16666666666666666,
+    "cost": 0.0,
+    "net": -1.3816108750890838e-17,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 1.3422222222222222,
+    "suppressed_breaks": 1.3422222222222222,
+    "antisocial_acts": 0.0
+  },
+  "anti50bribe50": {
+    "adoption": 0.6041666666666666,
+    "mass": 0.4166666666666667,
+    "keep_trades": 0.5397422438434024,
+    "d_adoption_pp": 15.277777777777777,
+    "d_adoption_ci": [
+      -4.166666666666667,
+      37.5
+    ],
+    "d_keep_trades_pp": 6.007464006405557,
+    "d_keep_trades_ci": [
+      -8.670149988126683,
+      17.416732546461812
+    ],
+    "settles": false,
+    "keep_resolved": 0.8461468637859981,
+    "vp": 6.038611111111111,
+    "fines": 6.138888888888889,
+    "payouts": 5.5,
+    "refunds": 0.6388888888888888,
+    "cost": 0.0,
+    "net": -2.4424906541753444e-17,
+    "flagged_true": 0.0,
+    "flagged_false": 0.0,
+    "missed_breaks": 0.0,
+    "bribes": 0.8833333333333334,
+    "suppressed_breaks": 0.8833333333333334,
+    "antisocial_acts": 10.134444444444444
+  }
+}
